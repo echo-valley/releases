@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.6-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.6-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.6-merlin)
+- fix(nrouter-ui): left-align node selector latency column with vertical divider
+- fix(nrouter-ui): left-align node selector latency column with fixed width and vertical divider (`44523fc`)
+
 ## v0.1.5-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.5-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.5-merlin)
