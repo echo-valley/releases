@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.7-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.7-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.7-merlin)
+- perf(nrouter): add ETag 304 serial web polling and align LAN/VPN gateway route eval
+- perf(nrouter): add ETag 304 serial web polling and align LAN/VPN gateway route eval (`334f649`)
+
 ## v0.1.6-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.6-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.6-merlin)
