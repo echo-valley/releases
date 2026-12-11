@@ -9,6 +9,7 @@ All release assets hosted here are publicly accessible without GitHub authentica
 | Project | Directory | Latest Version | Direct Download | Changelog |
 | --- | --- | --- | --- | --- |
 | **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.3-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
+| **Twinrift** | [`twinrift/`](twinrift/README.md) | `v1.0.0` | [`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 
 ## Download URL Conventions
 
