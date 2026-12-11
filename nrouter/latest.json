@@ -4,34 +4,34 @@
   "release_tag": "nrouter-v0.1.9-merlin",
   "latest_tag": "nrouter-latest",
   "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.9-merlin",
-  "updated_at": "2026-12-11T16:11:09Z",
+  "updated_at": "2026-12-11T16:11:53Z",
   "assets": [
     {
       "name": "nrouter_koolcenter_arm64.tar.gz",
-      "size_bytes": 3391463,
-      "size": "3.23 MB",
-      "sha256": "78cb790a3fcf3861c9ef2c50bf7fbec6e256984ea943474f8f5b691d1e94abe1",
+      "size_bytes": 3410380,
+      "size": "3.25 MB",
+      "sha256": "79fade8617b17e8c81c445cbf09303c148837b7a632f136b0d4cc4d3df83d704",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter_koolcenter_arm64.tar.gz"
     },
     {
       "name": "nrouter-merlin-arm64.tar.gz",
-      "size_bytes": 3376084,
-      "size": "3.22 MB",
-      "sha256": "775f2fbb29c7e25066a8935757e9bf19689c7a3bbab77effb4d3509210881be1",
+      "size_bytes": 3395059,
+      "size": "3.24 MB",
+      "sha256": "e0335b2ce9e7560a90914126caea6c7350329b02fb9c7c3e8c384e561c1d3c9e",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter-merlin-arm64.tar.gz"
     },
     {
       "name": "nrouter-linux-arm64",
-      "size_bytes": 3357208,
-      "size": "3.20 MB",
-      "sha256": "70f17500a4e1a1c806ed1f31a7648513d01a27c11931fb9a02a504d9f21c23d8",
+      "size_bytes": 3377092,
+      "size": "3.22 MB",
+      "sha256": "a4431ba53fabdd0cb9d43a0e5e61758c1fc114f08f9011434ab177ab1f1af92e",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter-linux-arm64"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 278,
       "size": "278 B",
-      "sha256": "5d01e4c2a257b2d781228cd6dfae684acf63aae2d5a572e675d3080e71c8ad10",
+      "sha256": "ff824ce4ce1b87ef1ae45c6f153705c260d4048ec357eed0ba3c7e5255651f6f",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/SHA256SUMS"
     }
   ]

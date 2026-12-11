@@ -5,8 +5,11 @@
 ## v0.1.9-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.9-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.9-merlin)
-- fix(merlin): fix asusrouter.com unreachable on RT-BE86U (dnsmasq.postconf + BusyBox compat)
+- fix(anyconnect): bounded DPD policy, seamless CSTP rekey, fast reconnect, and smooth reload
+- test(nrouter): wait for iptables reload in split-route fast-reconnect test (`5b6e27d`)
 - fix(merlin): use dnsmasq.postconf and drop command -v for RT-BE86U compatibility (`57f3fd7`)
+- fix(nrouter): apply sing-box fingerprint skip to automatic AnyConnect lifecycle events while honoring explicit reloads (`b53d0b4`)
+- fix(anyconnect): bounded DPD policy, seamless CSTP rekey, fast reconnect, and smooth reload (`505e60e`)
 
 ## v0.1.8-merlin (2026-12-11)
 
