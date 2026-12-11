@@ -2,6 +2,16 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.10-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.10-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.10-merlin)
+- feat(nrouter): 设备白名单增加局域网设备下拉选择（名称/IP/MAC）
+- feat(nrouter): add LAN device picker dropdown for device whitelist (`6dfa15c`)
+- fix(nrouter): exclude uptime_seconds from /api/status ETag and unify statusRenderSeq (`e4c9ded`)
+- test(nrouter): wait for iptables reload in split-route fast-reconnect test (`5b6e27d`)
+- fix(nrouter): apply sing-box fingerprint skip to automatic AnyConnect lifecycle events while honoring explicit reloads (`b53d0b4`)
+- fix(anyconnect): bounded DPD policy, seamless CSTP rekey, fast reconnect, and smooth reload (`505e60e`)
+
 ## v0.1.9-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.9-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.9-merlin)
