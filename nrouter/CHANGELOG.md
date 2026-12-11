@@ -1,0 +1,32 @@
+# NRouter Changelog
+
+<!-- nrouter-changelog-top -->
+
+## v0.1.3-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.3-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.3-merlin)
+- feat(nrouter): default direct mode and AnyConnect login gate
+- style(nrouter): reorder topbar controls and make AnyConnect button padding symmetric (`bb1abbe`)
+- feat(nrouter): unify dark custom dropdowns and enforce strict frontend/backend input validation (`09450b3`)
+- fix(nrouter): lock background page scroll while AnyConnect modal is open (`f2fbb37`)
+- feat(nrouter): remove divider, keep topbar AnyConnect login button, and style equal-width route target tags (`195e5bb`)
+- feat(nrouter): default direct mode and gate AnyConnect UI/switch behind verified login (`e3e236e`)
+
+## v0.1.2-merlin (2026-12-11)
+
+- feat(nrouter): 三模式分流与 YAML 批量导入升级 + Vercel 极简黑白控制台
+- refactor(ui): move AnyConnect to top-right modal, hide VPN sub in split-only, add module divider (`1ba9a5b`)
+- refactor(ui): ultra-minimalist Vercel monochrome layout with 65% less copy (`3825421`)
+- feat(nrouter): support custom AnyConnect rules in only-vpn and YAML rule import (`55319b5`)
+- feat(ui): redesign web console and KoolCenter shell in Vercel monochrome grid (`ede04c9`)
+
+## v0.1.1-merlin (2026-12-11)
+
+- perf(nrouter): ultra-slim ARM64 package (~5.54 MB → ~3.18 MB), `GO_GCFLAGS=all=-l` & fast startup/stop
+- feat(nrouter): scope `vpn_mode` to `only-vpn`, preserve node order on ping, colored latency dropdown
+- fix(nrouter): real TLS handshake on `:443` route probes and auto-sync active node on subscription refresh
+- feat(merlin): VPN mode switch (`global`/`rule`/`direct`), offline CN GeoIP, node ping, lossless legacy migration
+
+## v0.1.0-merlin (2026-12-10)
+
+- Initial Asuswrt-Merlin RT-AX86U ARM64 release (`nrouter_slim`: AnyConnect + Shadowsocks/obfs-local + Trojan, UPX `--best --lzma`)
