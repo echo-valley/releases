@@ -5,7 +5,8 @@
 ## v0.1.9-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.9-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.9-merlin)
-- fix(anyconnect): bounded DPD policy, seamless CSTP rekey, fast reconnect, and smooth reload
+- fix(nrouter): exclude UptimeSeconds from /api/status ETag and unify statusRenderSeq
+- fix(nrouter): exclude uptime_seconds from /api/status ETag and unify statusRenderSeq (`e4c9ded`)
 - test(nrouter): wait for iptables reload in split-route fast-reconnect test (`5b6e27d`)
 - fix(merlin): use dnsmasq.postconf and drop command -v for RT-BE86U compatibility (`57f3fd7`)
 - fix(nrouter): apply sing-box fingerprint skip to automatic AnyConnect lifecycle events while honoring explicit reloads (`b53d0b4`)
