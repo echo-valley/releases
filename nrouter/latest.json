@@ -1,37 +1,37 @@
 {
   "project": "nrouter",
-  "version": "v0.1.7-merlin",
-  "release_tag": "nrouter-v0.1.7-merlin",
+  "version": "v0.1.8-merlin",
+  "release_tag": "nrouter-v0.1.8-merlin",
   "latest_tag": "nrouter-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.7-merlin",
-  "updated_at": "2026-12-11T15:53:01Z",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.8-merlin",
+  "updated_at": "2026-12-11T16:02:26Z",
   "assets": [
     {
       "name": "nrouter_koolcenter_arm64.tar.gz",
-      "size_bytes": 3388890,
+      "size_bytes": 3388104,
       "size": "3.23 MB",
-      "sha256": "7a3ac3995a753357ef99bb6a2ac78109e2436c437332a27276efc04f2dc612db",
+      "sha256": "797f0a36a3453835f7e5f49552fac8037458fba9902fbe7da2110bfd87d5421e",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter_koolcenter_arm64.tar.gz"
     },
     {
       "name": "nrouter-merlin-arm64.tar.gz",
-      "size_bytes": 3373687,
+      "size_bytes": 3372814,
       "size": "3.22 MB",
-      "sha256": "d7a0847757837395e0683f50ed7ba88025bf1080fef3b89cd8b39c79450f5e34",
+      "sha256": "53b159322bb323c75fd14c68cf5bedf64f3d8018fab0d4f5b47d3c4badb5dbf1",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter-merlin-arm64.tar.gz"
     },
     {
       "name": "nrouter-linux-arm64",
-      "size_bytes": 3357824,
+      "size_bytes": 3357008,
       "size": "3.20 MB",
-      "sha256": "916170a74b6714969de634ff81fd44b9b98d194dcc2b8e215030a37730549b68",
+      "sha256": "ed7b3404fb10e3eb6271187cd890442f133e02efea024f03102fe460ebf66f76",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/nrouter-linux-arm64"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 278,
       "size": "278 B",
-      "sha256": "218e3856b86abbf103aaa114e31322304ac7772731bc9f0109417c66508cd65c",
+      "sha256": "d483d6b01d5f4fef5b53462fb03e87823386819796d3c3dfd0f3eac4a8658941",
       "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-latest/SHA256SUMS"
     }
   ]

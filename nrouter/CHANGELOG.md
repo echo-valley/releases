@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.8-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.8-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.8-merlin)
+- fix(nrouter-dns): harden DoH pool, auto-retry stale conns, and enable optimistic DNS cache
+- fix(nrouter-dns): harden DoH connection pool, retry stale conns, and enable optimistic DNS cache (`04e8cc9`)
+
 ## v0.1.7-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.7-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.7-merlin)
