@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.5-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.5-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.5-merlin)
+- feat(nrouter): 自动直连国内流量并完整实现 AnyConnect CSTP Split 分流
+- test(nrouter): expect cached subscription DIRECT rules in all-vpn (`e1302d6`)
+- feat(nrouter): auto direct China traffic and full CSTP Split routing (`bb597b2`)
+- chore(ci): upgrade GitHub Actions to Node 24 versions (`229afdc`)
+
 ## v0.1.4-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.4-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.4-merlin)
