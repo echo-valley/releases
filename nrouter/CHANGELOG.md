@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.9-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.9-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.9-merlin)
+- fix(merlin): fix asusrouter.com unreachable on RT-BE86U (dnsmasq.postconf + BusyBox compat)
+- fix(merlin): use dnsmasq.postconf and drop command -v for RT-BE86U compatibility (`57f3fd7`)
+
 ## v0.1.8-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.8-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.8-merlin)
