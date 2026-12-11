@@ -2,6 +2,15 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.4-merlin (2026-12-11)
+
+- **Archive Release**: [`nrouter-v0.1.4-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.4-merlin)
+- fix(release): avoid tar SIGPIPE under pipefail when verifying injected version
+- fix(release): avoid tar SIGPIPE under pipefail when verifying injected version (`fd3bff0`)
+- feat(nrouter): inject release version into binary and KoolCenter package (`4daefcd`)
+- ci(release): publish public NRouter releases to echo-valley/releases (`17f2471`)
+- ci(release): dispatch nrouter-released event to sync degenerates.site/network-tools (`3a92f67`)
+
 ## v0.1.3-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.3-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.3-merlin)
