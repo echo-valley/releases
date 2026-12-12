@@ -2,6 +2,13 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.12-merlin (2026-12-12)
+
+- **Archive Release**: [`nrouter-v0.1.12-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.12-merlin)
+- fix(anyconnect): anti-bufferbloat gVisor tuning, non-blocking DPD, sticky IP failover & versioned release artifacts
+- chore(release): include version tag in Merlin/KoolCenter release artifact filenames (`24f9336`)
+- fix(anyconnect): eliminate single-TCP CSTP bufferbloat, enable gVisor SACK/CUBIC, and add sticky IP failover (`2d794b8`)
+
 ## v0.1.11-merlin (2026-12-12)
 
 - **Archive Release**: [`nrouter-v0.1.11-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.11-merlin)
