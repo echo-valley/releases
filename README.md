@@ -1,39 +1,67 @@
 # echo-valley Releases
 
-Public binary release distribution hub for `echo-valley` projects.
+`echo-valley` 组织公开二进制产物分发中心，为私有源码项目提供免登录永久直链、不可变版本存档、机读元数据与 SHA-256 校验清单。
 
-All release assets hosted here are publicly accessible without GitHub authentication, while source repositories remain private.
+> **分发载体**：GitHub Releases · 仅在 Git 仓库内托管轻量元数据与文档（严禁向 Git 提交大体积二进制包）
 
-## Projects
+## 托管项目清单
 
-| Project | Directory | Latest Version | Direct Download | Changelog |
+| 项目 | 文档目录 | 最新版本 | 滚动直链 | 变更日志 |
 | --- | --- | --- | --- | --- |
 | **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.11-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | `v1.0.0` | [`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 
-## Download URL Conventions
+## 下载链接与元数据规范
 
-- **Permanent rolling link (always points to the latest release)**:
+所有托管项目遵循统一的 URL 约定，用户与自动化脚本无需登录 GitHub 即可直接拉取：
+
+- **滚动最新直链（始终指向最新正式版）**：
   ```text
   https://github.com/echo-valley/releases/releases/download/<project>-latest/<asset>
   ```
-- **Immutable versioned archive**:
+- **不可变历史版本存档**：
   ```text
   https://github.com/echo-valley/releases/releases/download/<project>-<version>/<asset>
   ```
-- **Machine-readable metadata**:
+- **机读版本与校验元数据**：
   ```text
   https://raw.githubusercontent.com/echo-valley/releases/main/<project>/latest.json
   ```
 
-## Onboarding a New Project
+## 目录结构
 
-1. Create a `<project>/` directory containing only lightweight metadata and documentation (never commit binary archives to Git):
-   - `<project>/README.md` — download links and quick installation guide
-   - `<project>/latest.json` — machine-readable release metadata and SHA-256 checksums
-   - `<project>/SHA256SUMS` — checksum file for the latest release
-   - `<project>/CHANGELOG.md` — chronological release notes
-2. Publish GitHub Releases using project-scoped tags:
-   - Immutable archive tag: `<project>-<version>`
-   - Rolling direct-link tag: `<project>-latest`
-3. Add the project to the summary table above.
+```text
+releases/
+├── nrouter/                   # NRouter（梅林 ARM64 路由器插件）发布元数据
+│   ├── README.md              # 最新版本下载表与安装指引
+│   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
+│   ├── SHA256SUMS             # 最新版本校验清单
+│   └── CHANGELOG.md           # 版本变更记录
+├── twinrift/                  # Twinrift（macOS / Windows / Linux 三端游戏）发布元数据
+│   ├── README.md              # 三端下载表、运行说明与联机指引
+│   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
+│   ├── SHA256SUMS             # 最新版本校验清单
+│   └── CHANGELOG.md           # 版本变更记录
+└── README.md                  # 组织分发总览与接入规范
+```
+
+## 新项目接入与本地校验
+
+1. 在本仓库创建 `<project>/` 目录，仅维护四类轻量元数据与文档文件：
+   - `<project>/README.md` — 免登录下载表与快速安装说明
+   - `<project>/latest.json` — 机读版本号、下载地址、文件大小与 SHA-256 哈希
+   - `<project>/SHA256SUMS` — 最新版本二进制产物校验清单
+   - `<project>/CHANGELOG.md` — 按时间倒序记录的版本变更日志
+2. 在本仓库根 `README.md` 的「托管项目清单」表格中添加对应项目行（保持列格式一致，供上游发布工作流正则自动更新版本号）。
+3. 本地下载产物后可执行校验核验完整性：
+   ```bash
+   sha256sum -c SHA256SUMS
+   ```
+
+## 部署与发布
+
+- **上游自动化发布**：各私有源码仓（如 `merlin-anyconnect-router`、`twinrift`）在 GitHub Actions 发版流程中，通过最小权限 Fine-grained PAT（仅授予本仓库 `Contents: Read and write`）自动完成：
+  1. 创建或更新不可变版本存档 Release（`<project>-<version>`）；
+  2. 同步更新本仓库 `main` 分支对应 `<project>/` 目录下的文档与校验文件，并刷新根 `README.md` 中的最新版本号；
+  3. 移动滚动标签 `<project>-latest` 并刷新对应的滚动 Release 附件。
+- **公开安全红线**：本仓库及所有 Release 附件均为公开可见，严禁写入任何内网地址、私钥、Token 或个人隐私信息。
