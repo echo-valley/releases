@@ -2,6 +2,13 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.11-merlin (2026-12-12)
+
+- **Archive Release**: [`nrouter-v0.1.11-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.11-merlin)
+- fix(nrouter): 修复 AnyConnect 隧道 SOCKS5 DNS 超时导致 Google 等并发连接 3s code=4 断流
+- fix(nrouter): harden AnyConnect tunnel SOCKS5 DNS resolver with cache, EDNS0, retry, and TCP fallback (`11b24b0`)
+- docs: refresh README with unified org documentation standard (#19) (`2636a08`)
+
 ## v0.1.10-merlin (2026-12-11)
 
 - **Archive Release**: [`nrouter-v0.1.10-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.10-merlin)
