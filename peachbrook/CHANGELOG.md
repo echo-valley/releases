@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.5.1 (2026-12-13)
+
+- **Archive Release**: [`peachbrook-v0.5.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.1)
+- fix(m12): sync 2-finger pinch drag frames & hide duplicate mobile controls footer (`eeb8b82`)
+- feat(m12): v0.5.1 full-pipeline perf optimization & Android single-finger pan / anti-conflict pinch (`c1e4ab4`)
+
 ## v0.5.0 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.5.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.0)
