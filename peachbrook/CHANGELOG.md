@@ -2,6 +2,11 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.4.1 (2026-12-13)
+
+- **Archive Release**: [`peachbrook-v0.4.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.1)
+- feat(m10): v0.4.1 relaxed seasonal growth pacing, dynamic almanac, save guard & 2 P3 closures (`27d933b`)
+
 ## v0.4.0 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.4.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.0)
