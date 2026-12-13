@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.5.0 (2026-12-13)
+
+- **Archive Release**: [`peachbrook-v0.5.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.0)
+- fix(m11): enable touch-drag scrolling across all 8 HUD ScrollContainers & verify adb in release CI (`9f651be`)
+- feat(m11): v0.5.0 Android touch engine, embedded NotoSansSC font & 4-platform APK CI (`109a45a`)
+
 ## v0.4.1 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.4.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.1)

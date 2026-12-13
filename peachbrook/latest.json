@@ -1,38 +1,45 @@
 {
   "project": "peachbrook",
-  "version": "v0.4.1",
-  "release_tag": "peachbrook-v0.4.1",
+  "version": "v0.5.0",
+  "release_tag": "peachbrook-v0.5.0",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.1",
-  "updated_at": "2026-12-13T13:56:30Z",
-  "notes": "桃溪小院 · Peachbrook v0.4.1（舒缓山居节奏 + 四时物候）：\n- 调慢全 12 种四时旱田作物与池塘水产生长周期至从容山居区间（当季标准 36s~108s，满宜居祝福 33s~98s），告别紧绷连收连种，留足逛工坊、凉亭品茗与装扮赏景的治愈留白\n- 西坡三大作坊 14 款手作茶点配套温和微调至 18s~35s（山灵驻场 -15% 照常生效），「四时农书 · 物候历」秒数全面动态读取并与底部抽屉实时同步，老存档在长作物进度平滑衔接\n- 临水凉亭 4 位村民茶叙心愿纳入春荷花香茶、冰镇西瓜露、金秋南瓜饼、桂花糯米藕 4 款四时新茶点，保留零门槛清茶闲谈\n- 完整包含 v0.4.0 四时物候（清波荷塘春荷花/夏莲蓬/秋红菱/冬雪莲藕与薄冰残荷雪景、四季限定种袋与四时农书、46 项风物志与智能时令订单），老版本存档 100% 无损延续",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.0",
+  "updated_at": "2026-12-13T16:25:09Z",
+  "notes": "桃溪小院 · Peachbrook v0.5.0（Android 移动端首发 + 四端同发）：\n- 正式推出 Android 移动端安装包 Peachbrook-v0.5.0-Android.apk（arm64-v8a / armeabi-v7a 通用包，横屏沉浸式全屏）\n- 内嵌完整开源简体中文字体 NotoSansSC-Regular，全品牌 Android 机型与桌面四端清晰一致零乱码\n- 原生多点触屏引擎：支持双指捏合无级缩放与双指平移、空手单指拖空白草地移画卷、单指滑播连收、轻点空地退空手及全 8 大面板顺畅单指触屏滚动\n- 切后台即时自动存盘防丢档，系统返回键/侧滑返回三级响应防误退，采用跨版本固定发布签名证书保障后续原地覆盖升级无缝保留存档",
   "assets": [
     {
-      "name": "Peachbrook-v0.4.1-macOS.zip",
-      "size_bytes": 61823499,
-      "size": "58.96 MB",
-      "sha256": "b72467de0001842e692f29ad72811f2ff0f602b72d249b9f607d9ef2ceaee272",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.1-macOS.zip"
+      "name": "Peachbrook-v0.5.0-macOS.zip",
+      "size_bytes": 69439206,
+      "size": "66.22 MB",
+      "sha256": "88d6374f662bc84bef9d02ea8857df92276c36b1af47fafdceed86b137e94142",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.0-macOS.zip"
     },
     {
-      "name": "Peachbrook-v0.4.1-Windows-x86_64.zip",
-      "size_bytes": 38743048,
-      "size": "36.95 MB",
-      "sha256": "11d6421f9a921ca977d86ac382e8136429cd9b478eacf1d60f844fcc66d0e035",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.1-Windows-x86_64.zip"
+      "name": "Peachbrook-v0.5.0-Windows-x86_64.zip",
+      "size_bytes": 46352628,
+      "size": "44.21 MB",
+      "sha256": "ee0717cc676159fb3b2352ff642c778f811845d58c9bb064dfc6ae8aed5e1346",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.0-Windows-x86_64.zip"
     },
     {
-      "name": "Peachbrook-v0.4.1-Linux-x86_64.tar.gz",
-      "size_bytes": 29083433,
-      "size": "27.74 MB",
-      "sha256": "371440459466de745ca77bd7d9c2200270276f1f1412dea6d5a2aed45a008be8",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.1-Linux-x86_64.tar.gz"
+      "name": "Peachbrook-v0.5.0-Linux-x86_64.tar.gz",
+      "size_bytes": 36693596,
+      "size": "34.99 MB",
+      "sha256": "9ed1a493c582f39514397ced42205a2621ca0357b988515c0623fda14f2646a0",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.0-Linux-x86_64.tar.gz"
+    },
+    {
+      "name": "Peachbrook-v0.5.0-Android.apk",
+      "size_bytes": 61013117,
+      "size": "58.19 MB",
+      "sha256": "44e100b337bda56444ab02fa7b73371ec5627514c78ee0409f0ed201c55c771d",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.0-Android.apk"
     },
     {
       "name": "SHA256SUMS",
-      "size_bytes": 301,
-      "size": "301 B",
-      "sha256": "d9df8185607719ce0a519e349272e46dc16c66a5bccee28ee27912ef05725f48",
+      "size_bytes": 397,
+      "size": "397 B",
+      "sha256": "deff6855868971701f3dad334d21691c2e4812980d45834d46de8a1eb03bed87",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
