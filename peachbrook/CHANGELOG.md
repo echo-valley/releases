@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.6.0 (2026-12-13)
+
+- **Archive Release**: [`peachbrook-v0.6.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.6.0)
+- chore(ci): upgrade actions/download-artifact to v8 (Node 24) (`f6bf753`)
+- feat(m13): v0.6.0 iOS dual-track (Web/PWA + Metal IPA) & in-app .pck hotupdate engine (`1c60ea3`)
+
 ## v0.5.1 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.5.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.1)

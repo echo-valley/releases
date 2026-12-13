@@ -1,45 +1,68 @@
 {
   "project": "peachbrook",
-  "version": "v0.5.1",
-  "release_tag": "peachbrook-v0.5.1",
+  "version": "v0.6.0",
+  "engine_version_hex": 263938,
+  "release_tag": "peachbrook-v0.6.0",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.5.1",
-  "updated_at": "2026-12-13T18:24:10Z",
-  "notes": "桃溪小院 · Peachbrook v0.5.1（全链路性能优化 + Android 单指移屏与防冲突缩放）：\n- Android 全模式单指 1:1 跟手移屏与柔和惯性滑行：空手全画卷随处单指拖屏、持种子/木镰刀拖动空地移屏不丢工具、营造态单指拖屏零误摆\n- 双指 12px 捏合死区与同帧防撕裂同步结算：彻底消除双指平行移动与放大缩小的呼吸抖动冲突，聚焦锚定平滑缩放\n- 全链路性能优化（100% 零画质降级）：静态地形/营造格/图标稳态 0 重绘、向量查表与视锥剔除、HUD 脏检查与面板倒计时原位更新不断触、音景 4.4x CPU 减负，满载帧率提升 +77.9%\n- 支持 v0.5.0 Android 原地覆盖升级保留存档，以及桌面三端游戏内一键在线自更新",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.6.0",
+  "web_play_url": "https://echo-valley.github.io/releases/peachbrook/",
+  "updated_at": "2026-12-13T19:12:49Z",
+  "notes": "桃溪小院 · Peachbrook v0.6.0\n- iOS Safari / PWA 免证书在线全屏版首发（单线程 Wasm 零跨域门槛，添加到主屏幕沉浸畅玩）\n- 原生 iOS Metal 客户端（Peachbrook-v0.6.0-iOS.ipa，arm64）与全套无透明通道图标首发\n- iPhone 灵动岛与刘海屏横屏安全区自适应内缩（全 HUD 零重叠，桌面端严格 0px 偏移）\n- iOS & Android 应用内秒级 .pck 热更新引擎与三重防变砖启动守卫（64KB SHA-256 + 引擎版本核验 + 连续崩溃熔断）\n- 更新前强制双槽存档保护，跨版本进度 100% 无损延续",
   "assets": [
     {
-      "name": "Peachbrook-v0.5.1-macOS.zip",
-      "size_bytes": 69471027,
-      "size": "66.25 MB",
-      "sha256": "a4cd60651ae1d9dc2a023ee233bf00d5e96ba19bb5e283ad93d8863893c358fa",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.1-macOS.zip"
+      "name": "Peachbrook-v0.6.0-macOS.zip",
+      "size_bytes": 69821503,
+      "size": "66.59 MB",
+      "sha256": "2af5ca287f10f7344b90a16a6b0639daa743f0130b5f3db988dcf933e3c59907",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-macOS.zip"
     },
     {
-      "name": "Peachbrook-v0.5.1-Windows-x86_64.zip",
-      "size_bytes": 46384257,
-      "size": "44.24 MB",
-      "sha256": "0dc7a0cb6a86d63685f0ca783e4703d003052e03fd48d3a2582d9c52b1b20981",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.1-Windows-x86_64.zip"
+      "name": "Peachbrook-v0.6.0-Windows-x86_64.zip",
+      "size_bytes": 46735176,
+      "size": "44.57 MB",
+      "sha256": "3180df75b3e2ea17cc6c519c0cd97f2caf0ecd90787a4ce6ef5bf1da3fedda84",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-Windows-x86_64.zip"
     },
     {
-      "name": "Peachbrook-v0.5.1-Linux-x86_64.tar.gz",
-      "size_bytes": 36725176,
-      "size": "35.02 MB",
-      "sha256": "c6abcf779fc58af907ec60404400b908d42143c4820dc106b1803185e7bb97cb",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.1-Linux-x86_64.tar.gz"
+      "name": "Peachbrook-v0.6.0-Linux-x86_64.tar.gz",
+      "size_bytes": 37075928,
+      "size": "35.36 MB",
+      "sha256": "6087da632020a5e2eb617da44343d1e8a77094c1670d35812b0b6ba78ab5cce3",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-Linux-x86_64.tar.gz"
     },
     {
-      "name": "Peachbrook-v0.5.1-Android.apk",
-      "size_bytes": 61045885,
-      "size": "58.22 MB",
-      "sha256": "8f8cf4ee62f1bc48e3bdf527367d0d5defaba4fda13b74bb7f10107f117daf6a",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.5.1-Android.apk"
+      "name": "Peachbrook-v0.6.0-Android.apk",
+      "size_bytes": 61414700,
+      "size": "58.57 MB",
+      "sha256": "3109daea0f8e6b1b2352109efb71aa809703e4353f6ce9e4ad6035cbb28c7786",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-Android.apk"
+    },
+    {
+      "name": "Peachbrook-v0.6.0-iOS.ipa",
+      "size_bytes": 34235810,
+      "size": "32.65 MB",
+      "sha256": "7005fd96588672cae4f9a59a4806baef456d4f2dc553a7c57d0fe73bdc6d580f",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-iOS.ipa"
+    },
+    {
+      "name": "Peachbrook-v0.6.0-patch.pck",
+      "size_bytes": 8721444,
+      "size": "8.32 MB",
+      "sha256": "898e1838e3d19b09f856ba6def7e434547e0838dd2102f24a4b682ac07139e6d",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-patch.pck"
+    },
+    {
+      "name": "Peachbrook-v0.6.0-Web.zip",
+      "size_bytes": 19085246,
+      "size": "18.20 MB",
+      "sha256": "e371c364f08977222ca92bc033628e2681a12df26e01d1b5e858e0db32c32b11",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.6.0-Web.zip"
     },
     {
       "name": "SHA256SUMS",
-      "size_bytes": 397,
-      "size": "397 B",
-      "sha256": "cc67aa0f0ded410403885af778f07c96db30bc4ead52038552299e064fd75776",
+      "size_bytes": 675,
+      "size": "675 B",
+      "sha256": "0ad6948ef3b6f89d59cc1ee12d91c16c82b2b50ed7b4d9a8bc5e5c41ba68918d",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
