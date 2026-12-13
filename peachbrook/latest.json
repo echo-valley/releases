@@ -1,37 +1,38 @@
 {
   "project": "peachbrook",
-  "version": "v0.2.1",
-  "release_tag": "peachbrook-v0.2.1",
+  "version": "v0.3.0",
+  "release_tag": "peachbrook-v0.3.0",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.2.1",
-  "updated_at": "2026-12-13T05:57:43Z",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.3.0",
+  "updated_at": "2026-12-13T12:48:06Z",
+  "notes": "桃溪小院 · Peachbrook v0.3.0：\n- 新增游戏内在线版本检测（Releases CDN / Raw / GitHub API 三源自动回退，断网静默）\n- 新增右侧「桃溪小院 · 在线更新」面板、多线程流式下载进度条与 64KB 分块 SHA-256 强校验\n- 支持 macOS / Windows / Linux 自动保存存档并一键原子替换重启（含源码模式防误覆盖与严格白名单路径防护）",
   "assets": [
     {
-      "name": "Peachbrook-v0.2.1-macOS.zip",
-      "size_bytes": 61712718,
-      "size": "58.85 MB",
-      "sha256": "55e166d36447b75a2194a995fa22030b574d6967a2c68e01007d3bcf343ba6b0",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.2.1-macOS.zip"
+      "name": "Peachbrook-v0.3.0-macOS.zip",
+      "size_bytes": 61758789,
+      "size": "58.90 MB",
+      "sha256": "cdb34ee762a9981f314c4761675bf729968b071f7d4d68d6962aafd9a301cb29",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-macOS.zip"
     },
     {
-      "name": "Peachbrook-v0.2.1-Windows-x86_64.zip",
-      "size_bytes": 38631222,
-      "size": "36.84 MB",
-      "sha256": "d708786be14577bf9623292b5f00c55bd6a3e747da67d10d73ed606b0f2a0439",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.2.1-Windows-x86_64.zip"
+      "name": "Peachbrook-v0.3.0-Windows-x86_64.zip",
+      "size_bytes": 38678004,
+      "size": "36.89 MB",
+      "sha256": "bdf3ab3a3724639f5323e8031d0343ef8f9ed716e2e12ce299b66cf22756f651",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-Windows-x86_64.zip"
     },
     {
-      "name": "Peachbrook-v0.2.1-Linux-x86_64.tar.gz",
-      "size_bytes": 28972155,
-      "size": "27.63 MB",
-      "sha256": "0e53c852bcbeddc060dc5c0cf009832fed058c3cec8485e2a5151d5a64369144",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.2.1-Linux-x86_64.tar.gz"
+      "name": "Peachbrook-v0.3.0-Linux-x86_64.tar.gz",
+      "size_bytes": 29018898,
+      "size": "27.67 MB",
+      "sha256": "872890034dfd13c9e4b7d8e1e4a9d6bace2644ae5c2ab1e84296c3aca4c8f432",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-Linux-x86_64.tar.gz"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 301,
       "size": "301 B",
-      "sha256": "0dd18c902bbd658c05363088ad6b7a347efc11cf75f14bad3c6cde6bd5f14d14",
+      "sha256": "f45c23a4989e8e57740121ad0783a878f01c4cee8a8104814118e20c8a05aff3",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
