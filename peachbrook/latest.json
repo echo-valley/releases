@@ -1,38 +1,38 @@
 {
   "project": "peachbrook",
-  "version": "v0.3.0",
-  "release_tag": "peachbrook-v0.3.0",
+  "version": "v0.4.0",
+  "release_tag": "peachbrook-v0.4.0",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.3.0",
-  "updated_at": "2026-12-13T12:48:06Z",
-  "notes": "桃溪小院 · Peachbrook v0.3.0：\n- 新增游戏内在线版本检测（Releases CDN / Raw / GitHub API 三源自动回退，断网静默）\n- 新增右侧「桃溪小院 · 在线更新」面板、多线程流式下载进度条与 64KB 分块 SHA-256 强校验\n- 支持 macOS / Windows / Linux 自动保存存档并一键原子替换重启（含源码模式防误覆盖与严格白名单路径防护）",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.0",
+  "updated_at": "2026-12-13T13:26:54Z",
+  "notes": "桃溪小院 · Peachbrook v0.4.0（四时物候）：\n- 清波荷塘四季水景深度演化：春生菖蒲漂桃瓣绽春荷花、夏结翠莲蓬、秋映桂影摇秋苇采秋红菱、冬覆岸雪薄冰与残荷听雪掘雪莲藕，池塘宿根跨季保留进度自然蜕变\n- 东院农田四季地貌与限定种袋：新增春草莓、夏西瓜、秋南瓜、冬萝卜及底部「四时种袋」与「四时农书 · 物候历」浮卡，在长旱田跨季绝不枯萎\n- 作坊新增春荷花香茶、冰镇西瓜露、金秋南瓜饼、桂花糯米藕 4 款时令茶点（14 配方 / 33 粮仓 / 46 风物志），飞鸟订单智能匹配当季与粮仓存货零卡单\n- 同步加固在线更新白名单（全面拒绝百分号编码 URL），老版本存档 100% 无损延续",
   "assets": [
     {
-      "name": "Peachbrook-v0.3.0-macOS.zip",
-      "size_bytes": 61758789,
-      "size": "58.90 MB",
-      "sha256": "cdb34ee762a9981f314c4761675bf729968b071f7d4d68d6962aafd9a301cb29",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-macOS.zip"
+      "name": "Peachbrook-v0.4.0-macOS.zip",
+      "size_bytes": 61820722,
+      "size": "58.96 MB",
+      "sha256": "5fb1b3ae7360b16cdd638d9821dfc7f0f2122f5a4fee6266d536570dcaa14867",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.0-macOS.zip"
     },
     {
-      "name": "Peachbrook-v0.3.0-Windows-x86_64.zip",
-      "size_bytes": 38678004,
-      "size": "36.89 MB",
-      "sha256": "bdf3ab3a3724639f5323e8031d0343ef8f9ed716e2e12ce299b66cf22756f651",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-Windows-x86_64.zip"
+      "name": "Peachbrook-v0.4.0-Windows-x86_64.zip",
+      "size_bytes": 38739802,
+      "size": "36.95 MB",
+      "sha256": "d7e40a7284ddac84fca97980253f65c5c98c025b8ce7b967166623cc33c125bf",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.0-Windows-x86_64.zip"
     },
     {
-      "name": "Peachbrook-v0.3.0-Linux-x86_64.tar.gz",
-      "size_bytes": 29018898,
-      "size": "27.67 MB",
-      "sha256": "872890034dfd13c9e4b7d8e1e4a9d6bace2644ae5c2ab1e84296c3aca4c8f432",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.3.0-Linux-x86_64.tar.gz"
+      "name": "Peachbrook-v0.4.0-Linux-x86_64.tar.gz",
+      "size_bytes": 29080346,
+      "size": "27.73 MB",
+      "sha256": "e4f31c0faab787669d1e9745e25f1e1eb42dd29d8a4ef3853b090c252009f8d6",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.4.0-Linux-x86_64.tar.gz"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 301,
       "size": "301 B",
-      "sha256": "f45c23a4989e8e57740121ad0783a878f01c4cee8a8104814118e20c8a05aff3",
+      "sha256": "2dc5f73f4541b3ae3a9d836c56c646c0b7a179c2231134b1abbea351395006a4",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]

@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.4.0 (2026-12-13)
+
+- **Archive Release**: [`peachbrook-v0.4.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.4.0)
+- fix(m8): block all percent-encoded updater URLs (BUG-M8-01-R2) & align v0.4.0 verify_m8 (`e83acc0`)
+- feat(m9): implement v0.4.0 seasonal world, aquatic metamorphosis, almanac & 10-suite gate (`2e801af`)
+
 ## v0.3.0 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.3.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.3.0)
