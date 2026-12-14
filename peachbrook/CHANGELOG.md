@@ -2,6 +2,11 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.7.0 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.7.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.0)
+- feat(m14): implement v0.7.0 Peachbrook original mechanics (symbiosis, micro-weather, stream tea, workshop resonance & dynamic decors) (`92fe2df`)
+
 ## v0.6.0 (2026-12-13)
 
 - **Archive Release**: [`peachbrook-v0.6.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.6.0)
