@@ -1,37 +1,38 @@
 {
   "project": "twinrift",
-  "version": "v1.1.0",
-  "release_tag": "twinrift-v1.1.0",
+  "version": "v1.2.0",
+  "release_tag": "twinrift-v1.2.0",
   "latest_tag": "twinrift-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.1.0",
-  "updated_at": "2026-12-13T10:08:25Z",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0",
+  "updated_at": "2026-12-14T05:08:52Z",
+  "notes": "新增 macOS / Windows / Linux 三端应用内静默版本检查（三源回退）、64KB 流式 SHA-256 完整性校验下载、一键原子替换与自动重启更新（含失败 .bak 自动回滚与纯矢量更新面板）。",
   "assets": [
     {
       "name": "Twinrift-macos-universal.zip",
-      "size_bytes": 63812022,
-      "size": "60.86 MB",
-      "sha256": "78c13b8ca09e6c3c34b0f07faeb56bf198467bbe42e6677fc6d1909b08cfa802",
+      "size_bytes": 63876380,
+      "size": "60.92 MB",
+      "sha256": "65c0e1ddc8578f08b0e773cd17db799684b776f6137c483138e46f414671d1a2",
       "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-macos-universal.zip"
     },
     {
       "name": "Twinrift-windows-x86_64.zip",
-      "size_bytes": 41286276,
-      "size": "39.37 MB",
-      "sha256": "d8cbea61790c31db517c3e04b6b9255b4d66e410b3c64f0acb8d7c3508b81cae",
+      "size_bytes": 41349765,
+      "size": "39.43 MB",
+      "sha256": "48ae7888f28eb52040de47abe2ef0ec74e0a2c9ad83b60cefa77030872ba9b3c",
       "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-windows-x86_64.zip"
     },
     {
       "name": "Twinrift-linux-x86_64.tar.gz",
-      "size_bytes": 31626828,
-      "size": "30.16 MB",
-      "sha256": "f90aac81e2533b1d04dfb0b11bbfe0b7edb5ab74dc1067cde54c147ebde776f6",
+      "size_bytes": 31691040,
+      "size": "30.22 MB",
+      "sha256": "9a9a0e9ff6d27f326fb247e12b1eb58aa80be8880e088377376ca108e8441e1f",
       "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-linux-x86_64.tar.gz"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 284,
       "size": "284 B",
-      "sha256": "ba67c12fcc5ed0587926c21ad4b33acf09e48f597716a8a2af69bf7572d0bdb7",
+      "sha256": "ee2edf62ecc90206217b52091edde870176d05baa8de9891ca9f0bb52e30a4ba",
       "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-latest/SHA256SUMS"
     }
   ]
