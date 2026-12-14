@@ -1,39 +1,25 @@
 {
   "project": "peachbrook",
-  "version": "v0.9.0",
+  "version": "v0.9.1",
   "engine_version_hex": 263938,
-  "release_tag": "peachbrook-v0.9.0",
+  "release_tag": "peachbrook-v0.9.1",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.0",
-  "updated_at": "2026-12-14T14:02:44Z",
-  "notes": "《桃溪小院 · Peachbrook》v0.9.0：后山「云雾茶山 · 竹林溪谷」、离线《桃桃山灵守院手记》、山灵四时小穿搭与移动端轻柔触感\n- 北麓原创空间「云雾茶山 · 竹林溪谷」：声望 >= 180 解锁北麓云竹扉与双场景同位切镜胶囊（0.35s 素云柔雾切镜，后台小院计时不中断）；独立 1920×1080 离屏 SubViewport 烘焙舞台与单指顺弧滑采 3 道弧形茶垄（52s 萌发 + 润雨/灵风 40% 灵露）、山泉竹笕引水（90s/+30%）、竹林 3 寻珍点（春夏鲜春笋/秋冬云雾松茸 + 天象 +40% 双倍）、云雾古茶寮配方 #15 桃溪云雾青茶 & #16 竹露春笋松茸羹（翻炒共鸣 -40% 双倍产出），曲水流觞扩展至第 #9 云林竹露席 & #10 空山松风席（首创赠限定动态奇物竹笕清泉石钵 +35 舒适度），风物志扩至 65 项（新增 60 项典藏礼）\n- 离线陪伴《桃桃山灵守院手记》与 SaveManager v8：v1~v7 旧档无损升级且不误弹假离线窗；真实离线 >= 15 分钟（封顶 8 小时）推进全院与茶山计时并发放山灵巡院竹篓礼（580×468 单页宋韵素笺弹窗、支持返回键自动安...",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.1",
+  "updated_at": "2026-12-14T16:29:19Z",
+  "notes": "《桃溪小院 · Peachbrook》v0.9.1：纯 macOS Universal 通用包重新打包、Mac 原生应用内一键自更新与茶山触控板操控对齐（非破坏式保留全量移动端代码）\n- 完整保留 v0.9.0 全部最新玩法与视听成果：-95% Draw Calls 深度渲染合批、国风宣纸绘本肌理与三层暖灯柔光、后山「云雾茶山 · 竹林溪谷」、离线《桃桃山灵守院手记》、桃桃山灵四时小穿搭与 65 项风物志\n- 恢复 macOS Universal（Apple Silicon arm64 + Intel x86_64）Retina 通用导出预设与游戏内一键在线自动更新（3 源回退 + 64KB 流式 SHA-256 校验 + 自动存档 + POSIX 原子 .app 替换重启 + 只读卷/源码态安全保护）\n- Mac 原生操控全场景对齐：后山「云雾茶山」完整支持触控板免长按顺弧滑采、鼠标按住连采、双指 PanGesture/MagnifyGesture 移屏缩放与 Esc 优先返回小院，桌面端 ControlsPanel 自适应隐藏手机震动钮\n- 非破坏式工程与开关化 CI 流水线：零删除任何 Android/iOS 代...",
   "assets": [
     {
-      "name": "Peachbrook-v0.9.0-iOS.ipa",
-      "size_bytes": 34461442,
-      "size": "32.86 MB",
-      "sha256": "bf63b58127eb345ab182e7cce6c4da78839be03742cd2365423354d243d35c72",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.0-iOS.ipa"
-    },
-    {
-      "name": "Peachbrook-v0.9.0-Android.apk",
-      "size_bytes": 61645625,
-      "size": "58.79 MB",
-      "sha256": "72c537cf70351058945a196977d38a193ae6708dc58ab1915641851c473a8884",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.0-Android.apk"
-    },
-    {
-      "name": "Peachbrook-v0.9.0-patch.pck",
-      "size_bytes": 8954808,
-      "size": "8.54 MB",
-      "sha256": "c57e01bc38ae4de585a617896c9a7298901780864f1861c4e214e14fc5059c27",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.0-patch.pck"
+      "name": "Peachbrook-v0.9.1-macOS.zip",
+      "size_bytes": 68794395,
+      "size": "65.61 MB",
+      "sha256": "d6e1f21ab1d7ba4c0a227925be2af282e5ad4e3effe94db6b420149390cfefd0",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.1-macOS.zip"
     },
     {
       "name": "SHA256SUMS",
-      "size_bytes": 282,
-      "size": "282 B",
-      "sha256": "7bbf512bfaf167cbe5bcba06149d8664446c1a7e06b5936f24960d7dcddb21c7",
+      "size_bytes": 94,
+      "size": "94 B",
+      "sha256": "b745de5392473e08d97f68451cf50236fb06b828671bffc5a8f107ebf6ec293f",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]

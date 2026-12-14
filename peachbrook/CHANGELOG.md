@@ -2,6 +2,11 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.9.1 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.9.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.1)
+- feat(release): v0.9.1 non-destructive macOS repackage, self-updater & switchable CI (`492d779`)
+
 ## v0.9.0 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.9.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.0)
