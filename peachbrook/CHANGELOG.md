@@ -2,6 +2,11 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.7.1 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.7.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.1)
+- chore(release): v0.7.1 converge to mobile-only (iOS & Android + .pck hotpatch) and close v0.7.0 UI P3s (`c8588a8`)
+
 ## v0.7.0 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.7.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.0)
