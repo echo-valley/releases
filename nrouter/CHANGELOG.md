@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.13-merlin (2026-12-14)
+
+- **Archive Release**: [`nrouter-v0.1.13-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.13-merlin)
+- fix(nrouter): prevent EMFILE zombie forwarder, raise nofile limit, rotate logs, and invoke /bin/sh (`2173275`)
+- fix(release): limit frontend dispatch to required metadata (#22) (`8d133fc`)
+
 ## v0.1.12-merlin (2026-12-12)
 
 - **Archive Release**: [`nrouter-v0.1.12-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.12-merlin)
