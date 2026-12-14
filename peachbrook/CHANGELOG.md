@@ -2,6 +2,13 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.7.2 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.7.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.2)
+- fix(v0.7.2): prevent dynamic atlas overflow corruption and lost inflight batches (QA-V072-P1-01/P1-02/P3-01) (`647822e`)
+- fix(tests): disable vsync and await frame_post_draw in verify_m15.gd for fast deterministic GPU runs (`730161f`)
+- feat(m15/v0.7.2): mobile GPU rendering batching, offscreen pre-baking & zero ObjectDB leak (`40f566b`)
+
 ## v0.7.1 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.7.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.1)

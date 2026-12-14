@@ -1,39 +1,39 @@
 {
   "project": "peachbrook",
-  "version": "v0.7.1",
+  "version": "v0.7.2",
   "engine_version_hex": 263938,
-  "release_tag": "peachbrook-v0.7.1",
+  "release_tag": "peachbrook-v0.7.2",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.1",
-  "updated_at": "2026-12-14T06:49:21Z",
-  "notes": "桃溪小院 · Peachbrook v0.7.1\n- 发行平台精简聚焦纯移动端原生双端：仅保留 iOS 原生 Metal IPA、Android 通用签名 APK 与双端共享 .pck 应用内秒级热更资源包\n- 彻底移除 Linux、Web/PWA 与桌面端发行构建及 GitHub Pages，加速云端发版流水线并精简更新引擎\n- 收口 v0.7.0 两项轻量交互细节：流觞雅席面板状态条复用样式缓存降低分配开销，[一键配席] 缺货时温和提示缺失材料名而不静默替换\n- 现有 v0.6.0 / v0.7.0 iOS 与 Android 客户端支持直接通过 Peachbrook-v0.7.1-patch.pck 应用内一键秒级免重装热更",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.2",
+  "updated_at": "2026-12-14T11:17:38Z",
+  "notes": "《桃溪小院 · Peachbrook》v0.7.2：纯移动端 GPU 深度渲染合批防发热与零泄漏升级\n- 移动端渲染深度合批：CourtyardTerrain / CourtyardStream / DecorStaticBake 离屏 SubViewport 预烘焙、固定建筑 WorldSpriteAtlas 与 HUD VectorIconAtlas @2x 动态共享图集、单一顶层 UnshadedGlowLayer 柔光通道与农田按通道合批，真 GPU 同屏 Draw Calls 暴降 -95.1% ~ -96.7%（常规 < 130 DC、极限满载 < 220 DC）\n- 动态图集长会话防溢出与原子无损重置：VectorIconControl 紧凑正方形烘焙（全 10 面板零溢出），SpriteAtlasBaker 非破坏性满溢回退与全量活跃订阅节点自动重绘刷新\n- 退出资源彻底回收：AudioSynth 与主场景退场显式释放，实现 0 ObjectDB instances leaked / 0 Orphan StringName\n- 纯移动端双端发行：提供 iOS IPA、Android APK 与面向 v0...",
   "assets": [
     {
-      "name": "Peachbrook-v0.7.1-iOS.ipa",
-      "size_bytes": 34229576,
-      "size": "32.64 MB",
-      "sha256": "b24d0b29f76c65e56a24604513ff71bf2582a128ea720176e853a7512e8bbaf1",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.1-iOS.ipa"
+      "name": "Peachbrook-v0.7.2-iOS.ipa",
+      "size_bytes": 34281532,
+      "size": "32.69 MB",
+      "sha256": "34550981841122471dc2563aad3ff29e34993353e3bd64be543450fc91f17785",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.2-iOS.ipa"
     },
     {
-      "name": "Peachbrook-v0.7.1-Android.apk",
-      "size_bytes": 61406028,
-      "size": "58.56 MB",
-      "sha256": "4c4ab59d64e7bb9a5f27b8baa319937e8deaae82250a5b9c2ca992b3c4ad2e18",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.1-Android.apk"
+      "name": "Peachbrook-v0.7.2-Android.apk",
+      "size_bytes": 61459813,
+      "size": "58.61 MB",
+      "sha256": "3d05af6dcaf3c027f403fcf8ba5a132387b3178a80a2d539bbe79a52d40dcbb1",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.2-Android.apk"
     },
     {
-      "name": "Peachbrook-v0.7.1-patch.pck",
-      "size_bytes": 8716924,
-      "size": "8.31 MB",
-      "sha256": "9faaa71a8904c1a73a99d04e47f3d943fe0f8dcfe96074b7b7eb742b74c5e7b3",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.1-patch.pck"
+      "name": "Peachbrook-v0.7.2-patch.pck",
+      "size_bytes": 8770972,
+      "size": "8.36 MB",
+      "sha256": "3c3aa28473a1458161998683183a3ec15ce57df419c38f8d08a56249a9fb9219",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.2-patch.pck"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 282,
       "size": "282 B",
-      "sha256": "1a982326edf0505920b1ffe2adffe29f29f2d9013a0a5ca083213824b241ea55",
+      "sha256": "2ceade7b553067376180c6171cecd98a7107b6fa5e7b75de2f226c3365dea1be",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
