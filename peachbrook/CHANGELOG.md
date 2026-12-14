@@ -2,6 +2,11 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.8.0 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.8.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.8.0)
+- feat(m16): v0.8.0 Xuan-paper watercolor texture, water glints/reflections, skylight shadows, 3-layer glow & Song-style stationery HUD (`895755b`)
+
 ## v0.7.2 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.7.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.2)
