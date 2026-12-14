@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.9.0 (2026-12-14)
+
+- **Archive Release**: [`peachbrook-v0.9.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.0)
+- fix(v0.9.0): resolve Round-1 QA-V090-01~05 hotfix & adversarial regressions (`686ce5d`)
+- feat(m17/v0.9.0): add Misty Tea Mountain, Offline Spirit Journal, 4 seasonal outfits & mobile cozy haptics (`a2e42e6`)
+
 ## v0.8.0 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.8.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.8.0)
