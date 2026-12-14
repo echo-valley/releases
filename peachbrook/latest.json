@@ -6,63 +6,63 @@
   "latest_tag": "peachbrook-latest",
   "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.7.0",
   "web_play_url": "https://echo-valley.github.io/releases/peachbrook/",
-  "updated_at": "2026-12-14T05:12:07Z",
+  "updated_at": "2026-12-14T05:22:54Z",
   "notes": "桃溪小院 · Peachbrook v0.7.0\n- 「桃溪灵脉 · 共生灵田」与四时微天象首发：十字相邻异种作物激活草木共生（+20% 提速）并凝结「桃溪灵露」，晴风/润雨/灵风(流萤)/雪霁动态生态联动\n- 「桃溪曲水流觞 · 顺水漂流茶席」首发：西坡流觞木津自由设席放舟，顺桃溪实景漂越全院、偶遇凉亭村民称赞加好感，解锁 8 道诗意雅席与 4 位山外隐士回音舟奇遇\n- 「山灵百工 · 匠心共鸣」上线：作坊运转轻触助力即刻削减 40% 剩余耗时并产出双倍臻品\n- 新增「听雨竹水车」与「流萤风铃架」2 款动态生态营造奇物，桃源风物志扩容至 57 项（新增 50 项桃溪知音典藏礼）\n- 存档升级 v7 全兼容 v1~v6；现有 v0.6.0 iOS / Android 客户端支持通过 Peachbrook-v0.7.0-patch.pck 应用内一键秒级免重装热更",
   "assets": [
     {
       "name": "Peachbrook-v0.7.0-macOS.zip",
-      "size_bytes": 69925218,
+      "size_bytes": 69925210,
       "size": "66.69 MB",
-      "sha256": "3cd766757cee708bccc231f55fef16075cd1b09efd841ec821d6f6aadb98016d",
+      "sha256": "baa2d269bdff9ae408e0b80ac6b8640097828df68f6da20c8f89e683ba7e297f",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-macOS.zip"
     },
     {
       "name": "Peachbrook-v0.7.0-Windows-x86_64.zip",
       "size_bytes": 46839055,
       "size": "44.67 MB",
-      "sha256": "16dde3556af0ae6cc87ba7ccfccb3ddeb237a4e8e14264d497e108a1c0826656",
+      "sha256": "cace9675a5a6e9ffcbed07f94c31e9a0b08dd304f49ac4ddb8d7d34f20df2f84",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-Windows-x86_64.zip"
     },
     {
       "name": "Peachbrook-v0.7.0-Linux-x86_64.tar.gz",
-      "size_bytes": 37179150,
+      "size_bytes": 37179175,
       "size": "35.46 MB",
-      "sha256": "c2fa7af6ede6d3d2c247e08ddcec72d3d9dcb952c7bd88e9580ea4d725826adb",
+      "sha256": "17bb89dd56a4df8b02047c8ef839c8e30d90aaf8be672705108bfbe5688ef5f2",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-Linux-x86_64.tar.gz"
     },
     {
       "name": "Peachbrook-v0.7.0-Android.apk",
       "size_bytes": 61517287,
       "size": "58.67 MB",
-      "sha256": "c62b54c8004f5e38fad9270a159b8e6dff06731a0fd532184b1901372038693b",
+      "sha256": "b7e1b031cd010f0621dd6f0a36c9525d42c792c37e9ee387fa5ae83d3f7f09ab",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-Android.apk"
     },
     {
       "name": "Peachbrook-v0.7.0-iOS.ipa",
-      "size_bytes": 34339617,
+      "size_bytes": 34339618,
       "size": "32.75 MB",
-      "sha256": "8e974d22a4f48ff6fff9f5fdd4249bf358cfedb394caa87392aeea776d7df39e",
+      "sha256": "9b27dfa92c32f467d80c66095b6d18624e73eedd917f1effb813a2b19dd188f9",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-iOS.ipa"
     },
     {
       "name": "Peachbrook-v0.7.0-patch.pck",
       "size_bytes": 8827912,
       "size": "8.42 MB",
-      "sha256": "11d19a394c70203f7606c4b58bb577125f32208458da4ca871f0fe83137b9f15",
+      "sha256": "275ae954466f7311f72fdb69e7cbf62e25de2ef5059e6f2c45c16da6fc18188d",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-patch.pck"
     },
     {
       "name": "Peachbrook-v0.7.0-Web.zip",
-      "size_bytes": 19189059,
+      "size_bytes": 19189064,
       "size": "18.30 MB",
-      "sha256": "bf56d81d31a3f2316865fbfb8ef8e93e390eafcdcbe56f337bcc8c2cbf56ae0c",
+      "sha256": "e9f0c70171f85ad2376286aec46c006c4d05c20c00870eb34af0023332f0a8f5",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.7.0-Web.zip"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 675,
       "size": "675 B",
-      "sha256": "f0026b4baddc1e07e20ddcf274fa4e8d0e3d1fe7140df6769aca7a38ba8bb5a9",
+      "sha256": "fc41b500715c97412e876a3088cab78df03f20d57be7f4f2d91f2a3a48e0fb66",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
