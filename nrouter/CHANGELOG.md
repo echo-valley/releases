@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.14-merlin (2026-12-15)
+
+- **Archive Release**: [`nrouter-v0.1.14-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.14-merlin)
+- perf(nrouter): single-hop hot-swappable VPN SOCKS5, warn default logs, and runtime log rotation
+- perf(nrouter): single-hop hot-swappable VPN SOCKS5, warn default logs, and runtime log rotation (`4c58e09`)
+
 ## v0.1.13-merlin (2026-12-14)
 
 - **Archive Release**: [`nrouter-v0.1.13-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.13-merlin)
