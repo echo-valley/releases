@@ -2,6 +2,12 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v0.9.2 (2026-12-15)
+
+- **Archive Release**: [`peachbrook-v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2)
+- fix(ci): direct publish single-macOS release without Actions Artifacts quota (`3a6a5e7`)
+- feat(m18): v0.9.2 Mac Retina 4K crispness upgrade with @2x/@3x Metal MSAA_4X & 19-suite gate (`97c211a`)
+
 ## v0.9.1 (2026-12-14)
 
 - **Archive Release**: [`peachbrook-v0.9.1`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.1)

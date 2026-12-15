@@ -1,25 +1,25 @@
 {
   "project": "peachbrook",
-  "version": "v0.9.1",
+  "version": "v0.9.2",
   "engine_version_hex": 263938,
-  "release_tag": "peachbrook-v0.9.1",
+  "release_tag": "peachbrook-v0.9.2",
   "latest_tag": "peachbrook-latest",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.1",
-  "updated_at": "2026-12-14T16:29:19Z",
-  "notes": "《桃溪小院 · Peachbrook》v0.9.1：纯 macOS Universal 通用包重新打包、Mac 原生应用内一键自更新与茶山触控板操控对齐（非破坏式保留全量移动端代码）\n- 完整保留 v0.9.0 全部最新玩法与视听成果：-95% Draw Calls 深度渲染合批、国风宣纸绘本肌理与三层暖灯柔光、后山「云雾茶山 · 竹林溪谷」、离线《桃桃山灵守院手记》、桃桃山灵四时小穿搭与 65 项风物志\n- 恢复 macOS Universal（Apple Silicon arm64 + Intel x86_64）Retina 通用导出预设与游戏内一键在线自动更新（3 源回退 + 64KB 流式 SHA-256 校验 + 自动存档 + POSIX 原子 .app 替换重启 + 只读卷/源码态安全保护）\n- Mac 原生操控全场景对齐：后山「云雾茶山」完整支持触控板免长按顺弧滑采、鼠标按住连采、双指 PanGesture/MagnifyGesture 移屏缩放与 Esc 优先返回小院，桌面端 ControlsPanel 自适应隐藏手机震动钮\n- 非破坏式工程与开关化 CI 流水线：零删除任何 Android/iOS 代...",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2",
+  "updated_at": "2026-12-15T05:36:22Z",
+  "notes": "《桃溪小院 · Peachbrook》v0.9.2：Mac Retina 高分屏 4K 超清锐化升级（支持 v0.9.1 Mac 应用内一键在线更新）\n- 原生 Retina HiDPI + macOS Apple Metal 硬件 MSAA_4X：锁定 allow_hidpi=true、canvas_items、关闭低分像素对齐，macOS 启用原生 Metal Forward Mobile（renderer/rendering_method.macos=mobile）与主 Viewport MSAA_4X 抗锯齿，完整保留移动端 gl_compatibility 轻省配置\n- 四大离屏画卷 SubViewport 桌面 @2x 4K 超采样：CourtyardTerrain、CourtyardStream、DecorStaticBake 升级至 3840×2400，TeaMountainStage 升级至 3840×2160，均开启 MSAA_4X 与 oversampling_override=2.0，稳态维持 1 次纹理 Draw Call\n- 世界建筑/林木与 HUD 矢量图标 @3x 刀锋级 4096×40...",
   "assets": [
     {
-      "name": "Peachbrook-v0.9.1-macOS.zip",
-      "size_bytes": 68794395,
+      "name": "Peachbrook-v0.9.2-macOS.zip",
+      "size_bytes": 68800258,
       "size": "65.61 MB",
-      "sha256": "d6e1f21ab1d7ba4c0a227925be2af282e5ad4e3effe94db6b420149390cfefd0",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.1-macOS.zip"
+      "sha256": "6e510b6c0f0f22d488ac6488b93b99535c4c09f2656beee6e82b9c7183e1a54a",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.2-macOS.zip"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 94,
       "size": "94 B",
-      "sha256": "b745de5392473e08d97f68451cf50236fb06b828671bffc5a8f107ebf6ec293f",
+      "sha256": "5a59329946c19edb844c9411f8f67f99d4160f5e367f26696a3b2075cd66d8c5",
       "download_url": "https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS"
     }
   ]
