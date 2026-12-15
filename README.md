@@ -8,7 +8,7 @@
 
 | 项目 | 文档目录 | 最新版本 | 滚动直链 | 变更日志 |
 | --- | --- | --- | --- | --- |
-| **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.14-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
+| **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.15-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | `v1.2.0` | [`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | `v0.9.2` | [`peachbrook-latest`](https://github.com/echo-valley/releases/releases/tag/peachbrook-latest) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
 

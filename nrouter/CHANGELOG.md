@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.15-merlin (2026-12-15)
+
+- **Archive Release**: [`nrouter-v0.1.15-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.15-merlin)
+- ci(nrouter): upload Merlin build artifacts to Aliyun OSS deploy-artifacts (`3ab43b3`)
+- feat(nrouter): add optional external SOCKS5 outbound with stealthy more-menu UI (`44b32dd`)
+
 ## v0.1.14-merlin (2026-12-15)
 
 - **Archive Release**: [`nrouter-v0.1.14-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.14-merlin)
