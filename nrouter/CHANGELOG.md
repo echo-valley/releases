@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.16-merlin (2026-12-15)
+
+- **Archive Release**: [`nrouter-v0.1.16-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.16-merlin)
+- feat(nrouter): scoped Fake-IP remote resolution for external SOCKS5 domain rules
+- feat(nrouter): use scoped Fake-IP for external SOCKS5 domain rules (`fa4defa`)
+
 ## v0.1.15-merlin (2026-12-15)
 
 - **Archive Release**: [`nrouter-v0.1.15-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.15-merlin)
