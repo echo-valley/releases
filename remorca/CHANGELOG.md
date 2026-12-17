@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.22 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.22`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.22)
+- fix(remote-desktop): keep native video visible over workspace chrome
+
 ## v1.0.21 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.21`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.21)
