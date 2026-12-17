@@ -2,6 +2,15 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.27 (2026-12-17)
+
+**修复**
+
+- 减少打开群组存储时的同步 SQLite 工作，保留旧版群公告。
+- 远程桌面连接提示及菜单动画。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.27)
+
 ## v1.0.26 (2026-12-17)
 
 **修复**
