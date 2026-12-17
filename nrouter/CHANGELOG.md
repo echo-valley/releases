@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.17-merlin (2026-12-17)
+
+**修复**
+
+- 华硕梅林上的白名单设备使用自动 DNS 时，公网域名仍受路由器 VPN 分流的问题。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin)
+
 ## v0.1.16-merlin (2026-12-15)
 
 - **Archive Release**: [`nrouter-v0.1.16-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.16-merlin)
