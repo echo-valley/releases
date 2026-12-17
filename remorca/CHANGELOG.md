@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.23 (2026-12-17)
+
+**优化**
+
+- 更新日志按新功能、修复和优化展示，精简构建信息并保留下载和校验入口。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.23)
+
 ## v1.0.22 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.22`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.22)
