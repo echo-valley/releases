@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.17 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.17`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.17)
+- perf(remote-desktop): eliminate drag WebRTC pacer queue lag with H.265-first & H.264 auto-fallback
+
 ## v1.0.16 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.16`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.16)
