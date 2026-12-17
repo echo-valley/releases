@@ -1,0 +1,84 @@
+# Remorca Changelog
+
+<!-- remorca-changelog-top -->
+
+## v1.0.13 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.13`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.13)
+- 修复打包版本下懒加载 IPC 注册器导致主控端信令事件（`session_answer` / `ice_candidate` / 状态变更）丢失、连接超时的问题。
+- 加固被控端画面采集、Windows 回环回退机制与会话状态机稳定性。
+
+## v1.0.12 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.12`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.12)
+- 重构为零依赖原生远程桌面全链路：彻底移除外部组网与远控软件依赖，内置原生被控端、主控端与 WebRTC 信令。
+- 引入跨平台 Rust 键鼠注入器（macOS `CGEvent` / Windows Win32 动态 DPI `SendInput`），内置断连自动释放按键防卡键保护，并完成双端打包集成。
+
+## v1.0.11 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.11`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.11)
+- 升级主对话及全部子线程视图中「我发送的消息」样式，统一采用与侧边栏选中置顶机器人一致的宝石蓝表面与高对比度（WCAG AAA）配色，兼顾深浅双主题可读性。
+
+## v1.0.10 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.10`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.10)
+- 修复 Electron 严格 WebRTC UDP 隔离策略导致主窗口收集不到 ICE 候选而黑屏卡死的问题：在保持子帧与内嵌 WebView 隔离的前提下，为远程桌面会话按需授予作用域限定的 UDP 策略租约。
+- 增强建连前停滞检测与诊断提示浮层。
+
+## v1.0.9 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.9`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.9)
+- 修复远程桌面连接后可能出现的黑屏问题：增加接收端解码能力探测、SDP 级别协商以及 HEVC 解码异常时自动回退至 H.264。
+- 增强中继链路关键帧恢复与视频播放竞态处理。
+
+## v1.0.8 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.8`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.8)
+- 正式更名为 **Remorca**，统一发布工作流、Release 标识与分发路径。
+- 双端安装包文件名正式携带版本号（`remorca-macos-arm64-<tag>.dmg/.zip`、`remorca-windows-x64-<tag>.exe`），便于区分与归档。
+
+## v1.0.7 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.7`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.7)
+- 修复远程桌面统一账号登录请求错误命中控制平面域名导致的 `HTTP 401` 登录失败问题，收敛业务 API 请求至 `https://degenerates.site`。
+
+## v1.0.6 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.6`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.6)
+- 优化群聊串行接单过程展示：未 `@` 指定成员的群消息在单条原地状态行内实时呈现候选评估、接力转交与最终接单回复，消除多条堆叠状态栏。
+- 支持按单条消息粒度精准停止串行接单波次，不影响群内其他正在工作的成员。
+
+## v1.0.5 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.5`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.5)
+- 远程桌面接入统一账号单点登录（SSO）与本地加密凭证库自动同步。
+- 同账号下已绑定设备支持免弹窗一键直连，优化账号栏、登录弹窗与节点卡片体验。
+
+## v1.0.4 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.4`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.4)
+- 新增原生 WebRTC 远程桌面工作台，支持节点自动发现、安全凭证管理、视频画面自适应坐标映射与二进制键鼠输入传输。
+
+## v1.0.3 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.3`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.3)
+- 净化主群聊消息流：自动折叠内部协调回执与空白轮次（`NO_REPLY`），仅展示真实接单或公开回复，同时完整保留子线程记录。
+- 支持在侧边栏隐藏及恢复机器人会话。
+- 增强用户发送消息气泡的视觉区分度，并新增群成员实时工作状态浮层。
+
+## v1.0.2 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.2`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.2)
+- 优化群组公告交互：移除顶栏下方独立公告条，将入口收拢至房间顶栏右侧，释放主对话空间。
+- 升级群组公告弹窗为固定高度的查看/编辑双模式弹窗，保留 `@成员` 自动补全、快捷键保存与草稿隔离。
+- 优化双端构建流水线工具链与依赖指纹缓存，显著缩短发版构建耗时。
+
+## v1.0.1 (2026-12-16)
+
+- **Archive Release**: [`remorca-v1.0.1`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.1)
+- 全新极简深色/浅色视觉体系：统一卡片圆角、对话消息层级、顶部待办浮条与动效规范。
+- 侧边栏支持置顶机器人与群组，并在统一置顶区域聚合展示，便于快速定位。
+- 新增群聊单回复者串行调度与群组公告功能，支持使用 `@成员` 明确职责与边界，辅助系统精准路由回复。
+- 隐藏群聊主时间线中的事项评论噪音活动，评论仍保留在对应事项详情中查看。
+- 修复本地自定义 Codex Profile 与自定义模型配置加载兼容问题。
+- 补齐 macOS（Apple Silicon）DMG/ZIP 确定性 Ad-hoc 签名与 Windows x64 双端自动化发版构建。

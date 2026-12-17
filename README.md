@@ -11,6 +11,7 @@
 | **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.16-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | `v1.2.0` | [`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | `v0.9.2` | [`peachbrook-latest`](https://github.com/echo-valley/releases/releases/tag/peachbrook-latest) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
+| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.13`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.13) | [`remorca-latest`](https://github.com/echo-valley/releases/releases/tag/remorca-latest) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 
 ## 下载链接与元数据规范
 
@@ -40,6 +41,11 @@ releases/
 │   └── CHANGELOG.md           # 版本变更记录
 ├── twinrift/                  # Twinrift（macOS / Windows / Linux 三端游戏）发布元数据
 │   ├── README.md              # 三端下载表、运行说明与联机指引
+│   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
+│   ├── SHA256SUMS             # 最新版本校验清单
+│   └── CHANGELOG.md           # 版本变更记录
+├── remorca/                   # Remorca（macOS / Windows 桌面客户端）发布元数据
+│   ├── README.md              # 最新版本 OSS 直链下载表与安装指引
 │   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
 │   ├── SHA256SUMS             # 最新版本校验清单
 │   └── CHANGELOG.md           # 版本变更记录
