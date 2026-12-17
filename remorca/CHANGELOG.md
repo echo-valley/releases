@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.18 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.18`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.18)
+- feat(remote-desktop): switch to full-pipeline Rust native media engine (orca-remote-engine)
+
 ## v1.0.17 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.17`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.17)
