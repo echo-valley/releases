@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.15 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.15`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.15)
+- ci(release): sync public installation guide and changelogs to echo-valley/releases
+
 ## v1.0.14 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.14`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.14)
