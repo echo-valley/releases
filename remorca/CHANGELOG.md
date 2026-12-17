@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.21 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.21`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.21)
+- fix(remote-desktop): use Windows HEVC extension for GPU decoding
+
 ## v1.0.20 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.20`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.20)
