@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.19 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.19`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.19)
+- fix(remote-desktop): avoid Windows H.264 first-frame buffering
+
 ## v1.0.18 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.18`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.18)
