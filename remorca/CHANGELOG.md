@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.16 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.16`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.16)
+- feat(remote-desktop): add persistent floating viewer with device switcher, Retina resolution & account registration
+
 ## v1.0.15 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.15`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.15)
