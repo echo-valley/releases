@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.28 (2026-12-17)
+
+**修复**
+
+- 调整 Mac 被控端的隐私遮罩和远程键鼠事件处理，减少画面卡住和输入失效。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.28)
+
 ## v1.0.27 (2026-12-17)
 
 **修复**
