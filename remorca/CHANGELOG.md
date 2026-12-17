@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.24 (2026-12-17)
+
+**新功能**
+
+- add stream settings and host privacy screen
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.24)
+
 ## v1.0.23 (2026-12-17)
 
 **优化**
