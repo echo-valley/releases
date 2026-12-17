@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.25 (2026-12-17)
+
+**修复**
+
+- Windows 远控 Mac 时，复制、剪切和粘贴快捷键现在由被控 Mac 响应。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.25)
+
 ## v1.0.24 (2026-12-17)
 
 **新功能**
