@@ -2,6 +2,15 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.30 (2026-12-17)
+
+**修复**
+
+- 远程桌面工具栏菜单互斥，切换时只显示一个。
+- macOS 静止桌面丢帧与连接中显示器尺寸过时的问题。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.30)
+
 ## v1.0.29 (2026-12-17)
 
 **修复**
