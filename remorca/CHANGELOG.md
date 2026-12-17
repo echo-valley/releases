@@ -2,6 +2,11 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.20 (2026-12-17)
+
+- **Archive Release**: [`remorca-v1.0.20`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.20)
+- fix(remote-desktop): prefer Windows H.264 GPU decoding
+
 ## v1.0.19 (2026-12-17)
 
 - **Archive Release**: [`remorca-v1.0.19`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.19)
