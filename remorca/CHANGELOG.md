@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.41 (2026-12-18)
+
+**修复**
+
+- clarify macOS permissions and align device actions
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.41)
+
 ## v1.0.40 (2026-12-18)
 
 **新功能**
