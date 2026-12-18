@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.31 (2026-12-18)
+
+**修复**
+
+- 远程桌面画质菜单底部露出黑角，缩短分辨率和刷新率列表。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.31)
+
 ## v1.0.30 (2026-12-17)
 
 **修复**
