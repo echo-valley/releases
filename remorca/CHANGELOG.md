@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.32 (2026-12-18)
+
+**新功能**
+
+- upgrade device inspector panel with host hardware/display/LAN metadata and live bitrate
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.32)
+
 ## v1.0.31 (2026-12-18)
 
 **修复**
