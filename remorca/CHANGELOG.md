@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.35 (2026-12-18)
+
+**新功能**
+
+- add zero-certificate Ed25519 verification &.blockmap differential auto-updater
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.35)
+
 ## v1.0.34 (2026-12-18)
 
 **修复**
