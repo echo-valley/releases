@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.38 (2026-12-18)
+
+**新功能**
+
+- group sidebar into three sections with search inside My Devices
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.38)
+
 ## v1.0.37 (2026-12-18)
 
 **新功能**
