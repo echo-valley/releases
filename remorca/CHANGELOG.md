@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.34 (2026-12-18)
+
+**修复**
+
+- eliminate duplicate remorca-latest public release and push metadata before tagging
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.34)
+
 ## v1.0.33 (2026-12-18)
 
 **新功能**
