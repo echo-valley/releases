@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.40 (2026-12-18)
+
+**新功能**
+
+- realtime update push, minimal update card, hot-bundle + macOS local cert TCC persistence, and auto-update on connect
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.40)
+
 ## v1.0.39 (2026-12-18)
 
 **修复**
