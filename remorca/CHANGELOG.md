@@ -2,6 +2,15 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.37 (2026-12-18)
+
+**新功能**
+
+- switch bundle identity to com.echovalley.remorca / Remorca.app & fix Electron session.fetch empty response.url
+- display Headscale IP/tag, live RTT, SSH command & speed-based route selection
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.37)
+
 ## v1.0.36 (2026-12-18)
 
 **修复**
