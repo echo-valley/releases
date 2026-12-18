@@ -4,7 +4,6 @@
 
 - **当前版本**：`v1.0.33`（发布时间：`2026-12-18T09:49:48Z`）
 - **版本存档**：[`remorca-v1.0.33`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.33)
-- **滚动最新**：[`remorca-latest`](https://github.com/echo-valley/releases/releases/tag/remorca-latest)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
 ## 免登录直链下载（`v1.0.33`）

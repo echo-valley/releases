@@ -6,26 +6,22 @@
 
 ## 托管项目清单
 
-| 项目 | 文档目录 | 最新版本 | 滚动直链 | 变更日志 |
+| 项目 | 文档目录 | 最新版本 | 机读元数据 | 变更日志 |
 | --- | --- | --- | --- | --- |
-| **NRouter** | [`nrouter/`](nrouter/README.md) | `v0.1.17-merlin` | [`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
-| **Twinrift** | [`twinrift/`](twinrift/README.md) | `v1.2.0` | [`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
-| **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | `v0.9.2` | [`peachbrook-latest`](https://github.com/echo-valley/releases/releases/tag/peachbrook-latest) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
-| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.33`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.33) | [`remorca-latest`](https://github.com/echo-valley/releases/releases/tag/remorca-latest) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
+| **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.17-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
+| **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
+| **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
+| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.33`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.33) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 
 ## 下载链接与元数据规范
 
 所有托管项目遵循统一的 URL 约定，用户与自动化脚本无需登录 GitHub 即可直接拉取：
 
-- **滚动最新直链（始终指向最新正式版）**：
-  ```text
-  https://github.com/echo-valley/releases/releases/download/<project>-latest/<asset>
-  ```
-- **不可变历史版本存档**：
+- **不可变版本存档直链（每版唯一 Release）**：
   ```text
   https://github.com/echo-valley/releases/releases/download/<project>-<version>/<asset>
   ```
-- **机读版本与校验元数据**：
+- **稳定机读版本与校验元数据（始终指向最新正式版）**：
   ```text
   https://raw.githubusercontent.com/echo-valley/releases/main/<project>/latest.json
   ```
@@ -41,6 +37,11 @@ releases/
 │   └── CHANGELOG.md           # 版本变更记录
 ├── twinrift/                  # Twinrift（macOS / Windows / Linux 三端游戏）发布元数据
 │   ├── README.md              # 三端下载表、运行说明与联机指引
+│   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
+│   ├── SHA256SUMS             # 最新版本校验清单
+│   └── CHANGELOG.md           # 版本变更记录
+├── peachbrook/                # Peachbrook（桃溪小院 · macOS Universal 游戏）发布元数据
+│   ├── README.md              # 最新版本下载表与安装更新指引
 │   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
 │   ├── SHA256SUMS             # 最新版本校验清单
 │   └── CHANGELOG.md           # 版本变更记录
@@ -67,8 +68,7 @@ releases/
 
 ## 部署与发布
 
-- **上游自动化发布**：各私有源码仓（如 `merlin-anyconnect-router`、`twinrift`）在 GitHub Actions 发版流程中，通过最小权限 Fine-grained PAT（仅授予本仓库 `Contents: Read and write`）自动完成：
-  1. 创建或更新不可变版本存档 Release（`<project>-<version>`）；
-  2. 同步更新本仓库 `main` 分支对应 `<project>/` 目录下的文档与校验文件，并刷新根 `README.md` 中的最新版本号；
-  3. 移动滚动标签 `<project>-latest` 并刷新对应的滚动 Release 附件。
+- **上游自动化发布**：各私有源码仓（如 `merlin-anyconnect-router`、`twinrift`、`Peachbrook`、`remorca`）在 GitHub Actions 发版流程中，通过最小权限 Fine-grained PAT（仅授予本仓库 `Contents: Read and write`）按固定顺序自动完成：
+  1. 同步更新本仓库 `main` 分支对应 `<project>/` 目录下的文档、机读元数据 `latest.json` 与校验文件，并刷新根 `README.md` 中的最新版本号，提交并推送至 `main`；
+  2. 以本次推送后的 `main` HEAD 提交 SHA 创建或更新唯一不可变版本存档 Release（`<project>-<version>`）并上传附件（不再创建滚动别名 Release）。
 - **公开安全红线**：本仓库及所有 Release 附件均为公开可见，严禁写入任何内网地址、私钥、Token 或个人隐私信息。

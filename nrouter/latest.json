@@ -2,7 +2,6 @@
   "project": "nrouter",
   "version": "v0.1.17-merlin",
   "release_tag": "nrouter-v0.1.17-merlin",
-  "latest_tag": "nrouter-latest",
   "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin",
   "updated_at": "2026-12-17T18:42:38Z",
   "assets": [

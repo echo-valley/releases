@@ -4,17 +4,16 @@
 
 - **当前版本**：`v1.2.0`（发布时间：`2026-12-14T05:08:52Z`）
 - **版本存档**：[`twinrift-v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0)
-- **滚动最新**：[`twinrift-latest`](https://github.com/echo-valley/releases/releases/tag/twinrift-latest)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`twinrift-latest`）
+## 免登录直链下载（`v1.2.0`）
 
 | 文件 | 适用平台 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `60.92 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-macos-universal.zip) | `65c0e1ddc8578f08b0e773cd17db799684b776f6137c483138e46f414671d1a2` |
-| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.43 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-windows-x86_64.zip) | `48ae7888f28eb52040de47abe2ef0ec74e0a2c9ad83b60cefa77030872ba9b3c` |
-| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.22 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-latest/Twinrift-linux-x86_64.tar.gz) | `9a9a0e9ff6d27f326fb247e12b1eb58aa80be8880e088377376ca108e8441e1f` |
-| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-latest/SHA256SUMS) | `ee2edf62ecc90206217b52091edde870176d05baa8de9891ca9f0bb52e30a4ba` |
+| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `60.92 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-macos-universal.zip) | `65c0e1ddc8578f08b0e773cd17db799684b776f6137c483138e46f414671d1a2` |
+| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.43 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-windows-x86_64.zip) | `48ae7888f28eb52040de47abe2ef0ec74e0a2c9ad83b60cefa77030872ba9b3c` |
+| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.22 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-linux-x86_64.tar.gz) | `9a9a0e9ff6d27f326fb247e12b1eb58aa80be8880e088377376ca108e8441e1f` |
+| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/SHA256SUMS) | `ee2edf62ecc90206217b52091edde870176d05baa8de9891ca9f0bb52e30a4ba` |
 
 > 需要固定历史版本可访问 [twinrift-v1.2.0](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
 

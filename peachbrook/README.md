@@ -4,15 +4,14 @@
 
 - **当前版本**：`v0.9.2`（发布时间：`2026-12-15T05:36:22Z`）
 - **版本存档**：[`peachbrook-v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2)
-- **滚动最新**：[`peachbrook-latest`](https://github.com/echo-valley/releases/releases/tag/peachbrook-latest)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`peachbrook-latest`）
+## 免登录直链下载（`v0.9.2`）
 
 | 文件 | 适用平台 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `Peachbrook-v0.9.2-macOS.zip` | macOS Universal（Apple Silicon `arm64` + Intel `x86_64`） | `65.61 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/peachbrook-latest/Peachbrook-v0.9.2-macOS.zip) | `6e510b6c0f0f22d488ac6488b93b99535c4c09f2656beee6e82b9c7183e1a54a` |
-| `SHA256SUMS` | SHA-256 校验清单 | `94 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/peachbrook-latest/SHA256SUMS) | `5a59329946c19edb844c9411f8f67f99d4160f5e367f26696a3b2075cd66d8c5` |
+| `Peachbrook-v0.9.2-macOS.zip` | macOS Universal（Apple Silicon `arm64` + Intel `x86_64`） | `65.61 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/peachbrook-v0.9.2/Peachbrook-v0.9.2-macOS.zip) | `6e510b6c0f0f22d488ac6488b93b99535c4c09f2656beee6e82b9c7183e1a54a` |
+| `SHA256SUMS` | SHA-256 校验清单 | `94 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/peachbrook-v0.9.2/SHA256SUMS) | `5a59329946c19edb844c9411f8f67f99d4160f5e367f26696a3b2075cd66d8c5` |
 
 > 需要固定历史版本可访问 [peachbrook-v0.9.2](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
 

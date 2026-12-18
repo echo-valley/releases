@@ -4,7 +4,6 @@
 
 - **当前版本**：`v0.1.17-merlin`（发布时间：`2026-12-17T18:42:38Z`）
 - **版本存档**：[`nrouter-v0.1.17-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin)
-- **滚动最新**：[`nrouter-latest`](https://github.com/echo-valley/releases/releases/tag/nrouter-latest)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
 ## 免登录直链下载（`v0.1.17-merlin`）

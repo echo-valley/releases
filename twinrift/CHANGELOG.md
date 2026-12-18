@@ -5,7 +5,7 @@
 ## v1.2.0 (2026-12-14)
 
 - **Archive Release**: [`twinrift-v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0)
-- 新增 macOS / Windows / Linux 三端应用内静默版本检查（`UpdateManager`，基线 `13556346`）：三源依次回退（`twinrift-latest/latest.json` → `raw.githubusercontent.com` → GitHub Contents API），无头测试零外联
+- 新增 macOS / Windows / Linux 三端应用内静默版本检查（`UpdateManager`，基线 `13556346`）：多源回退（`raw.githubusercontent.com` → GitHub Contents API），无头测试零外联
 - 新增 64KB 流式分块 SHA-256 完整性校验下载、逐跳 302 白名单重定向校验、资产文件名白名单与 POSIX/Windows 防命令注入加固
 - 新增三端一键原子替换与自动重启更新（失败 `.bak` 自动回滚，源码/只读安装目录优雅降级）与 Mini Motorways 纯矢量更新胶囊 `UpdatePill` / 弹窗 `UpdateModal`（中英双语、日夜双主题、零联机快照污染）
 - 新增第 12 套自动化测试套件 `tests/auto_update.tscn` 并纳入云端 CI 全门禁构建，对齐三端 `1.2.0` 版本元数据
