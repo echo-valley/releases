@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.36 (2026-12-18)
+
+**修复**
+
+- use authenticated ossutil get-object & public-read readback for Ed25519 live manifests
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.36)
+
 ## v1.0.35 (2026-12-18)
 
 **新功能**
