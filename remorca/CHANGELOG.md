@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.39 (2026-12-18)
+
+**修复**
+
+- make host privacy screen opt-in, fix Windows capture exclusion, and resolve Headscale DERP ping RTT
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.39)
+
 ## v1.0.38 (2026-12-18)
 
 **新功能**

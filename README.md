@@ -11,7 +11,7 @@
 | **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.17-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
-| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.38`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.38) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
+| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.39`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.39) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 
 ## 下载链接与元数据规范
 
