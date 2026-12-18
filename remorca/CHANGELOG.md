@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.33 (2026-12-18)
+
+**新功能**
+
+- integrate Remorca desktop branding, sleeping-bot search, needs-you receipts & dual-mode stable updater
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.33)
+
 ## v1.0.32 (2026-12-18)
 
 **新功能**
