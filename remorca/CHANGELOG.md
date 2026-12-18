@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.42 (2026-12-18)
+
+**修复**
+
+- center host controls and status badges
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.42)
+
 ## v1.0.41 (2026-12-18)
 
 **修复**
