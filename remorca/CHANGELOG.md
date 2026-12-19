@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.48 (2026-12-19)
+
+**新功能**
+
+- implement remorca-rd-ui single-codebase NSH native UI, input safety & dual-host integration (Track C)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.48)
+
 ## v1.0.47 (2026-12-19)
 
 **新功能**
