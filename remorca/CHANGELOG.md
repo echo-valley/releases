@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.45 (2026-12-19)
+
+**新功能**
+
+- implement remorca-rd-core M1 live pure-Rust transports, async driver & ZeroCopyFrameLease unification (Track B)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.45)
+
 ## v1.0.44 (2026-12-19)
 
 **新功能**
