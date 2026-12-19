@@ -2,6 +2,18 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.43 (2026-12-19)
+
+**新功能**
+
+- add remorca-rd-core pure-Rust M0 contracts and control plane (Track B)
+
+**修复**
+
+- show the active hot update version
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.43)
+
 ## v1.0.42 (2026-12-18)
 
 **修复**
