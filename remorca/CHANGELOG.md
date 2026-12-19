@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.47 (2026-12-19)
+
+**新功能**
+
+- wire nsh/vendor-core engine & input backends into remorca-rd-core (Track B)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.47)
+
 ## v1.0.46 (2026-12-19)
 
 **新功能**
