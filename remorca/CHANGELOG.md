@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.44 (2026-12-19)
+
+**新功能**
+
+- Track A M0 isolated nsh/ workspace, dual-host shells, zero-copy VideoSurface & dual-engine hot-switch
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.44)
+
 ## v1.0.43 (2026-12-19)
 
 **新功能**
