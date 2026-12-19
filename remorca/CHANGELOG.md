@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.46 (2026-12-19)
+
+**新功能**
+
+- Track A M1 native raw pointer bypass, gated keyboard hooks & zero-copy NV12 decode bridge
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.46)
+
 ## v1.0.45 (2026-12-19)
 
 **新功能**
