@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.49 (2026-12-19)
+
+**新功能**
+
+- remember group decisions in the background
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.49)
+
 ## v1.0.48 (2026-12-19)
 
 **新功能**
