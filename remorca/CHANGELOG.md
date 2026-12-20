@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.51 (2026-12-20)
+
+**修复**
+
+- manage shared bot models on host only
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.51)
+
 ## v1.0.50 (2026-12-19)
 
 **新功能**
