@@ -2,6 +2,26 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.52 (2026-12-21)
+
+**新功能**
+
+- verify and roll back signed NDesk host updates on Windows
+- 支持团队共享 Bot 群组。
+
+**修复**
+
+- isolate account state and retire embedded views asynchronously
+- use WebRTC for Windows targets
+- guard NDesk embed probe entry
+- 修复 NDesk 纯 Node 构建边界
+
+**优化**
+
+- 共享群组在侧边栏按云端入口展示，避免重复列出成员 Bot。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.52)
+
 ## v1.0.51 (2026-12-20)
 
 **修复**
