@@ -2,6 +2,12 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.55 (2026-12-21)
+
+- 常规维护更新与稳定性优化。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.55)
+
 ## v1.0.54 (2026-12-21)
 
 **修复**
