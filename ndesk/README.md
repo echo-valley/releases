@@ -13,7 +13,7 @@
 | macOS Apple Silicon (DMG) | `ndesk-macos-arm64-v0.1.3.dmg` | `9.23 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-macos-arm64-v0.1.3.dmg) | `3bc43bec4ea11fc558467db408a8404bc457dde6ed70481beb6defaa5e4afee4` |
 | macOS Apple Silicon (ZIP) | `ndesk-macos-arm64-v0.1.3.zip` | `9.05 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-macos-arm64-v0.1.3.zip) | `651077d0f74ffbc814033af42e9f4915be0b646659501f86f4319bd7e5722be1` |
 | Windows x64 (NSIS) | `ndesk-windows-x64-v0.1.3-setup.exe` | `9.19 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-windows-x64-v0.1.3-setup.exe) | `f8f4edc444816cc1e6946a43ea892193d0ac418c5f22b5c09248dddf24498c22` |
-| SHA-256 校验清单 | `SHA256SUMS` | `294 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/ndesk-v0.1.3/SHA256SUMS) | - |
+| SHA-256 校验清单 | `SHA256SUMS` | `291 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/ndesk-v0.1.3/SHA256SUMS) | `b024494e1711031aa5abdc6b82de0f06a162e3dd57a94c5bd40843960fc4cb9f` |
 
 ## 快速安装
 
