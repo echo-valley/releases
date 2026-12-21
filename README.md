@@ -9,6 +9,7 @@
 | 项目 | 文档目录 | 最新版本 | 机读元数据 | 变更日志 |
 | --- | --- | --- | --- | --- |
 | **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.17-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.17-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
+| **NDesk** | [`ndesk/`](ndesk/README.md) | [`v0.1.3`](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.3) | [`ndesk/latest.json`](ndesk/latest.json) | [`ndesk/CHANGELOG.md`](ndesk/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
 | **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.51`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.51) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
@@ -32,6 +33,11 @@
 releases/
 ├── nrouter/                   # NRouter（梅林 ARM64 路由器插件）发布元数据
 │   ├── README.md              # 最新版本下载表与安装指引
+│   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
+│   ├── SHA256SUMS             # 最新版本校验清单
+│   └── CHANGELOG.md           # 版本变更记录
+├── ndesk/                     # NDesk（macOS / Windows 远程桌面客户端）发布元数据
+│   ├── README.md              # 下载表与安装指引
 │   ├── latest.json            # 机读版本、体积与 SHA-256 元数据
 │   ├── SHA256SUMS             # 最新版本校验清单
 │   └── CHANGELOG.md           # 版本变更记录

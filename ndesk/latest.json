@@ -1,0 +1,42 @@
+{
+  "project": "ndesk",
+  "version": "v0.1.3",
+  "commit": "29afd88cb3de733fce846551776cf85f50ebc4a9",
+  "release_tag": "ndesk-v0.1.3",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.3",
+  "updated_at": "2026-12-21T06:46:31Z",
+  "assets": [
+    {
+      "name": "ndesk-macos-arm64-v0.1.3.dmg",
+      "platform": "macos-arm64-dmg",
+      "size_bytes": 9674105,
+      "size": "9.23 MB",
+      "sha256": "3bc43bec4ea11fc558467db408a8404bc457dde6ed70481beb6defaa5e4afee4",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-macos-arm64-v0.1.3.dmg"
+    },
+    {
+      "name": "ndesk-macos-arm64-v0.1.3.zip",
+      "platform": "macos-arm64-zip",
+      "size_bytes": 9492578,
+      "size": "9.05 MB",
+      "sha256": "651077d0f74ffbc814033af42e9f4915be0b646659501f86f4319bd7e5722be1",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-macos-arm64-v0.1.3.zip"
+    },
+    {
+      "name": "ndesk-windows-x64-v0.1.3-setup.exe",
+      "platform": "windows-x64-nsis",
+      "size_bytes": 9638084,
+      "size": "9.19 MB",
+      "sha256": "f8f4edc444816cc1e6946a43ea892193d0ac418c5f22b5c09248dddf24498c22",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.3/29afd88cb3de733fce846551776cf85f50ebc4a9/ndesk-windows-x64-v0.1.3-setup.exe"
+    },
+    {
+      "name": "SHA256SUMS",
+      "platform": "checksums",
+      "size_bytes": 294,
+      "size": "294 B",
+      "sha256": "",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/ndesk-v0.1.3/SHA256SUMS"
+    }
+  ]
+}
