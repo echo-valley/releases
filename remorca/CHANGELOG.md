@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.53 (2026-12-21)
+
+**新功能**
+
+- replace Remorca and bundled NDesk app logos
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.53)
+
 ## v1.0.52 (2026-12-21)
 
 **新功能**
