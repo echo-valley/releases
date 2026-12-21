@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.18-merlin (2026-12-21)
+
+**修复**
+
+- share subscription policy group rule controls
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.18-merlin)
+
 ## v0.1.17-merlin (2026-12-17)
 
 **修复**
