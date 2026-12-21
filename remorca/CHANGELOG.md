@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.54 (2026-12-21)
+
+**修复**
+
+- 打开原生远程桌面时因 IPC 未注册而回退到 Electron 的问题。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.54)
+
 ## v1.0.53 (2026-12-21)
 
 **新功能**
