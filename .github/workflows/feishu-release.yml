@@ -6,8 +6,13 @@ on:
   repository_dispatch:
     types: [release-failed, ndesk-released]
 
+concurrency:
+  group: feishu-release-${{ github.event.release.id || github.event.client_payload.run_id }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
   notify:
@@ -18,8 +23,38 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Check notification deduplication
+        id: dedupe
+        env:
+          NOTIFICATION_KEY: ${{ github.event.release.id || github.event.client_payload.run_id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          artifact_name="feishu-release-${NOTIFICATION_KEY}"
+          echo "artifact-name=$artifact_name" >> "$GITHUB_OUTPUT"
+          if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$artifact_name"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Notification already sent for $NOTIFICATION_KEY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Send release card
+        if: steps.dedupe.outputs.skip != 'true'
         env:
           FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK || vars.FEISHU_RELEASE_WEBHOOK }}
           FEISHU_RELEASE_SIGNING_SECRET: ${{ secrets.FEISHU_RELEASE_SIGNING_SECRET }}
         run: node .github/scripts/feishu-release.mjs
+      - name: Mark notification sent
+        if: steps.dedupe.outputs.skip != 'true'
+        env:
+          ARTIFACT_NAME: ${{ steps.dedupe.outputs.artifact-name }}
+        run: |
+          printf '%s\n' "$ARTIFACT_NAME" > "$RUNNER_TEMP/feishu-release-sent"
+      - name: Upload notification marker
+        if: steps.dedupe.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.dedupe.outputs.artifact-name }}
+          path: ${{ runner.temp }}/feishu-release-sent
+          retention-days: 400

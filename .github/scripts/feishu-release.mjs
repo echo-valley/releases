@@ -20,15 +20,26 @@ function shorten(text, limit) {
   return characters.length > limit ? `${characters.slice(0, limit - 1).join("")}…` : text;
 }
 
-function releaseHighlights(body = "") {
-  const highlights = [];
-  let versionHeadingSeen = false;
+function releaseSections(body = "") {
+  const changelog = [];
+  const downloads = new Map();
+  let section = "changelog";
   for (const line of body.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
-    if (/^#{1,6}\s+(?:下载|Downloads?\b|安装|Installation\b)/i.test(line.trim())) break;
-    if (/^#{1,6}\s+v?\d+\.\d+\.\d+/i.test(line.trim())) {
-      if (versionHeadingSeen) break;
-      versionHeadingSeen = true;
+    if (/^#{1,6}\s+(?:下载|Downloads?\b|Direct OSS Downloads|安装|Installation\b)/i.test(line.trim())) {
+      section = "downloads";
+      continue;
     }
+    if (section === "downloads") {
+      const cells = line.split("|").map((cell) => cell.trim());
+      const link = /\[([^\]]+)\]\(([^\s)]+)\)/.exec(line);
+      if (cells.length >= 3 && link) {
+        const platform = cells[1];
+        const key = /^macOS/i.test(platform) ? "macOS" : /^Windows/i.test(platform) ? "Windows" : platform;
+        if (!downloads.has(key)) downloads.set(key, { label: platform, url: link[2] });
+      }
+      continue;
+    }
+    if (changelog.length === 3) continue;
     const bullet = /^\s{0,3}(?:[-*+]|\d+\.)\s+(.+)$/.exec(line)?.[1];
     if (!bullet) continue;
     const text = bullet
@@ -38,11 +49,10 @@ function releaseHighlights(body = "") {
     if (text) {
       const links = [...bullet.matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)];
       const formatted = bullet.replace(/[*`]/g, "").trim();
-      highlights.push(`• ${links.length ? formatted : shorten(formatted, 110)}`);
+      changelog.push(links.length ? formatted : shorten(formatted, 110));
     }
-    if (highlights.length === 3) break;
   }
-  return highlights;
+  return { changelog, downloads: [...downloads.values()].slice(0, 2) };
 }
 
 export function buildCard(event) {
@@ -52,20 +62,18 @@ export function buildCard(event) {
     const name = (release.name || release.tag_name).replace(/\s+\([^()]*\)\s*$/, "").trim();
     title = `🎉　${shorten(name, 72)} · 已发布`;
     template = "turquoise";
-    const highlights = releaseHighlights(release.body ?? "");
+    const sections = releaseSections(release.body ?? "");
     const downloadLink = `${releasePage}${encodeURIComponent(release.tag_name)}`;
     body = [
-      highlights.length ? `📝 **更新**\n${highlights.join("\n")}` : "",
-      `📦 **下载**　[下载与更新日志](${downloadLink})`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+      `📝 **Changelog:**\n${(sections.changelog.length ? sections.changelog : ["[Release notes]"]).map((item) => `- ${item}`).join("\n")}`,
+      `📦 **Download:**\n${(sections.downloads.length ? sections.downloads.map(({ label, url }) => `[${label}](${url})`) : [`[Release page](${downloadLink})`]).map((item) => `- ${item}`).join("\n")}`,
+    ].join("\n");
   } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
     const version = projectVersion(event.client_payload.version);
     if (!version) throw new Error("Invalid NDesk release version");
     title = `🎉　NDesk v${version} · 已发布`;
     template = "turquoise";
-    body = "🖥️ **平台**　macOS Apple Silicon · Windows x64\n📦 **下载**　[下载 NDesk](https://degenerates.site/tools)";
+    body = "📦 **Download:**\n- [NDesk](https://degenerates.site/tools)";
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
     const project = projectNames.get(repository?.toLowerCase());
@@ -77,7 +85,7 @@ export function buildCard(event) {
     title = `❌　${shorten(`${project}${tag}`, 72)} · 发布失败`;
     template = "red";
     const stageText = stage ? shorten(String(stage), 110) : "发版流程未完成";
-    body = `🧩 **失败阶段**　${stageText}\n🔍 **详情**　[查看构建日志](https://github.com/${repository}/actions/runs/${runId})`;
+    body = `🧩 **Stage:** ${stageText}\n🔍 **Details:** [查看构建日志](https://github.com/${repository}/actions/runs/${runId})`;
   } else {
     throw new Error("Unsupported release event");
   }
