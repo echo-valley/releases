@@ -8,7 +8,7 @@ const published = {
   release: {
     name: "Remorca v1.0.58 (macOS Apple Silicon · Windows x64)",
     tag_name: "remorca-v1.0.58",
-    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n### Direct OSS Downloads\n\n| Platform | File | Size | SHA-256 |\n| --- | --- | --- | --- |\n| macOS Apple Silicon (DMG) | [macOS](https://example.com/package.dmg) | 1 MB | `abc` |\n| Windows x64 (NSIS) | [win](https://example.com/package.exe) | 1 MB | `def` |",
+    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n### Direct OSS Downloads\n\n| Platform | File | Size | SHA-256 |\n| --- | --- | --- | --- |\n| macOS Apple Silicon (DMG) | [macOS](https://example.com/package.dmg) | 1 MB | `abc` |\n| macOS Apple Silicon (ZIP) | [macOS ZIP](https://example.com/package.zip) | 1 MB | `def` |\n| Windows x64 (NSIS) | [win](https://example.com/package.exe) | 1 MB | `ghi` |",
   },
 };
 
@@ -18,7 +18,7 @@ test("published releases use Markdown changelog and download lists", () => {
   assert.equal(card.header.template, "turquoise");
   assert.equal(
     card.body.elements[0].content,
-    "📝 **Changelog:**\n- 修复侧边栏分区\n- 优化更新提示\n- [查看修复详情](https://example.com/issue/1)\n📦 **Download:**\n- [macOS Apple Silicon (DMG)](https://example.com/package.dmg)\n- [Windows x64 (NSIS)](https://example.com/package.exe)",
+    "📝 **Changelog:**\n- 修复侧边栏分区\n- 优化更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n📦 **Download:**\n- [macOS Apple Silicon (DMG)](https://example.com/package.dmg)\n- [macOS Apple Silicon (ZIP)](https://example.com/package.zip)\n- [Windows x64 (NSIS)](https://example.com/package.exe)",
   );
   assert.equal(
     card.body.elements.length,

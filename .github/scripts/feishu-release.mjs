@@ -22,7 +22,7 @@ function shorten(text, limit) {
 
 function releaseSections(body = "") {
   const changelog = [];
-  const downloads = new Map();
+  const downloads = [];
   let section = "changelog";
   for (const line of body.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     if (/^#{1,6}\s+(?:下载|Downloads?\b|Direct OSS Downloads|安装|Installation\b)/i.test(line.trim())) {
@@ -34,8 +34,7 @@ function releaseSections(body = "") {
       const link = /\[([^\]]+)\]\(([^\s)]+)\)/.exec(line);
       if (cells.length >= 3 && link) {
         const platform = cells[1];
-        const key = /^macOS/i.test(platform) ? "macOS" : /^Windows/i.test(platform) ? "Windows" : platform;
-        if (!downloads.has(key)) downloads.set(key, { label: platform, url: link[2] });
+        downloads.push({ label: platform, url: link[2] });
       }
       continue;
     }
@@ -52,7 +51,7 @@ function releaseSections(body = "") {
       changelog.push(links.length ? formatted : shorten(formatted, 110));
     }
   }
-  return { changelog, downloads: [...downloads.values()].slice(0, 2) };
+  return { changelog, downloads };
 }
 
 export function buildCard(event) {
@@ -67,7 +66,7 @@ export function buildCard(event) {
     body = [
       `📝 **Changelog:**\n${(sections.changelog.length ? sections.changelog : ["[Release notes]"]).map((item) => `- ${item}`).join("\n")}`,
       `📦 **Download:**\n${(sections.downloads.length ? sections.downloads.map(({ label, url }) => `[${label}](${url})`) : [`[Release page](${downloadLink})`]).map((item) => `- ${item}`).join("\n")}`,
-    ].join("\n");
+    ].join("\n\n");
   } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
     const version = projectVersion(event.client_payload.version);
     if (!version) throw new Error("Invalid NDesk release version");
