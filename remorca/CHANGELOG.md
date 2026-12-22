@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.60 (2026-12-22)
+
+**修复**
+
+- expose runner Cargo on macOS
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.60)
+
 ## v1.0.59 (2026-12-22)
 
 **修复**
