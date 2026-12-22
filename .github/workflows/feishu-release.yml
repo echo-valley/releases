@@ -1,0 +1,25 @@
+name: Feishu release notification
+
+on:
+  release:
+    types: [published]
+  repository_dispatch:
+    types: [release-failed]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Send release card
+        env:
+          FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK }}
+          FEISHU_RELEASE_SIGNING_SECRET: ${{ secrets.FEISHU_RELEASE_SIGNING_SECRET }}
+        run: node .github/scripts/feishu-release.mjs

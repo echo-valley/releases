@@ -78,3 +78,11 @@ releases/
   1. 同步更新本仓库 `main` 分支对应 `<project>/` 目录下的文档、机读元数据 `latest.json` 与校验文件，并刷新根 `README.md` 中的最新版本号，提交并推送至 `main`；
   2. 以本次推送后的 `main` HEAD 提交 SHA 创建或更新唯一不可变版本存档 Release（`<project>-<version>`）并上传附件（不再创建滚动别名 Release）。
 - **公开安全红线**：本仓库及所有 Release 附件均为公开可见，严禁写入任何内网地址、私钥、Token 或个人隐私信息。
+
+## 发版飞书通知
+
+在本仓库的 Actions secrets 中设置 `FEISHU_RELEASE_WEBHOOK`。机器人开启签名校验时，同时设置 `FEISHU_RELEASE_SIGNING_SECRET`。
+
+- 本仓库创建公开版本时发送「项目 v版本 · 已发布」，列出最多三条变更，链接到下载页。
+- Remorca 发版失败时发送「Remorca v版本 · 发布失败」，显示失败阶段和 GitHub Actions 日志入口。分配版本前失败时，标题省略版本号。
+- 其他源仓库可沿用 `release-failed` 的 `repository_dispatch` 事件，传入可公开的 `repository`、`run_id`、`version` 和 `stage`。`stage` 只传简短阶段名称。日志链接沿用源仓库的访问权限。
