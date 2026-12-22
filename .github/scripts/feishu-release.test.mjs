@@ -8,7 +8,7 @@ const published = {
   release: {
     name: "Remorca v1.0.58 (macOS Apple Silicon · Windows x64)",
     tag_name: "remorca-v1.0.58",
-    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n\n### 下载\n- [macOS](https://example.com/package.dmg)",
+    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n### 下载\n- [macOS](https://example.com/package.dmg)",
   },
 };
 
@@ -16,10 +16,25 @@ test("published releases use a compact title and exclude download rows", () => {
   const { card } = buildCard(published);
   assert.equal(card.header.title.content, "🎉　Remorca v1.0.58 · 已发布");
   assert.equal(card.header.template, "turquoise");
-  assert.equal(card.body.elements[0].text.content, "• 修复侧边栏分区\n• 优化更新提示");
   assert.equal(
-    card.body.elements[1].content,
-    "[下载与更新日志](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.58)",
+    card.body.elements[0].content,
+    "📝 **更新**\n• 修复侧边栏分区\n• 优化更新提示\n• [查看修复详情](https://example.com/issue/1)\n📦 **下载**　[下载与更新日志](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.58)",
+  );
+  assert.equal(
+    card.body.elements.length,
+    1,
+  );
+});
+
+test("NDesk releases use the same linked row layout", () => {
+  const { card } = buildCard({
+    action: "ndesk-released",
+    client_payload: { repository: "echo-valley/ndesk", version: "ndesk-v1.2.3" },
+  });
+  assert.equal(card.header.template, "turquoise");
+  assert.equal(
+    card.body.elements[0].content,
+    "🖥️ **平台**　macOS Apple Silicon · Windows x64\n📦 **下载**　[下载 NDesk](https://degenerates.site/tools)",
   );
 });
 
@@ -30,11 +45,10 @@ test("a failure before version allocation links to the failed run without guessi
   };
   const { card } = buildCard(event);
   assert.equal(card.header.title.content, "❌　Remorca · 发布失败");
-  assert.equal(card.header.template, "carmine");
-  assert.equal(card.body.elements[0].text.content, "失败阶段　准备发布");
+  assert.equal(card.header.template, "red");
   assert.equal(
-    card.body.elements[1].content,
-    "[查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
+    card.body.elements[0].content,
+    "🧩 **失败阶段**　准备发布\n🔍 **详情**　[查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
   );
   event.client_payload.repository = "other/remorca";
   assert.throws(() => buildCard(event), /Invalid release failure source/);
