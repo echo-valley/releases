@@ -8,17 +8,17 @@ const published = {
   release: {
     name: "Remorca v1.0.58 (macOS Apple Silicon · Windows x64)",
     tag_name: "remorca-v1.0.58",
-    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n### 下载\n- [macOS](https://example.com/package.dmg)",
+    body: "### 更新日志\n\n- 修复侧边栏分区\n- **优化**更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n### Direct OSS Downloads\n\n| Platform | File | Size | SHA-256 |\n| --- | --- | --- | --- |\n| macOS Apple Silicon (DMG) | [macOS](https://example.com/package.dmg) | 1 MB | `abc` |\n| Windows x64 (NSIS) | [win](https://example.com/package.exe) | 1 MB | `def` |",
   },
 };
 
-test("published releases use a compact title and exclude download rows", () => {
+test("published releases use Markdown changelog and download lists", () => {
   const { card } = buildCard(published);
   assert.equal(card.header.title.content, "🎉　Remorca v1.0.58 · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.equal(
     card.body.elements[0].content,
-    "📝 **更新**\n• 修复侧边栏分区\n• 优化更新提示\n• [查看修复详情](https://example.com/issue/1)\n📦 **下载**　[下载与更新日志](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.58)",
+    "📝 **Changelog:**\n- 修复侧边栏分区\n- 优化更新提示\n- [查看修复详情](https://example.com/issue/1)\n📦 **Download:**\n- [macOS Apple Silicon (DMG)](https://example.com/package.dmg)\n- [Windows x64 (NSIS)](https://example.com/package.exe)",
   );
   assert.equal(
     card.body.elements.length,
@@ -34,7 +34,7 @@ test("NDesk releases use the same linked row layout", () => {
   assert.equal(card.header.template, "turquoise");
   assert.equal(
     card.body.elements[0].content,
-    "🖥️ **平台**　macOS Apple Silicon · Windows x64\n📦 **下载**　[下载 NDesk](https://degenerates.site/tools)",
+    "📦 **Download:**\n- [NDesk](https://degenerates.site/tools)",
   );
 });
 
@@ -48,7 +48,7 @@ test("a failure before version allocation links to the failed run without guessi
   assert.equal(card.header.template, "red");
   assert.equal(
     card.body.elements[0].content,
-    "🧩 **失败阶段**　准备发布\n🔍 **详情**　[查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
+    "🧩 **Stage:** 准备发布\n🔍 **Details:** [查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
   );
   event.client_payload.repository = "other/remorca";
   assert.throws(() => buildCard(event), /Invalid release failure source/);
