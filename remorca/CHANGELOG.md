@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.59 (2026-12-22)
+
+**修复**
+
+- resolve Cargo from self-hosted macOS runner
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.59)
+
 ## v1.0.58 (2026-12-22)
 
 **修复**
