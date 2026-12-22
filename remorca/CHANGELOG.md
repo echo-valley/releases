@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.58 (2026-12-22)
+
+**修复**
+
+- 配对服务器上的 Bot 和 Bot 组误显示在「本地 Bot」的问题。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.58)
+
 ## v1.0.57 (2026-12-22)
 
 **修复**
