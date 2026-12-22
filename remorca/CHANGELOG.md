@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.57 (2026-12-22)
+
+**修复**
+
+- 共享 Bot 详情尚未加载时被显示在「本地 Bot」的问题。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.57)
+
 ## v1.0.56 (2026-12-22)
 
 **修复**

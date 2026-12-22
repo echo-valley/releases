@@ -2,26 +2,26 @@
 
 多智能体桌面工作台与零依赖原生远程桌面客户端（macOS Apple Silicon · Windows x64，macOS 应用为 `Remorca.app`，Windows 快捷方式为 `Remorca`）。本目录提供公开免登录阿里云 OSS 高速直链下载、安装指引与 SHA-256 校验信息。
 
-- **当前版本**：`v1.0.56`（发布时间：`2026-12-22T02:44:28Z`）
-- **版本存档**：[`remorca-v1.0.56`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.56)
+- **当前版本**：`v1.0.57`（发布时间：`2026-12-22T06:32:26Z`）
+- **版本存档**：[`remorca-v1.0.57`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.57)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`v1.0.56`）
+## 免登录直链下载（`v1.0.57`）
 
 | 平台 | 文件 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| macOS Apple Silicon (DMG) | `remorca-macos-arm64-v1.0.56.dmg` | `250 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.56/0d1126a9411433e0f129f1b37bebe58de2427e32/remorca-macos-arm64-v1.0.56.dmg) | `898c59b20e30dd4e7dee0357cada8d1e2a33535be276bec535436c4e93b78d9a` |
-| macOS Apple Silicon (ZIP) | `remorca-macos-arm64-v1.0.56.zip` | `256 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.56/0d1126a9411433e0f129f1b37bebe58de2427e32/remorca-macos-arm64-v1.0.56.zip) | `a6c73fb869c4e2cdd1e82e7cf25aa544a41dddd8cb1f237a0d309180ad6a90ac` |
-| Windows x64 (NSIS) | `remorca-windows-x64-v1.0.56.exe` | `195 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.56/0d1126a9411433e0f129f1b37bebe58de2427e32/remorca-windows-x64-v1.0.56.exe) | `f828d5529817519977c5dfd4aaee6c0f05951c019a0c16f12604d87349a4a6b3` |
-| SHA-256 校验清单 | `SHA256SUMS` | `294 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v1.0.56/SHA256SUMS) | `b408a32e0dfd3b155a142ebd5f86ea993ee9c588688734c7d89e7845188597ba` |
+| macOS Apple Silicon (DMG) | `remorca-macos-arm64-v1.0.57.dmg` | `250 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.57/7847c4e0349bdfd26bf369c3cfea1f78e96db3a5/remorca-macos-arm64-v1.0.57.dmg) | `1286c2a8140780ec56bba37c7ec7cafa3a15063aac564f5a4c21e5715211a4c9` |
+| macOS Apple Silicon (ZIP) | `remorca-macos-arm64-v1.0.57.zip` | `256 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.57/7847c4e0349bdfd26bf369c3cfea1f78e96db3a5/remorca-macos-arm64-v1.0.57.zip) | `264a503ca6641d3a84ee15ae458c95fe0e364cd7430a80294c48a9514e7982ab` |
+| Windows x64 (NSIS) | `remorca-windows-x64-v1.0.57.exe` | `195 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.57/7847c4e0349bdfd26bf369c3cfea1f78e96db3a5/remorca-windows-x64-v1.0.57.exe) | `e1f87dc529ed4d312eccc3792ba216cd6e3fee35e243f7de5b3cc711ab651e8d` |
+| SHA-256 校验清单 | `SHA256SUMS` | `294 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v1.0.57/SHA256SUMS) | `c8dc561c1f760dc6c303ccef12c4e501b0e556e0872218a2f14155a2551d7f66` |
 
-> 需要固定历史版本可访问 [remorca-v1.0.56](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.56) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
+> 需要固定历史版本可访问 [remorca-v1.0.57](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.57) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
 
 ## 快速安装与升级
 
 ### macOS（Apple Silicon）
 
-1. 点击上方直链下载 `remorca-macos-arm64-v1.0.56.dmg`（或便携包 `remorca-macos-arm64-v1.0.56.zip`），可选对比 [SHA256SUMS](SHA256SUMS) 校验完整性。
+1. 点击上方直链下载 `remorca-macos-arm64-v1.0.57.dmg`（或便携包 `remorca-macos-arm64-v1.0.57.zip`），可选对比 [SHA256SUMS](SHA256SUMS) 校验完整性。
 2. 打开 DMG 后将 `Remorca.app` 拖入「应用程序」文件夹（同版 `Remorca.app` 覆盖升级自动保留设置；若从旧版 `Orca.app` 迁移，请手动删除 `/Applications/Orca.app`，并在首次启动 `Remorca.app` 后按提示重新授予系统权限与登录）。
 3. 当前版本采用 Ad-hoc 签名（未经过 Apple 公证），首次启动如触发系统安全拦截，请前往 **系统设置 → 隐私与安全性 → 仍要打开**，或在终端执行：
 
@@ -31,7 +31,7 @@ xattr -cr /Applications/Remorca.app && open /Applications/Remorca.app
 
 ### Windows（x64）
 
-1. 点击上方直链下载 `remorca-windows-x64-v1.0.56.exe`（可选对比 [SHA256SUMS](SHA256SUMS) 校验完整性）。
+1. 点击上方直链下载 `remorca-windows-x64-v1.0.57.exe`（可选对比 [SHA256SUMS](SHA256SUMS) 校验完整性）。
 2. 双击安装程序完成安装（如触发 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」）。
 3. 安装完成后在开始菜单或桌面启动 **Remorca**。
 
