@@ -81,8 +81,8 @@ releases/
 
 ## 发版飞书通知
 
-在本仓库的 Actions secrets 中设置 `FEISHU_RELEASE_WEBHOOK`。机器人开启签名校验时，同时设置 `FEISHU_RELEASE_SIGNING_SECRET`。
+在组织级 Variables 或本仓库 Actions secrets 中设置 `FEISHU_RELEASE_WEBHOOK`。工作流优先读取 Secret，再回退读取组织 Variable。机器人开启签名校验时，同时设置 `FEISHU_RELEASE_SIGNING_SECRET`。
 
 - 本仓库创建公开版本时发送「项目 v版本 · 已发布」，列出最多三条变更，链接到下载页。
-- Remorca 发版失败时发送「Remorca v版本 · 发布失败」，显示失败阶段和 GitHub Actions 日志入口。分配版本前失败时，标题省略版本号。
-- 其他源仓库可沿用 `release-failed` 的 `repository_dispatch` 事件，传入可公开的 `repository`、`run_id`、`version` 和 `stage`。`stage` 只传简短阶段名称。日志链接沿用源仓库的访问权限。
+- Remorca、NDesk、NRouter、Twinrift 和 Peachbrook 的发版失败事件使用同一张失败卡片。标题省略尚未分配的版本号，日志链接沿用源仓库的访问权限。
+- NDesk 的新版直接发布到源仓库和公开工具页，由源工作流转发 `ndesk-released`。其他项目的成功通知从本仓库的公开 Release 触发。

@@ -14,7 +14,7 @@ const published = {
 
 test("published releases use a compact title and exclude download rows", () => {
   const { card } = buildCard(published);
-  assert.equal(card.header.title.content, "Remorca v1.0.58 · 已发布");
+  assert.equal(card.header.title.content, "🎉　Remorca v1.0.58 · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.equal(card.body.elements[0].text.content, "• 修复侧边栏分区\n• 优化更新提示");
   assert.equal(
@@ -29,7 +29,7 @@ test("a failure before version allocation links to the failed run without guessi
     client_payload: { repository: "echo-valley/remorca", run_id: "123", stage: "准备发布" },
   };
   const { card } = buildCard(event);
-  assert.equal(card.header.title.content, "Remorca · 发布失败");
+  assert.equal(card.header.title.content, "❌　Remorca · 发布失败");
   assert.equal(card.header.template, "carmine");
   assert.equal(card.body.elements[0].text.content, "失败阶段　准备发布");
   assert.equal(

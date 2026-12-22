@@ -3,6 +3,17 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const releasePage = "https://github.com/echo-valley/releases/releases/tag/";
+const projectNames = new Map([
+  ["echo-valley/remorca", "Remorca"],
+  ["echo-valley/ndesk", "NDesk"],
+  ["echo-valley/merlin-anyconnect-router", "NRouter"],
+  ["echo-valley/twinrift", "Twinrift"],
+  ["echo-valley/peachbrook", "Peachbrook"],
+]);
+
+function projectVersion(value) {
+  return /^(?:ndesk-)?v?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)$/.exec(value)?.[1];
+}
 
 function shorten(text, limit) {
   const characters = Array.from(text);
@@ -35,19 +46,28 @@ export function buildCard(event) {
   let title, template, summary, link, linkLabel;
   if (event.action === "published" && release && !release.draft && release.tag_name) {
     const name = (release.name || release.tag_name).replace(/\s+\([^()]*\)\s*$/, "").trim();
-    title = `${shorten(name, 72)} · 已发布`;
+    title = `🎉　${shorten(name, 72)} · 已发布`;
     template = "turquoise";
     summary = releaseHighlights(release.body ?? "");
     link = `${releasePage}${encodeURIComponent(release.tag_name)}`;
     linkLabel = "下载与更新日志";
+  } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
+    const version = projectVersion(event.client_payload.version);
+    if (!version) throw new Error("Invalid NDesk release version");
+    title = `🎉　NDesk v${version} · 已发布`;
+    template = "turquoise";
+    summary = "macOS Apple Silicon · Windows x64";
+    link = "https://degenerates.site/tools";
+    linkLabel = "下载 NDesk";
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
-    if (!/^echo-valley\/[\w.-]+$/.test(repository) || !/^\d+$/.test(runId)) {
+    const project = projectNames.get(repository?.toLowerCase());
+    if (!project || !/^\d+$/.test(runId)) {
       throw new Error("Invalid release failure source");
     }
-    const project = repository === "echo-valley/remorca" ? "Remorca" : repository.split("/")[1];
-    const tag = /^v\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version) ? ` ${version}` : "";
-    title = `${shorten(`${project}${tag}`, 72)} · 发布失败`;
+    const normalizedVersion = projectVersion(version);
+    const tag = normalizedVersion ? ` v${normalizedVersion}` : "";
+    title = `❌　${shorten(`${project}${tag}`, 72)} · 发布失败`;
     template = "carmine";
     summary = stage ? `失败阶段　${shorten(String(stage), 110)}` : "发版流程未完成";
     link = `https://github.com/${repository}/actions/runs/${runId}`;

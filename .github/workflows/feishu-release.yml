@@ -4,7 +4,7 @@ on:
   release:
     types: [published]
   repository_dispatch:
-    types: [release-failed]
+    types: [release-failed, ndesk-released]
 
 permissions:
   contents: read
@@ -20,6 +20,6 @@ jobs:
           persist-credentials: false
       - name: Send release card
         env:
-          FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK }}
+          FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK || vars.FEISHU_RELEASE_WEBHOOK }}
           FEISHU_RELEASE_SIGNING_SECRET: ${{ secrets.FEISHU_RELEASE_SIGNING_SECRET }}
         run: node .github/scripts/feishu-release.mjs

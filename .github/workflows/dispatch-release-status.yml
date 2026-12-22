@@ -1,0 +1,34 @@
+name: Dispatch Feishu release status
+
+on:
+  workflow_call:
+    inputs:
+      event-type:
+        type: string
+        default: release-failed
+      version:
+        type: string
+      stage:
+        type: string
+    secrets:
+      publish-token:
+        required: true
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch release status
+        env:
+          GH_TOKEN: ${{ secrets.publish-token }}
+          RELEASE_EVENT: ${{ inputs.event-type }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          RELEASE_STAGE: ${{ inputs.stage }}
+        run: |
+          jq -n --arg event_type "$RELEASE_EVENT" --arg repository "$GITHUB_REPOSITORY" \
+            --arg run_id "$GITHUB_RUN_ID" --arg version "$RELEASE_VERSION" --arg stage "$RELEASE_STAGE" \
+            '{$event_type, client_payload: {$repository, $run_id, $version, $stage}}' |
+            gh api repos/echo-valley/releases/dispatches --input -
