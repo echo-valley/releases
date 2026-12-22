@@ -2,6 +2,15 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.56 (2026-12-22)
+
+**修复**
+
+- macOS ARM64 安装包缺少 NSH 原生模块，导致远程桌面回退到 Electron 的问题。
+- 修正 Apple lipo 的架构校验参数
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.56)
+
 ## v1.0.55 (2026-12-21)
 
 - 常规维护更新与稳定性优化。
