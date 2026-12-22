@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.61 (2026-12-22)
+
+**新功能**
+
+- sort sidebar by recent activity
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.61)
+
 ## v1.0.60 (2026-12-22)
 
 **修复**
