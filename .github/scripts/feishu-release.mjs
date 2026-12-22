@@ -30,35 +30,42 @@ function releaseHighlights(body = "") {
       versionHeadingSeen = true;
     }
     const bullet = /^\s{0,3}(?:[-*+]|\d+\.)\s+(.+)$/.exec(line)?.[1];
-    if (!bullet || /^\[[^\]]+\]\([^\s]+\)(?:\s*·.*)?$/.test(bullet)) continue;
+    if (!bullet) continue;
     const text = bullet
       .replace(/\[([^\]]+)\]\([^\s]+\)/g, "$1")
       .replace(/[*`]/g, "")
       .trim();
-    if (text) highlights.push(`• ${shorten(text, 110)}`);
+    if (text) {
+      const links = [...bullet.matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)];
+      const formatted = bullet.replace(/[*`]/g, "").trim();
+      highlights.push(`• ${links.length ? formatted : shorten(formatted, 110)}`);
+    }
     if (highlights.length === 3) break;
   }
-  return highlights.join("\n");
+  return highlights;
 }
 
 export function buildCard(event) {
   const release = event.release;
-  let title, template, summary, link, linkLabel;
+  let title, template, body;
   if (event.action === "published" && release && !release.draft && release.tag_name) {
     const name = (release.name || release.tag_name).replace(/\s+\([^()]*\)\s*$/, "").trim();
     title = `🎉　${shorten(name, 72)} · 已发布`;
     template = "turquoise";
-    summary = releaseHighlights(release.body ?? "");
-    link = `${releasePage}${encodeURIComponent(release.tag_name)}`;
-    linkLabel = "下载与更新日志";
+    const highlights = releaseHighlights(release.body ?? "");
+    const downloadLink = `${releasePage}${encodeURIComponent(release.tag_name)}`;
+    body = [
+      highlights.length ? `📝 **更新**\n${highlights.join("\n")}` : "",
+      `📦 **下载**　[下载与更新日志](${downloadLink})`,
+    ]
+      .filter(Boolean)
+      .join("\n");
   } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
     const version = projectVersion(event.client_payload.version);
     if (!version) throw new Error("Invalid NDesk release version");
     title = `🎉　NDesk v${version} · 已发布`;
     template = "turquoise";
-    summary = "macOS Apple Silicon · Windows x64";
-    link = "https://degenerates.site/tools";
-    linkLabel = "下载 NDesk";
+    body = "🖥️ **平台**　macOS Apple Silicon · Windows x64\n📦 **下载**　[下载 NDesk](https://degenerates.site/tools)";
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
     const project = projectNames.get(repository?.toLowerCase());
@@ -68,23 +75,19 @@ export function buildCard(event) {
     const normalizedVersion = projectVersion(version);
     const tag = normalizedVersion ? ` v${normalizedVersion}` : "";
     title = `❌　${shorten(`${project}${tag}`, 72)} · 发布失败`;
-    template = "carmine";
-    summary = stage ? `失败阶段　${shorten(String(stage), 110)}` : "发版流程未完成";
-    link = `https://github.com/${repository}/actions/runs/${runId}`;
-    linkLabel = "查看构建日志";
+    template = "red";
+    const stageText = stage ? shorten(String(stage), 110) : "发版流程未完成";
+    body = `🧩 **失败阶段**　${stageText}\n🔍 **详情**　[查看构建日志](https://github.com/${repository}/actions/runs/${runId})`;
   } else {
     throw new Error("Unsupported release event");
   }
 
-  const elements = [];
-  if (summary) elements.push({ tag: "div", text: { tag: "plain_text", content: summary } });
-  elements.push({ tag: "markdown", content: `[${linkLabel}](${link})` });
   return {
     msg_type: "interactive",
     card: {
       schema: "2.0",
       header: { template, title: { tag: "plain_text", content: title } },
-      body: { elements },
+      body: { elements: [{ tag: "markdown", content: body }] },
     },
   };
 }

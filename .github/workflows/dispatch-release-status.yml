@@ -18,7 +18,7 @@ permissions: {}
 
 jobs:
   dispatch:
-    runs-on: ubuntu-latest
+    runs-on: echo-valley-macos-arm64
     timeout-minutes: 3
     steps:
       - name: Dispatch release status
