@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.62 (2026-12-23)
+
+**新功能**
+
+- add sidebar taxonomy grouping, auto model badges, and role/trait tags
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.62)
+
 ## v1.0.61 (2026-12-22)
 
 **新功能**

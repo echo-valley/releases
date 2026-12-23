@@ -12,7 +12,7 @@
 | **NDesk** | [`ndesk/`](ndesk/README.md) | [`v0.1.17`](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.17) | [`ndesk/latest.json`](ndesk/latest.json) | [`ndesk/CHANGELOG.md`](ndesk/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
-| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.61`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.61) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
+| **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.62`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.62) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 
 ## 下载链接与元数据规范
 
