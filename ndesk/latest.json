@@ -1,50 +1,50 @@
 {
   "project": "ndesk",
-  "version": "v0.1.17",
-  "commit": "763b98912666dd2d10fcea37c138376a6768e2b2",
-  "release_tag": "ndesk-v0.1.17",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.17",
-  "updated_at": "2026-12-23T06:25:09Z",
+  "version": "v0.1.19",
+  "commit": "f64af016992ce32ee1e562e9bc827dd41617e930",
+  "release_tag": "ndesk-v0.1.19",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.19",
+  "updated_at": "2026-12-23T10:42:27Z",
   "assets": [
     {
-      "name": "ndesk-macos-arm64-v0.1.17.dmg",
+      "name": "ndesk-macos-arm64-v0.1.19.dmg",
       "platform": "macos-arm64-dmg",
-      "size_bytes": 23093448,
+      "size_bytes": 23097152,
       "size": "22 MB",
-      "sha256": "46c93578f18ace722f6ce589d08674e2cd13c372bbaca7e0b44f5e6c017a24ed",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.17/763b98912666dd2d10fcea37c138376a6768e2b2/ndesk-macos-arm64-v0.1.17.dmg"
+      "sha256": "5675a1a75326982cc7c5ff8c0e8428dadc1dc9ffbcabd4de750164a70c85aafa",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.19/f64af016992ce32ee1e562e9bc827dd41617e930/ndesk-macos-arm64-v0.1.19.dmg"
     },
     {
-      "name": "ndesk-macos-arm64-v0.1.17.zip",
+      "name": "ndesk-macos-arm64-v0.1.19.zip",
       "platform": "macos-arm64-zip",
-      "size_bytes": 22152398,
+      "size_bytes": 22153599,
       "size": "21 MB",
-      "sha256": "7e8c16c5a9d6ba9175fa61ce98cae06f8516c57b131d989e4cd2a2fc9f52eccb",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.17/763b98912666dd2d10fcea37c138376a6768e2b2/ndesk-macos-arm64-v0.1.17.zip"
+      "sha256": "ac572c4c128a8d12fd096958a844138776a9a83b6a5d5786cc4ad610291988f0",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.19/f64af016992ce32ee1e562e9bc827dd41617e930/ndesk-macos-arm64-v0.1.19.zip"
     },
     {
-      "name": "ndesk-windows-x64-v0.1.17-setup.exe",
+      "name": "ndesk-windows-x64-v0.1.19-setup.exe",
       "platform": "windows-x64-inno",
-      "size_bytes": 19727662,
+      "size_bytes": 19734007,
       "size": "19 MB",
-      "sha256": "b8e416ccdeb6713689595be13f6dcae8be61aab906c71f9c8d0f6ab464865b47",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.17/763b98912666dd2d10fcea37c138376a6768e2b2/ndesk-windows-x64-v0.1.17-setup.exe"
+      "sha256": "19f6b58679d9fae477fb9f4468b0970aa059cbb1fc3795594206949da9b06a2b",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.19/f64af016992ce32ee1e562e9bc827dd41617e930/ndesk-windows-x64-v0.1.19-setup.exe"
     },
     {
-      "name": "ndesk-windows-x64-v0.1.17-portable.zip",
+      "name": "ndesk-windows-x64-v0.1.19-portable.zip",
       "platform": "windows-x64-portable",
-      "size_bytes": 26067040,
+      "size_bytes": 26073556,
       "size": "25 MB",
-      "sha256": "fccb872a49630b025b792b3c25b1bbe8ad3c5fa9c544ab5a146e60511f4384e6",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.17/763b98912666dd2d10fcea37c138376a6768e2b2/ndesk-windows-x64-v0.1.17-portable.zip"
+      "sha256": "66f9e2288ebe3a2c1b99d393c8877c0801d6098ee752b8cb5c6f68004f2e784c",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/ndesk/releases/ndesk-v0.1.19/f64af016992ce32ee1e562e9bc827dd41617e930/ndesk-windows-x64-v0.1.19-portable.zip"
     },
     {
       "name": "SHA256SUMS",
       "platform": "checksums",
       "size_bytes": 399,
       "size": "399 B",
-      "sha256": "10122e2aec1e34b4a75ad523d5decd3d021e729e200bee0dd97648d3fb14337e",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/ndesk-v0.1.17/SHA256SUMS"
+      "sha256": "614d2e181734a8d2a0a3c2d4a2b56dc4bf8b9ef7a9872cf999bed9bafc1c6c0d",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/ndesk-v0.1.19/SHA256SUMS"
     }
   ]
 }

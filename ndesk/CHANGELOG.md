@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.19 (2026-12-23)
+
+**修复**
+
+- 修复远控首帧丢失导致的阶段性黑屏并补齐首帧等待态
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.19)
+
 ## v0.1.17 (2026-12-23)
 
 **新功能**
