@@ -21,6 +21,14 @@ function shorten(text, limit) {
 }
 
 const downloadHeadingPattern = /^#{1,6}\s+(?:下载|Downloads?\b|Direct OSS Downloads)/i;
+const changelogHeadingPattern =
+  /^#{1,6}\s+(?:更新日志|更新内容|更新亮点|变更日志|变更内容|版本亮点|Changelog\b|What['’]?s\s+Changed\b|Changes\b|Highlights\b|Release\s*Notes?\b)/i;
+const fileSizePattern = /^[(\uFF08]?\d+(?:\.\d+)?\s*(?:[KMGT]i?)?B[)\uFF09]?$/i;
+const connectorOnlyPattern = /^(?:或|和|与|及|and|or|\/|&|\+)$/i;
+const leadingFileSizePattern =
+  /^[(\uFF08]?\d+(?:\.\d+)?\s*(?:[KMGT]i?)?B[)\uFF09]?(?:[\s·•/|,;:：-]+|$)/i;
+const leadingConnectorPattern = /^(?:或|和|与|及|and|or)(?:[\s·•/|,;:：]+|$)/i;
+const checksumHexPattern = /^(?:sha(?:256|512)\s*:\s*)?[a-f0-9]{64}(?:[a-f0-9]{64})?$/i;
 const markdownLinkPattern = /\[([^\]]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
 const compoundExtensionPattern = /\.(tar\.gz|tar\.xz|tar\.bz2|tar\.zst)$/i;
 const knownExtensionPattern = /\.(dmg|zip|exe|msi|pkg|apk|ipa|deb|rpm|appimage|7z|tgz)$/i;
@@ -171,9 +179,9 @@ function extractArch(text) {
 function extractVariant(text) {
   const value = String(text ?? "");
   if (/(?:^|[\s_./·(（)）-])(?:portable|便携版?)(?:$|[\s_./·)）（(-])/i.test(value)) return "portable";
-  if (/(?:^|[\s_./·(（)）-])(?:setup|installer|安装版?)(?:$|[\s_./·)）（(-])/i.test(value)) return "setup";
-  if (/(?:^|[\s_./·(（)）-])nsis(?:$|[\s_./·)）（(-])/i.test(value)) return "nsis";
   if (/(?:^|[\s_./·(（)）-])inno(?:\s*setup)?(?:$|[\s_./·)）（(-])/i.test(value)) return "inno";
+  if (/(?:^|[\s_./·(（)）-])nsis(?:$|[\s_./·)）（(-])/i.test(value)) return "nsis";
+  if (/(?:^|[\s_./·(（)）-])(?:setup|installer|安装版?)(?:$|[\s_./·)）（(-])/i.test(value)) return "setup";
   if (/(?:^|[\s_./·(（)）-])standalone(?:$|[\s_./·)）（(-])/i.test(value)) return "standalone";
   if (/(?:^|[\s_./·(（)）-])musl(?:$|[\s_./·)）（(-])/i.test(value)) return "musl";
   if (/(?:^|[\s_./·(（)）-])gnu(?:$|[\s_./·)）（(-])/i.test(value)) return "gnu";
@@ -219,8 +227,14 @@ function disambiguateDownloads(entries) {
       const fname = urlFilename(entry.url);
       return {
         index,
-        arch: extractArch(entry.context) ?? extractArch(fname),
-        variant: extractVariant(entry.context) ?? extractVariant(fname),
+        arch:
+          extractArch(entry.linkLabel) ??
+          extractArch(fname) ??
+          extractArch(entry.parentContext),
+        variant:
+          extractVariant(entry.linkLabel) ??
+          extractVariant(fname) ??
+          extractVariant(entry.parentContext),
         stem: filenameStem(entry.url),
       };
     });
@@ -277,6 +291,25 @@ function disambiguateDownloads(entries) {
   return resolved;
 }
 
+function cleanLineSegment(raw) {
+  let text = String(raw ?? "")
+    .replace(/[*`]/g, "")
+    .replace(/^[\s·•/|,;]+/, "")
+    .replace(/[\s·•/|,:：-]+$/, "")
+    .trim();
+  while (text) {
+    if (fileSizePattern.test(text) || connectorOnlyPattern.test(text)) return "";
+    const stripped = text
+      .replace(leadingFileSizePattern, "")
+      .replace(leadingConnectorPattern, "")
+      .replace(/^[\s·•/|,;]+/, "")
+      .trim();
+    if (stripped === text) break;
+    text = stripped;
+  }
+  return text.replace(/[\s·•/|,:：-]+$/, "").trim();
+}
+
 function parseDownloadLine(line, subheading = "") {
   const trimmed = line.trim();
   if (!trimmed) return [];
@@ -289,22 +322,33 @@ function parseDownloadLine(line, subheading = "") {
     let currentPrefix = "";
     let prevEnd = 0;
     for (const match of links) {
-      const segment = bullet
-        .slice(prevEnd, match.index)
-        .replace(/[*`]/g, "")
-        .replace(/^[\s·•/|,;]+/, "")
-        .replace(/[\s·•/|,:：-]+$/, "")
-        .trim();
-      if (segment) currentPrefix = segment;
+      const segment = cleanLineSegment(bullet.slice(prevEnd, match.index));
+      if (segment) {
+        const segmentPlatform = detectPlatform(segment);
+        const existingPlatform = detectPlatform(currentPrefix);
+        if (segmentPlatform || !existingPlatform) {
+          currentPrefix = segment;
+        } else {
+          const segmentArch = extractArch(segment);
+          const segmentVariant = extractVariant(segment);
+          if (segmentArch) {
+            currentPrefix = `${existingPlatform} ${segment}`;
+          } else if (segmentVariant) {
+            const existingArch = extractArch(currentPrefix);
+            currentPrefix = [existingPlatform, existingArch, segment].filter(Boolean).join(" ");
+          }
+        }
+      }
       prevEnd = match.index + match[0].length;
       const linkLabel = match[1];
       const url = match[2];
       if (isIgnoredDownload(linkLabel, url)) continue;
-      const contextHint = [currentPrefix, subheading].filter(Boolean).join(" ");
+      const parentContext = [currentPrefix, subheading].filter(Boolean).join(" ");
       entries.push({
-        label: compactDownloadLabel(linkLabel, url, contextHint),
+        label: compactDownloadLabel(linkLabel, url, parentContext),
         url,
-        context: [currentPrefix, linkLabel, subheading].filter(Boolean).join(" "),
+        linkLabel,
+        parentContext,
       });
     }
     return entries;
@@ -319,16 +363,17 @@ function parseDownloadLine(line, subheading = "") {
     if (cells.length >= 2 && !cells.every((cell) => /^:?-{2,}:?$/.test(cell))) {
       const cellLinks = cells.map((cell) => [...cell.matchAll(markdownLinkPattern)]);
       if (!cellLinks.some((links) => links.length)) return [];
-      const rowContextCell =
-        !cellLinks[0].length && cells[0]
-          ? cells[0]
-          : cells.find(
-              (cell, index) =>
-                !cellLinks[index].length &&
-                cell &&
-                !/^\d+(?:\.\d+)?\s*(?:B|KB|MB|GB)\b/i.test(cell),
-            ) ?? "";
-      const contextHint = [rowContextCell, subheading].filter(Boolean).join(" ");
+      const contextCells = cells
+        .map((cell, index) => (cellLinks[index].length ? "" : cell.replace(/[*`]/g, "").trim()))
+        .filter(
+          (cell) =>
+            cell &&
+            !/^[-—–]+$/.test(cell) &&
+            !fileSizePattern.test(cell) &&
+            !checksumHexPattern.test(cell),
+        );
+      const rowContext = contextCells.join(" ");
+      const parentContext = [rowContext, subheading].filter(Boolean).join(" ");
       const entries = [];
       for (const links of cellLinks) {
         for (const match of links) {
@@ -336,14 +381,15 @@ function parseDownloadLine(line, subheading = "") {
           const url = match[2];
           if (
             isIgnoredDownload(linkLabel, url) ||
-            (rowContextCell && isIgnoredDownload(rowContextCell, url))
+            contextCells.some((cell) => isIgnoredDownload(cell, url))
           ) {
             continue;
           }
           entries.push({
-            label: compactDownloadLabel(linkLabel, url, contextHint),
+            label: compactDownloadLabel(linkLabel, url, parentContext),
             url,
-            context: [rowContextCell, linkLabel, subheading].filter(Boolean).join(" "),
+            linkLabel,
+            parentContext,
           });
         }
       }
@@ -386,12 +432,14 @@ function releaseSections(body = "", assets = []) {
         currentSubheading = "";
       } else if (section === "downloads") {
         if (level <= downloadHeadingLevel) {
-          section = "other";
+          section = changelogHeadingPattern.test(trimmed) ? "changelog" : "other";
           downloadHeadingLevel = 0;
           currentSubheading = "";
         } else {
           currentSubheading = headingText;
         }
+      } else if (section === "other" && changelogHeadingPattern.test(trimmed)) {
+        section = "changelog";
       }
       continue;
     }
@@ -420,7 +468,8 @@ function releaseSections(body = "", assets = []) {
       rawDownloads.push({
         label: compactDownloadLabel(name, url),
         url,
-        context: name,
+        linkLabel: name,
+        parentContext: "",
       });
     }
   }

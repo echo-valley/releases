@@ -375,6 +375,164 @@ test("ignores installation guide headings, non-http links, source archives, sign
   );
 });
 
+test("switches back to changelog when changelog headings appear after downloads or other sections", () => {
+  const directAfterDownloads = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.3.0",
+      tag_name: "remorca-v2.3.0",
+      body: [
+        "## Downloads",
+        "- [macOS (DMG)](https://example.com/remorca-macos.dmg)",
+        "",
+        "## What's Changed",
+        "- 支持下载区在前的发版正文",
+        "- 修复标题状态切换",
+      ].join("\n"),
+    },
+  }).card;
+  assert.equal(
+    directAfterDownloads.body.elements[1].content,
+    ["- 支持下载区在前的发版正文", "- 修复标题状态切换"].join("\n"),
+  );
+  assert.equal(
+    directAfterDownloads.body.elements[3].content,
+    "- [macOS (.dmg)](https://example.com/remorca-macos.dmg)",
+  );
+
+  const viaOtherSection = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.3.1",
+      tag_name: "remorca-v2.3.1",
+      body: [
+        "### 下载",
+        "- [Windows (EXE)](https://example.com/remorca-win.exe)",
+        "",
+        "### 校验说明",
+        "- 这条校验说明不应混入变更日志",
+        "",
+        "### 变更内容",
+        "- 从 other 状态切回 changelog 后保留变更条目",
+      ].join("\n"),
+    },
+  }).card;
+  assert.equal(
+    viaOtherSection.body.elements[1].content,
+    "- 从 other 状态切回 changelog 后保留变更条目",
+  );
+  assert.equal(
+    viaOtherSection.body.elements[3].content,
+    "- [Windows (.exe)](https://example.com/remorca-win.exe)",
+  );
+});
+
+test("preserves platform prefix across file sizes, connectors, and modifiers on single-line multi-link bullets", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "NDesk v0.3.0",
+      tag_name: "ndesk-v0.3.0",
+      body: [
+        "### 更新日志",
+        "- 优化多链接解析",
+        "",
+        "### 下载",
+        "- macOS: [DMG](https://example.com/dl?id=1) · 250 MB · [ZIP](https://example.com/dl?id=2) 或 [PKG](https://example.com/dl?id=3) / [TGZ](https://example.com/dl?id=11)",
+        "- Linux: [DEB](https://example.com/dl?id=4) (42.5 MB) and [RPM](https://example.com/dl?id=5) or 镜像 [AppImage](https://example.com/dl?id=6) · 1.2 GB · Windows: [MSI](https://example.com/dl?id=12)",
+        "- Windows x64: Setup [ZIP](https://example.com/dl?id=7) · 18 MB · Portable [ZIP](https://example.com/dl?id=8)",
+        "- macOS: Apple Silicon [DMG](https://example.com/dl?id=9) · 240 MB · Intel [DMG](https://example.com/dl?id=10)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS (.dmg)](https://example.com/dl?id=1)",
+      "- [macOS (.zip)](https://example.com/dl?id=2)",
+      "- [macOS (.pkg)](https://example.com/dl?id=3)",
+      "- [macOS (.tgz)](https://example.com/dl?id=11)",
+      "- [Linux (.deb)](https://example.com/dl?id=4)",
+      "- [Linux (.rpm)](https://example.com/dl?id=5)",
+      "- [Linux (.appimage)](https://example.com/dl?id=6)",
+      "- [Windows (.msi)](https://example.com/dl?id=12)",
+      "- [Windows setup (.zip)](https://example.com/dl?id=7)",
+      "- [Windows portable (.zip)](https://example.com/dl?id=8)",
+      "- [macOS arm64 (.dmg)](https://example.com/dl?id=9)",
+      "- [macOS x64 (.dmg)](https://example.com/dl?id=10)",
+    ].join("\n"),
+  );
+});
+
+test("disambiguates from nearest context (link label -> URL filename -> parent context) and prioritizes Inno/NSIS variants", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.4.0",
+      tag_name: "remorca-v2.4.0",
+      body: [
+        "### 更新日志",
+        "- 优化近到远消歧与安装包变体识别",
+        "",
+        "## 下载",
+        "### macOS (Apple Silicon / Intel)",
+        "- [DMG](https://example.com/remorca-arm64.dmg)",
+        "- [DMG](https://example.com/remorca-x64.dmg)",
+        "- [Apple Silicon (ZIP)](https://example.com/download?id=1)",
+        "- [Intel (ZIP)](https://example.com/download?id=2)",
+        "",
+        "### Windows (Inno Setup / NSIS Installer / Setup)",
+        "- [Inno Setup](https://example.com/download?id=3)",
+        "- [NSIS Installer](https://example.com/download?id=4)",
+        "- [Setup](https://example.com/download?id=5)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS arm64 (.dmg)](https://example.com/remorca-arm64.dmg)",
+      "- [macOS x64 (.dmg)](https://example.com/remorca-x64.dmg)",
+      "- [macOS arm64 (.zip)](https://example.com/download?id=1)",
+      "- [macOS x64 (.zip)](https://example.com/download?id=2)",
+      "- [Windows inno (.exe)](https://example.com/download?id=3)",
+      "- [Windows nsis (.exe)](https://example.com/download?id=4)",
+      "- [Windows setup (.exe)](https://example.com/download?id=5)",
+    ].join("\n"),
+  );
+});
+
+test("concatenates multi-column table context while excluding link, file size, and 64/128-hex checksum cells", () => {
+  const sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+  const sha512 = `${sha256}${sha256}`;
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "NDesk v0.4.0",
+      tag_name: "ndesk-v0.4.0",
+      body: [
+        "### 更新日志",
+        "- 支持多列下载表格上下文合并",
+        "",
+        "### 下载",
+        "| 平台 | 架构 | 文件 | 体积 | 校验和 |",
+        "| --- | --- | --- | --- | --- |",
+        `| macOS | Apple Silicon | [下载](https://example.com/dl?id=1) | 250 MB | \`${sha256}\` |`,
+        `| macOS | Intel | [下载](https://example.com/dl?id=2) | 255 MB | ${sha512} |`,
+        `| Router | ARM64 | [下载](https://example.com/router.tar.gz) | 3.3 MB | \`${sha256}\` |`,
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS arm64](https://example.com/dl?id=1)",
+      "- [macOS x64](https://example.com/dl?id=2)",
+      "- [Router ARM64 (.tar.gz)](https://example.com/router.tar.gz)",
+    ].join("\n"),
+  );
+});
+
 test("a failure before version allocation uses indented list layout, sanitizes multiline stage, and validates source", () => {
   const event = {
     action: "release-failed",
