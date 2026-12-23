@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.64 (2026-12-23)
+
+**修复**
+
+- render atomic pills with identity badges in group announcement editor
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.64)
+
 ## v1.0.63 (2026-12-23)
 
 **新功能**
