@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.63 (2026-12-23)
+
+**新功能**
+
+- support duplicate short names, structured, identity badges, and qualified addressing
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.63)
+
 ## v1.0.62 (2026-12-23)
 
 **新功能**
