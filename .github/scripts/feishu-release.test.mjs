@@ -211,10 +211,178 @@ test("NDesk repository_dispatch releases use indented list layout", () => {
   ]);
 });
 
-test("a failure before version allocation uses indented list layout and validates source", () => {
+test("supports subheadings under downloads and skips fenced code blocks", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.0.0",
+      tag_name: "remorca-v2.0.0",
+      body: [
+        "## 更新日志",
+        "",
+        "```markdown",
+        "- fake changelog bullet inside code fence",
+        "## 下载",
+        "- [Fake DMG](https://example.com/fake.dmg)",
+        "```",
+        "",
+        "- 真正的更新条目",
+        "",
+        "## 下载",
+        "",
+        "### macOS",
+        "",
+        "- [Apple Silicon (DMG)](https://example.com/remorca-macos-arm64.dmg)",
+        "",
+        "~~~sh",
+        "# fake heading inside tilde fence",
+        "- [Ignored Inside Fence](https://example.com/ignored.zip)",
+        "~~~",
+        "",
+        "### Windows",
+        "",
+        "- [Installer (EXE)](https://example.com/remorca-win-x64.exe)",
+        "",
+        "## 校验",
+        "",
+        "- [After Same Level Heading](https://example.com/outside.dmg)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(card.body.elements[1].content, "- 真正的更新条目");
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS (.dmg)](https://example.com/remorca-macos-arm64.dmg)",
+      "- [Windows (.exe)](https://example.com/remorca-win-x64.exe)",
+    ].join("\n"),
+  );
+});
+
+test("disambiguates duplicate same-platform same-extension downloads by arch or variant", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.1.0",
+      tag_name: "remorca-v2.1.0",
+      body: [
+        "### 更新日志",
+        "- 支持多架构安装包",
+        "",
+        "### 下载",
+        "- [macOS Apple Silicon (DMG)](https://example.com/remorca-macos-arm64.dmg)",
+        "- [macOS Intel (DMG)](https://example.com/remorca-macos-x64.dmg)",
+        "- [Windows x64 (Setup)](https://example.com/remorca-win-x64-setup.zip)",
+        "- [Windows x64 (Portable)](https://example.com/remorca-win-x64-portable.zip)",
+        "- [Windows ARM64 (NSIS)](https://example.com/remorca-win-arm64.exe)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS arm64 (.dmg)](https://example.com/remorca-macos-arm64.dmg)",
+      "- [macOS x64 (.dmg)](https://example.com/remorca-macos-x64.dmg)",
+      "- [Windows setup (.zip)](https://example.com/remorca-win-x64-setup.zip)",
+      "- [Windows portable (.zip)](https://example.com/remorca-win-x64-portable.zip)",
+      "- [Windows (.exe)](https://example.com/remorca-win-arm64.exe)",
+    ].join("\n"),
+  );
+});
+
+test("extracts multiple valid links per bullet or table row even after ignored leading links", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "NDesk v0.2.0",
+      tag_name: "ndesk-v0.2.0",
+      body: [
+        "### 更新日志",
+        "- 多链接测试",
+        "",
+        "### 下载",
+        "- [SHA256SUMS](https://example.com/SHA256SUMS) · macOS: [DMG](https://example.com/dl?id=1) · [ZIP](https://example.com/dl?id=2)",
+        "| Windows x64 | [SHA256SUMS](https://example.com/SHA256SUMS) · [EXE](https://example.com/app-win.exe) / [ZIP](https://example.com/app-win.zip) | 20 MB |",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS (.dmg)](https://example.com/dl?id=1)",
+      "- [macOS (.zip)](https://example.com/dl?id=2)",
+      "- [Windows (.exe)](https://example.com/app-win.exe)",
+      "- [Windows (.zip)](https://example.com/app-win.zip)",
+    ].join("\n"),
+  );
+});
+
+test("ignores installation guide headings, non-http links, source archives, signatures, and unknown extensions", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.2.0",
+      tag_name: "remorca-v2.2.0",
+      body: [
+        "### 下载",
+        "- [Anchor Link](#top)",
+        "- [Relative Path](./remorca.dmg)",
+        "- [Source Code](https://github.com/echo-valley/releases/archive/refs/tags/v2.2.0.tar.gz)",
+        "- [Signature](https://example.com/remorca.dmg.minisig)",
+        "- [GPG Sig](https://example.com/remorca.dmg.gpg)",
+        "- [Squirrel](https://example.com/RELEASES)",
+        "- [NuPkg](https://example.com/remorca.nupkg)",
+        "- [macOS（Apple Silicon）](https://example.com/remorca(1).dmg)",
+        "- [直接下载](https://example.com/remorca-windows-x64.exe)",
+        "- [Linux/x64 (tar.zst)](https://example.com/download?id=9)",
+        "- [Windows·便携版 (7z)](https://example.com/download?id=10)",
+        "- [macOS (DMG)](https://example.com/remorca.flatpak)",
+        "| Custom [Beta] | [下载](https://example.com/custom(v2).tgz) | 5 MB |",
+        "",
+        "### 安装说明",
+        "- [Homebrew](https://brew.sh/install.dmg)",
+        "- [FAQ](#faq)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[1].content,
+    "- [Release notes](https://github.com/echo-valley/releases/releases/tag/remorca-v2.2.0)",
+  );
+  assert.equal(
+    card.body.elements[3].content,
+    [
+      "- [macOS (.dmg)](https://example.com/remorca%281%29.dmg)",
+      "- [Windows (.exe)](https://example.com/remorca-windows-x64.exe)",
+      "- [Linux (.tar.zst)](https://example.com/download?id=9)",
+      "- [Windows (.7z)](https://example.com/download?id=10)",
+      "- [macOS](https://example.com/remorca.flatpak)",
+      "- [Custom (Beta) (.tgz)](https://example.com/custom%28v2%29.tgz)",
+    ].join("\n"),
+  );
+
+  const installOnly = buildCard({
+    action: "published",
+    release: {
+      name: "Remorca v2.2.1",
+      tag_name: "remorca-v2.2.1",
+      body: "### 安装说明\n\n- [Homebrew](https://brew.sh/install.dmg)\n",
+    },
+  }).card;
+  assert.equal(
+    installOnly.body.elements[3].content,
+    "- [Release page](https://github.com/echo-valley/releases/releases/tag/remorca-v2.2.1)",
+  );
+});
+
+test("a failure before version allocation uses indented list layout, sanitizes multiline stage, and validates source", () => {
   const event = {
     action: "release-failed",
-    client_payload: { repository: "echo-valley/remorca", run_id: "123", stage: "准备发布" },
+    client_payload: {
+      repository: "echo-valley/remorca",
+      run_id: "123",
+      stage: "  准备发布\n\n  校验产物  ",
+    },
   };
   const { card } = buildCard(event);
   assert.equal(card.schema, "2.0");
@@ -225,7 +393,7 @@ test("a failure before version allocation uses indented list layout and validate
     {
       tag: "markdown",
       margin: "4px 0px 10px 18px",
-      content: "- 准备发布",
+      content: "- 准备发布 校验产物",
     },
     { tag: "markdown", content: "🔍 **Details:**" },
     {
@@ -234,6 +402,13 @@ test("a failure before version allocation uses indented list layout and validate
       content: "- [查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
     },
   ]);
+
+  const blankStageCard = buildCard({
+    action: "release-failed",
+    client_payload: { repository: "echo-valley/remorca", run_id: "123", stage: "  \n\t  " },
+  }).card;
+  assert.equal(blankStageCard.body.elements[1].content, "- 发版流程未完成");
+
   event.client_payload.repository = "other/remorca";
   assert.throws(() => buildCard(event), /Invalid release failure source/);
 });

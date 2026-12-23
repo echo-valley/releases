@@ -20,9 +20,13 @@ function shorten(text, limit) {
   return characters.length > limit ? `${characters.slice(0, limit - 1).join("")}…` : text;
 }
 
-const downloadHeadingPattern = /^#{1,6}\s+(?:下载|Downloads?\b|Direct OSS Downloads|安装|Installation\b)/i;
+const downloadHeadingPattern = /^#{1,6}\s+(?:下载|Downloads?\b|Direct OSS Downloads)/i;
+const markdownLinkPattern = /\[([^\]]+)\]\(((?:[^\s()]|\([^\s()]*\))+)\)/g;
 const compoundExtensionPattern = /\.(tar\.gz|tar\.xz|tar\.bz2|tar\.zst)$/i;
 const knownExtensionPattern = /\.(dmg|zip|exe|msi|pkg|apk|ipa|deb|rpm|appimage|7z|tgz)$/i;
+const explicitExtensionPattern = /\.[a-z][a-z0-9]{0,7}$/i;
+const genericDownloadLabelPattern =
+  /^(?:直接下载|立即下载|点击下载|下载|download(?:\s+now)?|installer|package|安装包|客户端|主程序|直链|dmg|zip|exe|msi|pkg|apk|ipa|deb|rpm|appimage|7z|tgz|tar\.(?:gz|xz|bz2|zst))$/i;
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -45,16 +49,34 @@ function urlFilename(url) {
   }
 }
 
+function formatMarkdownLink(label, url) {
+  const safeLabel = String(label ?? "")
+    .replace(/\[/g, "(")
+    .replace(/\]/g, ")")
+    .replace(/\s+/g, " ")
+    .trim();
+  const safeUrl = String(url ?? "")
+    .trim()
+    .replace(/\(/g, "%28")
+    .replace(/\)/g, "%29");
+  return `[${safeLabel}](${safeUrl})`;
+}
+
 function isIgnoredDownload(label, url) {
-  const normalizedLabel = String(label ?? "").replace(/[*`]/g, "").trim();
   const normalizedUrl = String(url ?? "").trim();
-  if (!normalizedUrl) return true;
-  if (/\/(?:tree|blob)\//i.test(urlPathname(normalizedUrl))) return true;
+  if (!/^https?:\/\//i.test(normalizedUrl)) return true;
+  const normalizedLabel = String(label ?? "").replace(/[*`]/g, "").trim();
+  if (/\/(?:tree|blob|archive)\//i.test(urlPathname(normalizedUrl))) return true;
   const filename = urlFilename(normalizedUrl);
+  if (/^RELEASES$/i.test(filename)) return true;
   const checksumOrMeta =
     /(?:^|[\s._/-])(?:sha(?:256|512)?sums?|checksums?|md5sums?)(?:$|[\s._/-])/i;
   if (checksumOrMeta.test(normalizedLabel) || checksumOrMeta.test(filename)) return true;
-  if (/\.(?:sha256|sha512|sha256sum|sig|asc|blockmap|json|ya?ml|txt|md)$/i.test(filename)) {
+  if (
+    /\.(?:sha256|sha512|sha256sum|sha512sum|sha1|md5|b2sum|sig|minisig|asc|gpg|pem|pub|blockmap|jsonl?|ya?ml|txt|md|nupkg)$/i.test(
+      filename,
+    )
+  ) {
     return true;
   }
   if (
@@ -74,10 +96,12 @@ function downloadExtension(label, url) {
   if (compound) return `.${compound[1].toLowerCase()}`;
   const simple = knownExtensionPattern.exec(filename);
   if (simple) return `.${simple[1].toLowerCase()}`;
+  if (explicitExtensionPattern.test(filename)) return null;
   const text = String(label ?? "");
   if (/\btar\.gz\b/i.test(text)) return ".tar.gz";
   if (/\btar\.xz\b/i.test(text)) return ".tar.xz";
   if (/\btar\.bz2\b/i.test(text)) return ".tar.bz2";
+  if (/\btar\.zst\b/i.test(text)) return ".tar.zst";
   if (/\bDMG\b/i.test(text)) return ".dmg";
   if (/\bZIP\b/i.test(text)) return ".zip";
   if (/\b(?:EXE|NSIS|Inno\s*Setup)\b/i.test(text)) return ".exe";
@@ -88,49 +112,202 @@ function downloadExtension(label, url) {
   if (/\bDEB\b/i.test(text)) return ".deb";
   if (/\bRPM\b/i.test(text)) return ".rpm";
   if (/\bAppImage\b/i.test(text)) return ".appimage";
+  if (/\b7z\b/i.test(text)) return ".7z";
+  if (/\bTGZ\b/i.test(text)) return ".tgz";
   return null;
 }
 
 function detectPlatform(label) {
   const text = String(label ?? "").trim();
-  if (/(?:^|[\s_-])(?:macOS|darwin|osx)(?:$|[\s_.)(-])/i.test(text)) return "macOS";
-  if (/(?:^|[\s_-])(?:Windows|win(?:32|64)?)(?:$|[\s_.)(-])/i.test(text)) return "Windows";
-  if (/(?:^|[\s_-])linux(?:$|[\s_.)(-])/i.test(text)) return "Linux";
-  if (/(?:^|[\s_-])android(?:$|[\s_.)(-])/i.test(text)) return "Android";
-  if (/(?:^|[\s_-])ios(?:$|[\s_.)(-])/i.test(text)) return "iOS";
+  if (/(?:^|[^a-zA-Z0-9])(?:macOS|darwin|osx)(?:$|[^a-zA-Z0-9])/i.test(text)) return "macOS";
+  if (/(?:^|[^a-zA-Z0-9])(?:Windows|win(?:32|64)?)(?:$|[^a-zA-Z0-9])/i.test(text)) return "Windows";
+  if (/(?:^|[^a-zA-Z0-9])linux(?:$|[^a-zA-Z0-9])/i.test(text)) return "Linux";
+  if (/(?:^|[^a-zA-Z0-9])android(?:$|[^a-zA-Z0-9])/i.test(text)) return "Android";
+  if (/(?:^|[^a-zA-Z0-9])ios(?:$|[^a-zA-Z0-9])/i.test(text)) return "iOS";
   return null;
 }
 
-function compactDownloadLabel(label, url = "") {
+function compactDownloadLabel(label, url = "", context = "") {
   const trimmed = String(label ?? "").replace(/[*`]/g, "").trim();
-  const ext = downloadExtension(trimmed, url);
-  const platform = detectPlatform(trimmed);
+  const trimmedContext = String(context ?? "").replace(/[*`]/g, "").trim();
+  const ext =
+    downloadExtension(trimmed, url) ??
+    (trimmedContext ? downloadExtension(trimmedContext, url) : null);
+  const platform =
+    detectPlatform(trimmed) ??
+    (trimmedContext ? detectPlatform(trimmedContext) : null) ??
+    (ext || genericDownloadLabelPattern.test(trimmed) ? detectPlatform(urlFilename(url)) : null);
   if (platform) {
     return ext ? `${platform} (${ext})` : platform;
   }
-  if (!ext) return trimmed;
+  const baseLabel =
+    genericDownloadLabelPattern.test(trimmed) && trimmedContext ? trimmedContext : trimmed;
+  if (!ext) return baseLabel;
   const extWithDotPattern = new RegExp(`\\(${escapeRegExp(ext)}\\)$`, "i");
-  if (extWithDotPattern.test(trimmed)) return trimmed;
+  if (extWithDotPattern.test(baseLabel)) return baseLabel;
   const extNoDotPattern = new RegExp(`\\s*\\(${escapeRegExp(ext.slice(1))}\\)$`, "i");
-  if (extNoDotPattern.test(trimmed)) {
-    return trimmed.replace(extNoDotPattern, ` (${ext})`);
+  if (extNoDotPattern.test(baseLabel)) {
+    return baseLabel.replace(extNoDotPattern, ` (${ext})`);
   }
   const trailingExtPattern = new RegExp(`${escapeRegExp(ext)}$`, "i");
-  const base = trailingExtPattern.test(trimmed) ? trimmed.slice(0, -ext.length).trim() : trimmed;
+  const base = trailingExtPattern.test(baseLabel)
+    ? baseLabel.slice(0, -ext.length).trim()
+    : baseLabel;
   return base ? `${base} (${ext})` : `(${ext})`;
 }
 
-function parseDownloadLine(line) {
+function extractArch(text) {
+  const value = String(text ?? "");
+  if (/(?:^|[\s_./·(（)）-])(?:universal2?|fat)(?:$|[\s_./·)）（(-])/i.test(value)) return "universal";
+  if (/(?:^|[\s_./·(（)）-])(?:arm64|aarch64|apple\s*silicon)(?:$|[\s_./·)）（(-])/i.test(value)) {
+    return "arm64";
+  }
+  if (/(?:^|[\s_./·(（)）-])(?:x86_64|amd64|x64|intel)(?:$|[\s_./·)）（(-])/i.test(value)) return "x64";
+  if (/(?:^|[\s_./·(（)）-])(?:x86|i[36]86|ia32|win32)(?:$|[\s_./·)）（(-])/i.test(value)) return "x86";
+  if (/(?:^|[\s_./·(（)）-])(?:armv7l?|armhf|arm32)(?:$|[\s_./·)）（(-])/i.test(value)) return "armv7";
+  return null;
+}
+
+function extractVariant(text) {
+  const value = String(text ?? "");
+  if (/(?:^|[\s_./·(（)）-])(?:portable|便携版?)(?:$|[\s_./·)）（(-])/i.test(value)) return "portable";
+  if (/(?:^|[\s_./·(（)）-])(?:setup|installer|安装版?)(?:$|[\s_./·)）（(-])/i.test(value)) return "setup";
+  if (/(?:^|[\s_./·(（)）-])nsis(?:$|[\s_./·)）（(-])/i.test(value)) return "nsis";
+  if (/(?:^|[\s_./·(（)）-])inno(?:\s*setup)?(?:$|[\s_./·)）（(-])/i.test(value)) return "inno";
+  if (/(?:^|[\s_./·(（)）-])standalone(?:$|[\s_./·)）（(-])/i.test(value)) return "standalone";
+  if (/(?:^|[\s_./·(（)）-])musl(?:$|[\s_./·)）（(-])/i.test(value)) return "musl";
+  if (/(?:^|[\s_./·(（)）-])gnu(?:$|[\s_./·)）（(-])/i.test(value)) return "gnu";
+  if (/(?:^|[\s_./·(（)）-])lite(?:$|[\s_./·)）（(-])/i.test(value)) return "lite";
+  if (/(?:^|[\s_./·(（)）-])full(?:$|[\s_./·)）（(-])/i.test(value)) return "full";
+  return null;
+}
+
+function insertQualifier(label, qualifier) {
+  const trimmed = String(qualifier ?? "").trim();
+  if (!trimmed) return label;
+  const extMatch = /\s+(\(\.[^()]+\))$/.exec(label);
+  if (extMatch) {
+    return `${label.slice(0, extMatch.index)} ${trimmed} ${extMatch[1]}`;
+  }
+  return `${label} ${trimmed}`;
+}
+
+function filenameStem(url) {
+  const name = urlFilename(url);
+  if (!name) return "";
+  const compound = compoundExtensionPattern.exec(name);
+  if (compound) return name.slice(0, compound.index);
+  const simple = knownExtensionPattern.exec(name);
+  if (simple) return name.slice(0, simple.index);
+  return name;
+}
+
+function disambiguateDownloads(entries) {
+  const groups = new Map();
+  entries.forEach((entry, index) => {
+    const list = groups.get(entry.label) ?? [];
+    list.push(index);
+    groups.set(entry.label, list);
+  });
+
+  const resolved = entries.map(({ label, url }) => ({ label, url }));
+
+  for (const [baseLabel, indices] of groups) {
+    if (indices.length < 2) continue;
+    const meta = indices.map((index) => {
+      const entry = entries[index];
+      const fname = urlFilename(entry.url);
+      return {
+        index,
+        arch: extractArch(entry.context) ?? extractArch(fname),
+        variant: extractVariant(entry.context) ?? extractVariant(fname),
+        stem: filenameStem(entry.url),
+      };
+    });
+
+    const strategies = [
+      (item) => item.arch,
+      (item) => item.variant,
+      (item) => [item.arch, item.variant].filter(Boolean).join(" "),
+    ];
+
+    let applied = null;
+    for (const pick of strategies) {
+      const candidates = meta.map((item) => {
+        const qualifier = pick(item);
+        return qualifier ? insertQualifier(baseLabel, qualifier) : baseLabel;
+      });
+      if (new Set(candidates).size === candidates.length) {
+        applied = candidates;
+        break;
+      }
+    }
+
+    if (!applied) {
+      applied = meta.map((item) => {
+        const qualifier = [item.arch, item.variant].filter(Boolean).join(" ");
+        return qualifier ? insertQualifier(baseLabel, qualifier) : baseLabel;
+      });
+      const subGroups = new Map();
+      applied.forEach((label, pos) => {
+        const list = subGroups.get(label) ?? [];
+        list.push(pos);
+        subGroups.set(label, list);
+      });
+      for (const [dupLabel, positions] of subGroups) {
+        if (positions.length < 2) continue;
+        const stems = positions.map((pos) => meta[pos].stem);
+        if (stems.every(Boolean) && new Set(stems).size === stems.length) {
+          positions.forEach((pos, i) => {
+            applied[pos] = insertQualifier(dupLabel, stems[i]);
+          });
+        } else {
+          positions.forEach((pos, i) => {
+            applied[pos] = insertQualifier(dupLabel, `#${i + 1}`);
+          });
+        }
+      }
+    }
+
+    meta.forEach((item, pos) => {
+      resolved[item.index].label = applied[pos];
+    });
+  }
+
+  return resolved;
+}
+
+function parseDownloadLine(line, subheading = "") {
   const trimmed = line.trim();
-  if (!trimmed) return null;
+  if (!trimmed) return [];
 
   const bullet = /^\s{0,3}(?:[-*+]|\d+\.)\s+(.+)$/.exec(line)?.[1];
   if (bullet) {
-    const link = /\[([^\]]+)\]\(([^\s)]+)\)/.exec(bullet);
-    if (link && !isIgnoredDownload(link[1], link[2])) {
-      return { label: compactDownloadLabel(link[1], link[2]), url: link[2] };
+    const links = [...bullet.matchAll(markdownLinkPattern)];
+    if (!links.length) return [];
+    const entries = [];
+    let currentPrefix = "";
+    let prevEnd = 0;
+    for (const match of links) {
+      const segment = bullet
+        .slice(prevEnd, match.index)
+        .replace(/[*`]/g, "")
+        .replace(/^[\s·•/|,;]+/, "")
+        .replace(/[\s·•/|,:：-]+$/, "")
+        .trim();
+      if (segment) currentPrefix = segment;
+      prevEnd = match.index + match[0].length;
+      const linkLabel = match[1];
+      const url = match[2];
+      if (isIgnoredDownload(linkLabel, url)) continue;
+      const contextHint = [currentPrefix, subheading].filter(Boolean).join(" ");
+      entries.push({
+        label: compactDownloadLabel(linkLabel, url, contextHint),
+        url,
+        context: [currentPrefix, linkLabel, subheading].filter(Boolean).join(" "),
+      });
     }
-    return null;
+    return entries;
   }
 
   if (trimmed.includes("|")) {
@@ -140,71 +317,114 @@ function parseDownloadLine(line) {
       .split("|")
       .map((cell) => cell.trim());
     if (cells.length >= 2 && !cells.every((cell) => /^:?-{2,}:?$/.test(cell))) {
-      const linkCellIndex = cells.findIndex((cell) => /\[([^\]]+)\]\(([^\s)]+)\)/.test(cell));
-      if (linkCellIndex !== -1) {
-        const link = /\[([^\]]+)\]\(([^\s)]+)\)/.exec(cells[linkCellIndex]);
-        const platformCell =
-          linkCellIndex > 0
-            ? cells[0]
-            : cells.find(
-                (cell, index) =>
-                  index !== linkCellIndex &&
-                  cell &&
-                  !/^\d+(?:\.\d+)?\s*(?:B|KB|MB|GB)\b/i.test(cell),
-              );
-        const rawLabel = platformCell || link[1];
-        const url = link[2];
-        if (!isIgnoredDownload(rawLabel, url) && !isIgnoredDownload(link[1], url)) {
-          return { label: compactDownloadLabel(rawLabel, url), url };
+      const cellLinks = cells.map((cell) => [...cell.matchAll(markdownLinkPattern)]);
+      if (!cellLinks.some((links) => links.length)) return [];
+      const rowContextCell =
+        !cellLinks[0].length && cells[0]
+          ? cells[0]
+          : cells.find(
+              (cell, index) =>
+                !cellLinks[index].length &&
+                cell &&
+                !/^\d+(?:\.\d+)?\s*(?:B|KB|MB|GB)\b/i.test(cell),
+            ) ?? "";
+      const contextHint = [rowContextCell, subheading].filter(Boolean).join(" ");
+      const entries = [];
+      for (const links of cellLinks) {
+        for (const match of links) {
+          const linkLabel = match[1];
+          const url = match[2];
+          if (
+            isIgnoredDownload(linkLabel, url) ||
+            (rowContextCell && isIgnoredDownload(rowContextCell, url))
+          ) {
+            continue;
+          }
+          entries.push({
+            label: compactDownloadLabel(linkLabel, url, contextHint),
+            url,
+            context: [rowContextCell, linkLabel, subheading].filter(Boolean).join(" "),
+          });
         }
       }
+      return entries;
     }
   }
 
-  return null;
+  return [];
 }
 
 function releaseSections(body = "", assets = []) {
   const changelog = [];
-  const downloads = [];
+  const rawDownloads = [];
   let section = "changelog";
+  let downloadHeadingLevel = 0;
+  let currentSubheading = "";
+  let fence = null;
+
   for (const line of body.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
     const trimmed = line.trim();
-    if (/^#{1,6}\s+/.test(trimmed)) {
+    if (fence) {
+      const closeMatch = new RegExp(`^\\s{0,3}${fence.char}{${fence.length},}\\s*$`).test(line);
+      if (closeMatch) fence = null;
+      continue;
+    }
+    const openFence = /^\s{0,3}(?:(`{3,})(?=[^`]*$)|(~{3,}))/.exec(line);
+    if (openFence) {
+      const marker = openFence[1] || openFence[2];
+      fence = { char: marker[0], length: marker.length };
+      continue;
+    }
+
+    const headingMatch = /^(#{1,6})\s+(.+)$/.exec(trimmed);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const headingText = headingMatch[2].trim();
       if (downloadHeadingPattern.test(trimmed)) {
         section = "downloads";
+        downloadHeadingLevel = level;
+        currentSubheading = "";
       } else if (section === "downloads") {
-        section = "other";
+        if (level <= downloadHeadingLevel) {
+          section = "other";
+          downloadHeadingLevel = 0;
+          currentSubheading = "";
+        } else {
+          currentSubheading = headingText;
+        }
       }
       continue;
     }
     if (section === "downloads") {
-      const entry = parseDownloadLine(line);
-      if (entry) downloads.push(entry);
+      rawDownloads.push(...parseDownloadLine(line, currentSubheading));
       continue;
     }
     if (section !== "changelog" || changelog.length === 3) continue;
     const bullet = /^\s{0,3}(?:[-*+]|\d+\.)\s+(.+)$/.exec(line)?.[1];
     if (!bullet) continue;
     const text = bullet
-      .replace(/\[([^\]]+)\]\([^\s]+\)/g, "$1")
+      .replace(markdownLinkPattern, "$1")
       .replace(/[*`]/g, "")
       .trim();
     if (text) {
-      const links = [...bullet.matchAll(/\[([^\]]+)\]\(([^\s)]+)\)/g)];
+      const links = [...bullet.matchAll(markdownLinkPattern)];
       const formatted = bullet.replace(/[*`]/g, "").trim();
       changelog.push(links.length ? formatted : shorten(formatted, 110));
     }
   }
-  if (!downloads.length && Array.isArray(assets)) {
+  if (!rawDownloads.length && Array.isArray(assets)) {
     for (const asset of assets) {
       const url = asset?.browser_download_url;
       const name = asset?.name || urlFilename(url);
       if (!url || isIgnoredDownload(name, url)) continue;
-      downloads.push({ label: compactDownloadLabel(name, url), url });
+      rawDownloads.push({
+        label: compactDownloadLabel(name, url),
+        url,
+        context: name,
+      });
     }
   }
-  return { changelog, downloads };
+  return { changelog, downloads: disambiguateDownloads(rawDownloads) };
 }
 
 function listSection(heading, items, bottomMargin = 0) {
@@ -227,10 +447,12 @@ export function buildCard(event) {
     template = "turquoise";
     const sections = releaseSections(release.body ?? "", release.assets);
     const downloadLink = `${releasePage}${encodeURIComponent(release.tag_name)}`;
-    const changelogItems = sections.changelog.length ? sections.changelog : ["[Release notes]"];
+    const changelogItems = sections.changelog.length
+      ? sections.changelog
+      : [formatMarkdownLink("Release notes", downloadLink)];
     const downloadItems = sections.downloads.length
-      ? sections.downloads.map(({ label, url }) => `[${label}](${url})`)
-      : [`[Release page](${downloadLink})`];
+      ? sections.downloads.map(({ label, url }) => formatMarkdownLink(label, url))
+      : [formatMarkdownLink("Release page", downloadLink)];
     elements = [
       ...listSection("📝 **Changelog:**", changelogItems, 10),
       ...listSection("📦 **Download:**", downloadItems, 0),
@@ -251,10 +473,15 @@ export function buildCard(event) {
     const tag = normalizedVersion ? ` v${normalizedVersion}` : "";
     title = `❌${shorten(`${project}${tag}`, 72)} · 发布失败`;
     template = "red";
-    const stageText = stage ? shorten(String(stage), 110) : "发版流程未完成";
+    const normalizedStage = String(stage ?? "").replace(/\s+/g, " ").trim();
+    const stageText = normalizedStage ? shorten(normalizedStage, 110) : "发版流程未完成";
     elements = [
       ...listSection("🧩 **Stage:**", [stageText], 10),
-      ...listSection("🔍 **Details:**", [`[查看构建日志](https://github.com/${repository}/actions/runs/${runId})`], 0),
+      ...listSection(
+        "🔍 **Details:**",
+        [formatMarkdownLink("查看构建日志", `https://github.com/${repository}/actions/runs/${runId}`)],
+        0,
+      ),
     ];
   } else {
     throw new Error("Unsupported release event");
