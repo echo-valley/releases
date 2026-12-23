@@ -476,12 +476,12 @@ function releaseSections(body = "", assets = []) {
   return { changelog, downloads: disambiguateDownloads(rawDownloads) };
 }
 
-function listSection(heading, items, bottomMargin = 0) {
+function listSection(heading, items) {
   return [
     { tag: "markdown", content: heading },
     {
       tag: "markdown",
-      margin: `4px 0px ${bottomMargin}px 18px`,
+      margin: "4px 0px 0px 18px",
       content: items.map((item) => `- ${item}`).join("\n"),
     },
   ];
@@ -503,15 +503,15 @@ export function buildCard(event) {
       ? sections.downloads.map(({ label, url }) => formatMarkdownLink(label, url))
       : [formatMarkdownLink("Release page", downloadLink)];
     elements = [
-      ...listSection("📝 **Changelog:**", changelogItems, 10),
-      ...listSection("📦 **Download:**", downloadItems, 0),
+      ...listSection("📝 **Changelog:**", changelogItems),
+      ...listSection("📦 **Download:**", downloadItems),
     ];
   } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
     const version = projectVersion(event.client_payload.version);
     if (!version) throw new Error("Invalid NDesk release version");
     title = `🎉NDesk v${version} · 已发布`;
     template = "turquoise";
-    elements = listSection("📦 **Download:**", ["[NDesk](https://degenerates.site/tools)"], 0);
+    elements = listSection("📦 **Download:**", ["[NDesk](https://degenerates.site/tools)"]);
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
     const project = projectNames.get(repository?.toLowerCase());
@@ -525,11 +525,10 @@ export function buildCard(event) {
     const normalizedStage = String(stage ?? "").replace(/\s+/g, " ").trim();
     const stageText = normalizedStage ? shorten(normalizedStage, 110) : "发版流程未完成";
     elements = [
-      ...listSection("🧩 **Stage:**", [stageText], 10),
+      ...listSection("🧩 **Stage:**", [stageText]),
       ...listSection(
         "🔍 **Details:**",
         [formatMarkdownLink("查看构建日志", `https://github.com/${repository}/actions/runs/${runId}`)],
-        0,
       ),
     ];
   } else {
