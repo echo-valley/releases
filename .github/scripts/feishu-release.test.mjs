@@ -60,6 +60,14 @@ const ndeskPublished = {
   },
 };
 
+function assertCompactMarkdownLayout(card) {
+  for (const element of card.body.elements) {
+    if (element.tag !== "markdown") continue;
+    assert.doesNotMatch(element.content, /\n[ \t]*\n/);
+    if (element.margin) assert.equal(element.margin, "4px 0px 0px 18px");
+  }
+}
+
 test("Remorca bullet downloads parse with (.xxx) labels, ignore aux links, and exit on next heading", () => {
   const { card } = buildCard(remorcaPublished);
   assert.equal(card.schema, "2.0");
@@ -69,7 +77,7 @@ test("Remorca bullet downloads parse with (.xxx) labels, ignore aux links, and e
     { tag: "markdown", content: "📝 **Changelog:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 10px 18px",
+      margin: "4px 0px 0px 18px",
       content: "- add sidebar taxonomy grouping, auto model badges, and role/trait tags",
     },
     { tag: "markdown", content: "📦 **Download:**" },
@@ -94,7 +102,7 @@ test("NDesk table downloads parse with (.xxx) labels and indented list sections"
     { tag: "markdown", content: "📝 **Changelog:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 10px 18px",
+      margin: "4px 0px 0px 18px",
       content: [
         "- 修复远控首帧丢失导致的阶段性黑屏并补齐首帧等待态",
         "- 优化更新提示",
@@ -550,7 +558,7 @@ test("a failure before version allocation uses indented list layout, sanitizes m
     { tag: "markdown", content: "🧩 **Stage:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 10px 18px",
+      margin: "4px 0px 0px 18px",
       content: "- 准备发布 校验产物",
     },
     { tag: "markdown", content: "🔍 **Details:**" },
@@ -569,6 +577,51 @@ test("a failure before version allocation uses indented list layout, sanitizes m
 
   event.client_payload.repository = "other/remorca";
   assert.throws(() => buildCard(event), /Invalid release failure source/);
+});
+
+test("keeps every notification template to one spacing gap without repeated blank lines", () => {
+  const publishedWithDownloads = buildCard({
+    action: "published",
+    release: {
+      tag_name: "remorca-v2.5.0",
+      body: [
+        "## Downloads",
+        "",
+        "- [macOS DMG](https://example.com/remorca-macos.dmg)",
+        "",
+        "- [Windows EXE](https://example.com/remorca-windows.exe)",
+      ].join("\n"),
+    },
+  }).card;
+  assert.equal(
+    publishedWithDownloads.body.elements[1].content,
+    "- [Release notes](https://github.com/echo-valley/releases/releases/tag/remorca-v2.5.0)",
+  );
+  assert.equal(
+    publishedWithDownloads.body.elements[3].content,
+    [
+      "- [macOS (.dmg)](https://example.com/remorca-macos.dmg)",
+      "- [Windows (.exe)](https://example.com/remorca-windows.exe)",
+    ].join("\n"),
+  );
+
+  const publishedWithoutBody = buildCard({
+    action: "published",
+    release: { tag_name: "peachbrook-v0.9.3", body: "" },
+  }).card;
+  const ndeskDispatch = buildCard({
+    action: "ndesk-released",
+    client_payload: { repository: "echo-valley/ndesk", version: "v0.2.0" },
+  }).card;
+  const failedWithoutOptionalFields = buildCard({
+    action: "release-failed",
+    client_payload: { repository: "echo-valley/peachbrook", run_id: "456" },
+  }).card;
+
+  for (const card of [publishedWithDownloads, publishedWithoutBody, ndeskDispatch, failedWithoutOptionalFields]) {
+    assertCompactMarkdownLayout(card);
+  }
+  assert.equal(failedWithoutOptionalFields.body.elements[1].content, "- 发版流程未完成");
 });
 
 test("signs when configured and detects application-level webhook failures", async () => {
