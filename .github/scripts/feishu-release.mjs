@@ -20,6 +20,12 @@ function shorten(text, limit) {
   return characters.length > limit ? `${characters.slice(0, limit - 1).join("")}…` : text;
 }
 
+function compactDownloadLabel(platform) {
+  if (/^macOS/i.test(platform)) return /DMG/i.test(platform) ? "macOS DMG" : "macOS ZIP";
+  if (/^Windows/i.test(platform)) return /ZIP/i.test(platform) ? "Windows ZIP" : "Windows EXE";
+  return platform;
+}
+
 function releaseSections(body = "") {
   const changelog = [];
   const downloads = [];
@@ -34,7 +40,7 @@ function releaseSections(body = "") {
       const link = /\[([^\]]+)\]\(([^\s)]+)\)/.exec(line);
       if (cells.length >= 3 && link) {
         const platform = cells[1];
-        downloads.push({ label: platform, url: link[2] });
+        downloads.push({ label: compactDownloadLabel(platform), url: link[2] });
       }
       continue;
     }
@@ -59,7 +65,7 @@ export function buildCard(event) {
   let title, template, body;
   if (event.action === "published" && release && !release.draft && release.tag_name) {
     const name = (release.name || release.tag_name).replace(/\s+\([^()]*\)\s*$/, "").trim();
-    title = `🎉　${shorten(name, 72)} · 已发布`;
+    title = `🎉${shorten(name, 72)} · 已发布`;
     template = "turquoise";
     const sections = releaseSections(release.body ?? "");
     const downloadLink = `${releasePage}${encodeURIComponent(release.tag_name)}`;
@@ -70,7 +76,7 @@ export function buildCard(event) {
   } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
     const version = projectVersion(event.client_payload.version);
     if (!version) throw new Error("Invalid NDesk release version");
-    title = `🎉　NDesk v${version} · 已发布`;
+    title = `🎉NDesk v${version} · 已发布`;
     template = "turquoise";
     body = "📦 **Download:**\n- [NDesk](https://degenerates.site/tools)";
   } else if (event.action === "release-failed" && event.client_payload) {
@@ -81,7 +87,7 @@ export function buildCard(event) {
     }
     const normalizedVersion = projectVersion(version);
     const tag = normalizedVersion ? ` v${normalizedVersion}` : "";
-    title = `❌　${shorten(`${project}${tag}`, 72)} · 发布失败`;
+    title = `❌${shorten(`${project}${tag}`, 72)} · 发布失败`;
     template = "red";
     const stageText = stage ? shorten(String(stage), 110) : "发版流程未完成";
     body = `🧩 **Stage:** ${stageText}\n🔍 **Details:** [查看构建日志](https://github.com/${repository}/actions/runs/${runId})`;

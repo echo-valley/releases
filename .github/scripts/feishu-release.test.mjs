@@ -14,11 +14,11 @@ const published = {
 
 test("published releases use Markdown changelog and download lists", () => {
   const { card } = buildCard(published);
-  assert.equal(card.header.title.content, "🎉　Remorca v1.0.58 · 已发布");
+  assert.equal(card.header.title.content, "🎉Remorca v1.0.58 · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.equal(
     card.body.elements[0].content,
-    "📝 **Changelog:**\n- 修复侧边栏分区\n- 优化更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n📦 **Download:**\n- [macOS Apple Silicon (DMG)](https://example.com/package.dmg)\n- [macOS Apple Silicon (ZIP)](https://example.com/package.zip)\n- [Windows x64 (NSIS)](https://example.com/package.exe)",
+    "📝 **Changelog:**\n- 修复侧边栏分区\n- 优化更新提示\n- [查看修复详情](https://example.com/issue/1)\n\n📦 **Download:**\n- [macOS DMG](https://example.com/package.dmg)\n- [macOS ZIP](https://example.com/package.zip)\n- [Windows EXE](https://example.com/package.exe)",
   );
   assert.equal(
     card.body.elements.length,
@@ -44,7 +44,7 @@ test("a failure before version allocation links to the failed run without guessi
     client_payload: { repository: "echo-valley/remorca", run_id: "123", stage: "准备发布" },
   };
   const { card } = buildCard(event);
-  assert.equal(card.header.title.content, "❌　Remorca · 发布失败");
+  assert.equal(card.header.title.content, "❌Remorca · 发布失败");
   assert.equal(card.header.template, "red");
   assert.equal(
     card.body.elements[0].content,
