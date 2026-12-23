@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.17 (2026-12-23)
+
+**新功能**
+
+- 参考 UU 远程结构重构独立版暗夜极简 UI
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.17)
+
 ## v0.1.15 (2026-12-22)
 
 **新功能**
