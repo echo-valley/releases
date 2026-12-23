@@ -2,6 +2,19 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.21 (2026-12-23)
+
+**新功能**
+
+- add draggable vertical connection telemetry HUD in player window
+- auto pointer-in-viewport input routing and host/remote shortcut separation
+
+**修复**
+
+- enforce commit-ancestry ordering and clean UI/dist rebuilds
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.21)
+
 ## v0.1.19 (2026-12-23)
 
 **修复**
