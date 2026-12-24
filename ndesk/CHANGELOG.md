@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.22 (2026-12-24)
+
+**新功能**
+
+- merge Remorca/NDesk physical machines and report real host identity
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.22)
+
 ## v0.1.21 (2026-12-23)
 
 **新功能**
