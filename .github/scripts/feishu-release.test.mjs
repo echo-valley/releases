@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
   buildCard,
@@ -153,6 +154,9 @@ test("preserves custom firmware labels, avoids duplicate extensions, and infers 
       ].join("\n"),
     },
   });
+  assert.equal(card.header.title.content, "🎉NRouter v0.1.18-merlin · 已发布");
+  assert.equal(card.header.template, "turquoise");
+  assert.equal(card.body.vertical_spacing, "0px");
   assert.equal(
     card.body.elements[3].content,
     [
@@ -162,6 +166,43 @@ test("preserves custom firmware labels, avoids duplicate extensions, and infers 
       "- [Windows (.exe)](https://example.com/download?id=42)",
     ].join("\n"),
   );
+});
+
+test("does not replace custom firmware labels from a linux filename", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "NRouter v0.1.19-merlin",
+      tag_name: "nrouter-v0.1.19-merlin",
+      body: [
+        "### 下载",
+        "- [梅林 / Entware 安装包](https://example.com/nrouter-linux-arm64-v0.1.19-merlin.tar.gz)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    "- [梅林 / Entware 安装包 (.tar.gz)](https://example.com/nrouter-linux-arm64-v0.1.19-merlin.tar.gz)",
+  );
+});
+
+test("NRouter repository_dispatch releases accept the nrouter prefix and -merlin suffix", () => {
+  const { card } = buildCard({
+    action: "nrouter-released",
+    client_payload: {
+      repository: "echo-valley/merlin-anyconnect-router",
+      version: "nrouter-v0.1.18-merlin",
+    },
+  });
+  assert.equal(card.header.title.content, "🎉NRouter v0.1.18-merlin · 已发布");
+  assert.deepEqual(card.body.elements, [
+    { tag: "markdown", content: "📦 **Download:**" },
+    {
+      tag: "markdown",
+      margin: "-4px 0px 0px 18px",
+      content: "- [NRouter](https://degenerates.site/network-tools)",
+    },
+  ]);
 });
 
 test("falls back to release.assets when release body has no download links", () => {
@@ -590,6 +631,61 @@ test("a failure before version allocation uses indented list layout, sanitizes m
 
   event.client_payload.repository = "other/remorca";
   assert.throws(() => buildCard(event), /Invalid release failure source/);
+});
+
+test("NRouter release failures retain the -merlin version and source run details", () => {
+  const { card } = buildCard({
+    action: "release-failed",
+    client_payload: {
+      repository: "echo-valley/merlin-anyconnect-router",
+      run_id: "987654",
+      version: "nrouter-v0.1.19-merlin",
+      stage: "创建公开 Release",
+    },
+  });
+  assert.equal(card.header.title.content, "❌NRouter v0.1.19-merlin · 发布失败");
+  assert.equal(card.header.template, "red");
+  assert.deepEqual(card.body.elements, [
+    { tag: "markdown", content: "🧩 **Stage:**" },
+    {
+      tag: "markdown",
+      margin: "-4px 0px 0px 18px",
+      content: "- 创建公开 Release",
+    },
+    { tag: "markdown", content: "🔍 **Details:**" },
+    {
+      tag: "markdown",
+      margin: "-4px 0px 0px 18px",
+      content:
+        "- [查看构建日志](https://github.com/echo-valley/merlin-anyconnect-router/actions/runs/987654)",
+    },
+  ]);
+});
+
+test("release and repository_dispatch retries share stable dedupe identities", async () => {
+  const workflow = await readFile(new URL("../workflows/feishu-release.yml", import.meta.url), "utf8");
+  assert.match(workflow, /group: feishu-release\n  cancel-in-progress: false/);
+  assert.doesNotMatch(workflow, /group: feishu-release-\$\{/);
+  for (const field of [
+    "EVENT_NAME",
+    "EVENT_ACTION",
+    "RELEASE_ID",
+    "PAYLOAD_REPO",
+    "PAYLOAD_RUN_ID",
+    "PAYLOAD_VERSION",
+  ]) {
+    assert.ok(workflow.includes(`${field}: $` + "{{"));
+  }
+  assert.match(workflow, /notification_key="released-\$\{normalized_product\}-\$\{normalized_version\}"/);
+  assert.match(workflow, /notification_key="failed-\$\{payload_repo_lower\}-\$\{PAYLOAD_RUN_ID\}"/);
+  assert.match(workflow, /remorca-\*\) version_product="remorca"/);
+  assert.match(workflow, /ndesk-released:echo-valley\/ndesk\) expected_product="ndesk"/);
+  assert.match(workflow, /nrouter-released:echo-valley\/merlin-anyconnect-router\) expected_product="nrouter"/);
+  assert.match(workflow, /does not match expected/);
+  assert.match(workflow, /artifact_names="\$\(gh api --paginate/);
+  assert.doesNotMatch(workflow, /\| grep -Fxq/);
+  assert.doesNotMatch(workflow, /\$\{[^}]+,,\}/);
+  assert.match(workflow, /types: \[release-failed, ndesk-released, nrouter-released\]/);
 });
 
 test("keeps every notification template to one spacing gap without repeated blank lines", () => {
