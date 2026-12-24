@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.28 (2026-12-24)
+
+**新功能**
+
+- add native bidirectional clipboard sync
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.28)
+
 ## v0.1.27 (2026-12-24)
 
 **修复**
