@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.66 (2026-12-24)
+
+**修复**
+
+- update empty workspace landing brand heading from ORCA to REMORCA
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.66)
+
 ## v1.0.65 (2026-12-24)
 
 **新功能**
