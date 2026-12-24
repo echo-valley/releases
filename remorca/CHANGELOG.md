@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.70 (2026-12-24)
+
+**修复**
+
+- pack and route hot-bundle orca CLI without reinstalling DMG base
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.70)
+
 ## v1.0.69 (2026-12-24)
 
 **新功能**
