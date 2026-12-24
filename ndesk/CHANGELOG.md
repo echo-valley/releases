@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.24 (2026-12-24)
+
+**新功能**
+
+- lock inspector & stage layout geometry and unify native UI-thread motion
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.24)
+
 ## v0.1.23 (2026-12-24)
 
 **新功能**
