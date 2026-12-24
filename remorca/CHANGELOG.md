@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.68 (2026-12-24)
+
+**新功能**
+
+- add orca bot group CLI and interactive group offer cards
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.68)
+
 ## v1.0.67 (2026-12-24)
 
 **新功能**
