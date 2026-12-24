@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.67 (2026-12-24)
+
+**新功能**
+
+- merge NDesk and Remorca devices by physical machine
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.67)
+
 ## v1.0.66 (2026-12-24)
 
 **修复**

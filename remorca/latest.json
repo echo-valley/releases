@@ -1,42 +1,42 @@
 {
   "project": "remorca",
-  "version": "v1.0.66",
-  "commit": "9e7b43938f0eedefcd1bece0d809a2f1cf2e1969",
-  "release_tag": "remorca-v1.0.66",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.66",
-  "updated_at": "2026-12-24T03:49:37Z",
+  "version": "v1.0.67",
+  "commit": "8ad410c59f57eb298cb3d3fab1100d29384b6b9d",
+  "release_tag": "remorca-v1.0.67",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.67",
+  "updated_at": "2026-12-24T05:18:51Z",
   "assets": [
     {
-      "name": "remorca-macos-arm64-v1.0.66.dmg",
+      "name": "remorca-macos-arm64-v1.0.67.dmg",
       "platform": "macos-arm64-dmg",
-      "size_bytes": 262517824,
+      "size_bytes": 262529151,
       "size": "250 MB",
-      "sha256": "d2b73a7cea06e872bb87db2f10084259cddc3c45623bf6d3c58af418677ecf27",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.66/9e7b43938f0eedefcd1bece0d809a2f1cf2e1969/remorca-macos-arm64-v1.0.66.dmg"
+      "sha256": "389b0579b5e5ab6204cfb1fa55441e2fc0dd05acb70296ec2f73f5fae249d2bb",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.67/8ad410c59f57eb298cb3d3fab1100d29384b6b9d/remorca-macos-arm64-v1.0.67.dmg"
     },
     {
-      "name": "remorca-macos-arm64-v1.0.66.zip",
+      "name": "remorca-macos-arm64-v1.0.67.zip",
       "platform": "macos-arm64-zip",
-      "size_bytes": 268683672,
+      "size_bytes": 268712302,
       "size": "256 MB",
-      "sha256": "5c356d289022ac47a86ba4bdccbd81a6404c64bd310a15f406c192887e1350c2",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.66/9e7b43938f0eedefcd1bece0d809a2f1cf2e1969/remorca-macos-arm64-v1.0.66.zip"
+      "sha256": "42128f28f93b8abd1bdfced04425b6d1f42e3ac0fb87cd0e8376581f3e753fd6",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.67/8ad410c59f57eb298cb3d3fab1100d29384b6b9d/remorca-macos-arm64-v1.0.67.zip"
     },
     {
-      "name": "remorca-windows-x64-v1.0.66.exe",
+      "name": "remorca-windows-x64-v1.0.67.exe",
       "platform": "windows-x64-nsis",
-      "size_bytes": 204570616,
+      "size_bytes": 204578822,
       "size": "195 MB",
-      "sha256": "710062fdb3e89aaf44e427d5242309245ca4e9cd13d7093959af432b13c99b96",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.66/9e7b43938f0eedefcd1bece0d809a2f1cf2e1969/remorca-windows-x64-v1.0.66.exe"
+      "sha256": "22895081df044ae79835e2a41fe626b6ad5abdb72916db72c40353f8d0ebf805",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.67/8ad410c59f57eb298cb3d3fab1100d29384b6b9d/remorca-windows-x64-v1.0.67.exe"
     },
     {
       "name": "SHA256SUMS",
       "platform": "checksums",
       "size_bytes": 294,
       "size": "294 B",
-      "sha256": "f778b52eec6cf17879da2505203f271d25b65a0f5e3eb10eed12e6c02015a1aa",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v1.0.66/SHA256SUMS"
+      "sha256": "0d59f712284c439159e067ed977e71a5d6f9bc7e0826899434712128ed54e23b",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v1.0.67/SHA256SUMS"
     }
   ]
 }
