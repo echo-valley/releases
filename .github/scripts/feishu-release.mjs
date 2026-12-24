@@ -11,8 +11,21 @@ const projectNames = new Map([
   ["echo-valley/peachbrook", "Peachbrook"],
 ]);
 
+const releasedDispatches = new Map([
+  ["ndesk-released", { repository: "echo-valley/ndesk", name: "NDesk", url: "https://degenerates.site/tools" }],
+  [
+    "nrouter-released",
+    {
+      repository: "echo-valley/merlin-anyconnect-router",
+      name: "NRouter",
+      url: "https://degenerates.site/network-tools",
+    },
+  ],
+]);
+
 function projectVersion(value) {
-  return /^(?:ndesk-)?v?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)$/.exec(value)?.[1];
+  const normalized = String(value ?? "").trim().replace(/^(?:ndesk|nrouter)-/i, "");
+  return /^v?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)$/i.exec(normalized)?.[1];
 }
 
 function shorten(text, limit) {
@@ -506,12 +519,16 @@ export function buildCard(event) {
       ...listSection("📝 **Changelog:**", changelogItems),
       ...listSection("📦 **Download:**", downloadItems),
     ];
-  } else if (event.action === "ndesk-released" && event.client_payload?.repository === "echo-valley/ndesk") {
+  } else if (releasedDispatches.has(event.action)) {
+    const dispatch = releasedDispatches.get(event.action);
+    if (event.client_payload?.repository !== dispatch.repository) {
+      throw new Error(`Invalid ${dispatch.name} release source`);
+    }
     const version = projectVersion(event.client_payload.version);
-    if (!version) throw new Error("Invalid NDesk release version");
-    title = `🎉NDesk v${version} · 已发布`;
+    if (!version) throw new Error(`Invalid ${dispatch.name} release version`);
+    title = `🎉${dispatch.name} v${version} · 已发布`;
     template = "turquoise";
-    elements = listSection("📦 **Download:**", ["[NDesk](https://degenerates.site/tools)"]);
+    elements = listSection("📦 **Download:**", [formatMarkdownLink(dispatch.name, dispatch.url)]);
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
     const project = projectNames.get(repository?.toLowerCase());

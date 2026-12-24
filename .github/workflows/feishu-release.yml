@@ -4,10 +4,10 @@ on:
   release:
     types: [published]
   repository_dispatch:
-    types: [release-failed, ndesk-released]
+    types: [release-failed, ndesk-released, nrouter-released]
 
 concurrency:
-  group: feishu-release-${{ github.event.release.id || github.event.client_payload.run_id }}
+  group: feishu-release-${{ github.event.release.id || format('{0}-{1}', github.event.client_payload.repository, github.event.client_payload.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -26,11 +26,16 @@ jobs:
       - name: Check notification deduplication
         id: dedupe
         env:
-          NOTIFICATION_KEY: ${{ github.event.release.id || github.event.client_payload.run_id }}
+          NOTIFICATION_KEY: ${{ github.event.release.id || format('{0}-{1}', github.event.client_payload.repository, github.event.client_payload.run_id) }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          artifact_name="feishu-release-${NOTIFICATION_KEY}"
+          if [[ -z "${NOTIFICATION_KEY:-}" ]]; then
+            echo "Missing notification identity" >&2
+            exit 1
+          fi
+          safe_key="${NOTIFICATION_KEY//[^A-Za-z0-9_.-]/-}"
+          artifact_name="feishu-release-${safe_key}"
           echo "artifact-name=$artifact_name" >> "$GITHUB_OUTPUT"
           if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
             --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$artifact_name"; then
