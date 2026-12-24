@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.31 (2026-12-24)
+
+**修复**
+
+- fix embedded NSH black screen and remote input routing on macOS & Windows
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.31)
+
 ## v0.1.30 (2026-12-24)
 
 **修复**
