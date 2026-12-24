@@ -157,7 +157,7 @@ function compactDownloadLabel(label, url = "", context = "") {
   const platform =
     detectPlatform(trimmed) ??
     (trimmedContext ? detectPlatform(trimmedContext) : null) ??
-    (ext || genericDownloadLabelPattern.test(trimmed) ? detectPlatform(urlFilename(url)) : null);
+    (genericDownloadLabelPattern.test(trimmed) ? detectPlatform(urlFilename(url)) : null);
   if (platform) {
     return ext ? `${platform} (${ext})` : platform;
   }
@@ -521,7 +521,7 @@ export function buildCard(event) {
     ];
   } else if (releasedDispatches.has(event.action)) {
     const dispatch = releasedDispatches.get(event.action);
-    if (event.client_payload?.repository !== dispatch.repository) {
+    if (String(event.client_payload?.repository ?? "").toLowerCase() !== dispatch.repository) {
       throw new Error(`Invalid ${dispatch.name} release source`);
     }
     const version = projectVersion(event.client_payload.version);

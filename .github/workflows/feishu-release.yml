@@ -7,7 +7,7 @@ on:
     types: [release-failed, ndesk-released, nrouter-released]
 
 concurrency:
-  group: feishu-release-${{ github.event.release.id || format('{0}-{1}', github.event.client_payload.repository, github.event.client_payload.run_id) }}
+  group: feishu-release-${{ github.event.release.tag_name || github.event.client_payload.version || github.event.client_payload.run_id || github.run_id }}
   cancel-in-progress: false
 
 permissions:
@@ -26,21 +26,107 @@ jobs:
       - name: Check notification deduplication
         id: dedupe
         env:
-          NOTIFICATION_KEY: ${{ github.event.release.id || format('{0}-{1}', github.event.client_payload.repository, github.event.client_payload.run_id) }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          PAYLOAD_REPO: ${{ github.event.client_payload.repository }}
+          PAYLOAD_RUN_ID: ${{ github.event.client_payload.run_id }}
+          PAYLOAD_VERSION: ${{ github.event.release.tag_name || github.event.client_payload.version }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [[ -z "${NOTIFICATION_KEY:-}" ]]; then
-            echo "Missing notification identity" >&2
-            exit 1
-          fi
-          safe_key="${NOTIFICATION_KEY//[^A-Za-z0-9_.-]/-}"
+          require_value() {
+            local field="$1"
+            local value="$2"
+            if [[ -z "$value" ]]; then
+              echo "Missing $field for $EVENT_NAME/$EVENT_ACTION" >&2
+              exit 1
+            fi
+          }
+
+          lowercase() {
+            printf '%s' "$1" | tr '[:upper:]' '[:lower:]'
+          }
+
+          normalized_product=""
+          normalized_version=""
+          normalize_release_version() {
+            local value="$(lowercase "$PAYLOAD_VERSION")"
+            local repository="$(lowercase "$PAYLOAD_REPO")"
+            case "$value" in
+              remorca-v*) normalized_product="remorca"; value="${value#remorca-}" ;;
+              ndesk-v*) normalized_product="ndesk"; value="${value#ndesk-}" ;;
+              nrouter-v*) normalized_product="nrouter"; value="${value#nrouter-}" ;;
+              twinrift-v*) normalized_product="twinrift"; value="${value#twinrift-}" ;;
+              peachbrook-v*) normalized_product="peachbrook"; value="${value#peachbrook-}" ;;
+            esac
+            if [[ -z "$normalized_product" ]]; then
+              case "$repository" in
+                echo-valley/remorca) normalized_product="remorca" ;;
+                echo-valley/ndesk) normalized_product="ndesk" ;;
+                echo-valley/merlin-anyconnect-router) normalized_product="nrouter" ;;
+                echo-valley/twinrift) normalized_product="twinrift" ;;
+                echo-valley/peachbrook) normalized_product="peachbrook" ;;
+                *)
+                  echo "Unknown release repository: $PAYLOAD_REPO" >&2
+                  exit 1
+                  ;;
+              esac
+            fi
+            value="${value#v}"
+            if [[ ! "$value" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-][A-Za-z0-9._-]+)?$ ]]; then
+              echo "Invalid release version: $PAYLOAD_VERSION" >&2
+              exit 1
+            fi
+            normalized_version="$value"
+          }
+
+          case "$EVENT_NAME:$EVENT_ACTION" in
+            release:published)
+              require_value RELEASE_ID "$RELEASE_ID"
+              require_value PAYLOAD_VERSION "$PAYLOAD_VERSION"
+              normalize_release_version
+              notification_key="released-${normalized_product}-${normalized_version}"
+              ;;
+            repository_dispatch:ndesk-released|repository_dispatch:nrouter-released)
+              require_value PAYLOAD_REPO "$PAYLOAD_REPO"
+              require_value PAYLOAD_VERSION "$PAYLOAD_VERSION"
+              payload_repo_lower="$(lowercase "$PAYLOAD_REPO")"
+              case "$EVENT_ACTION:$payload_repo_lower" in
+                ndesk-released:echo-valley/ndesk|nrouter-released:echo-valley/merlin-anyconnect-router) ;;
+                *) echo "Invalid release dispatch source: $PAYLOAD_REPO" >&2; exit 1 ;;
+              esac
+              normalize_release_version
+              notification_key="released-${normalized_product}-${normalized_version}"
+              ;;
+            repository_dispatch:release-failed)
+              require_value PAYLOAD_REPO "$PAYLOAD_REPO"
+              require_value PAYLOAD_RUN_ID "$PAYLOAD_RUN_ID"
+              if [[ ! "$PAYLOAD_RUN_ID" =~ ^[0-9]+$ ]]; then
+                echo "Invalid PAYLOAD_RUN_ID: $PAYLOAD_RUN_ID" >&2
+                exit 1
+              fi
+              payload_repo_lower="$(lowercase "$PAYLOAD_REPO")"
+              case "$payload_repo_lower" in
+                echo-valley/remorca|echo-valley/ndesk|echo-valley/merlin-anyconnect-router|echo-valley/twinrift|echo-valley/peachbrook) ;;
+                *) echo "Unknown release repository: $PAYLOAD_REPO" >&2; exit 1 ;;
+              esac
+              notification_key="failed-${payload_repo_lower}-${PAYLOAD_RUN_ID}"
+              ;;
+            *)
+              echo "Unsupported event: $EVENT_NAME/$EVENT_ACTION" >&2
+              exit 1
+              ;;
+          esac
+
+          safe_key="${notification_key//[^A-Za-z0-9_.-]/-}"
           artifact_name="feishu-release-${safe_key}"
           echo "artifact-name=$artifact_name" >> "$GITHUB_OUTPUT"
-          if gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
-            --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$artifact_name"; then
+          artifact_names="$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired == false) | .name')"
+          if [[ $'\n'"$artifact_names"$'\n' == *$'\n'"$artifact_name"$'\n'* ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Notification already sent for $NOTIFICATION_KEY"
+            echo "Notification already sent for $notification_key"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi

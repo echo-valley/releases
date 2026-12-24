@@ -161,6 +161,24 @@ test("preserves custom firmware labels, avoids duplicate extensions, and infers 
   );
 });
 
+test("does not replace custom firmware labels from a linux filename", () => {
+  const { card } = buildCard({
+    action: "published",
+    release: {
+      name: "NRouter v0.1.19-merlin",
+      tag_name: "nrouter-v0.1.19-merlin",
+      body: [
+        "### 下载",
+        "- [梅林 / Entware 安装包](https://example.com/nrouter-linux-arm64-v0.1.19-merlin.tar.gz)",
+      ].join("\n"),
+    },
+  });
+  assert.equal(
+    card.body.elements[3].content,
+    "- [梅林 / Entware 安装包 (.tar.gz)](https://example.com/nrouter-linux-arm64-v0.1.19-merlin.tar.gz)",
+  );
+});
+
 test("NRouter repository_dispatch releases accept the nrouter prefix and -merlin suffix", () => {
   const { card } = buildCard({
     action: "nrouter-released",
@@ -639,11 +657,21 @@ test("NRouter release failures retain the -merlin version and source run details
 
 test("release and repository_dispatch retries share stable dedupe identities", async () => {
   const workflow = await readFile(new URL("../workflows/feishu-release.yml", import.meta.url), "utf8");
-  assert.match(
-    workflow,
-    /github\.event\.release\.id \|\| format\('\{0\}-\{1\}', github\.event\.client_payload\.repository, github\.event\.client_payload\.run_id\)/,
-  );
-  assert.match(workflow, /safe_key="\$\{NOTIFICATION_KEY\/\/\[\^A-Za-z0-9_\.-\]\/-\}"/);
+  for (const field of [
+    "EVENT_NAME",
+    "EVENT_ACTION",
+    "RELEASE_ID",
+    "PAYLOAD_REPO",
+    "PAYLOAD_RUN_ID",
+    "PAYLOAD_VERSION",
+  ]) {
+    assert.ok(workflow.includes(`${field}: $` + "{{"));
+  }
+  assert.match(workflow, /notification_key="released-\$\{normalized_product\}-\$\{normalized_version\}"/);
+  assert.match(workflow, /notification_key="failed-\$\{payload_repo_lower\}-\$\{PAYLOAD_RUN_ID\}"/);
+  assert.match(workflow, /artifact_names="\$\(gh api --paginate/);
+  assert.doesNotMatch(workflow, /\| grep -Fxq/);
+  assert.doesNotMatch(workflow, /\$\{[^}]+,,\}/);
   assert.match(workflow, /types: \[release-failed, ndesk-released, nrouter-released\]/);
 });
 
