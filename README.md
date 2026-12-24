@@ -81,7 +81,7 @@ releases/
 
 ## 发版飞书通知
 
-在组织级 Variables 或本仓库 Actions secrets 中设置 `FEISHU_RELEASE_WEBHOOK`。工作流优先读取 Secret，再回退读取组织 Variable。机器人开启签名校验时，同时设置 `FEISHU_RELEASE_SIGNING_SECRET`。
+工作流优先使用 GitHub Actions secrets 中的 `FEISHU_APP_ID` 和 `FEISHU_APP_SECRET`，通过飞书应用机器人向 `oc_225aa5732b2db40054f7f47aa00e83ec` 发送卡片。应用凭据只从 Actions secrets 读取，不写入仓库。未配置应用凭据时，兼容读取组织级 Variable 或本仓库 Actions secret 中的 `FEISHU_RELEASE_WEBHOOK`，签名机器人同时读取 `FEISHU_RELEASE_SIGNING_SECRET`。
 
 - 本仓库创建公开版本时发送「项目 v版本 · 已发布」，列出最多三条变更，链接到下载页。
 - Remorca、NDesk、NRouter、Twinrift 和 Peachbrook 的发版失败事件使用同一张失败卡片。标题省略尚未分配的版本号，日志链接沿用源仓库的访问权限。

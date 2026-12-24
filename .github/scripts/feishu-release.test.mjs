@@ -272,6 +272,19 @@ test("NDesk repository_dispatch releases use indented list layout", () => {
   ]);
 });
 
+test("NRouter repository_dispatch releases use the app notification path", () => {
+  const { card } = buildCard({
+    action: "nrouter-released",
+    client_payload: {
+      repository: "echo-valley/merlin-anyconnect-router",
+      version: "nrouter-v0.1.19-merlin",
+    },
+  });
+  assert.equal(card.header.title.content, "🎉NRouter v0.1.19-merlin · 已发布");
+  assert.equal(card.header.template, "turquoise");
+  assert.equal(card.body.elements[1].content, "- [NRouter](https://degenerates.site/network-tools)");
+});
+
 test("supports subheadings under downloads and skips fenced code blocks", () => {
   const { card } = buildCard({
     action: "published",
@@ -1108,4 +1121,14 @@ test("falls back to legacy webhook only when all app bot variables are unset or 
 
   const none = await deliverCard(built, {}, { send: async () => { throw new Error("unexpected"); } });
   assert.deepEqual(none, { sent: false, mode: "none" });
+});
+
+test("keeps the release chat ID consistent across notification configuration", async () => {
+  const expectedChatId = "oc_225aa5732b2db40054f7f47aa00e83ec";
+  const files = [".github/workflows/feishu-release.yml", "README.md"];
+  const contents = await Promise.all(files.map((file) => readFile(file, "utf8")));
+  for (const content of contents) {
+    assert.match(content, new RegExp(expectedChatId));
+    for (const id of content.match(/oc_[A-Za-z0-9]+/g) ?? []) assert.equal(id, expectedChatId);
+  }
 });
