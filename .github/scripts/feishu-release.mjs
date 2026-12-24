@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -545,6 +545,186 @@ export function buildCard(event) {
   };
 }
 
+const tenantAccessTokenUrl =
+  "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal";
+const appMessageUrl =
+  "https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id";
+const chatIdPattern = /^oc_[A-Za-z0-9]+$/;
+const invalidSecretCharPattern = /[\s\u0000-\u001f\u007f]/;
+const defaultMaxAttempts = 3;
+const defaultBaseRetryDelayMs = 500;
+const maxRetryDelayMs = 10000;
+
+function validateCredential(value, name) {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) {
+    throw new Error(`Missing ${name}`);
+  }
+  if (invalidSecretCharPattern.test(trimmed)) {
+    throw new Error(`Invalid ${name}: must not contain whitespace or control characters`);
+  }
+  return trimmed;
+}
+
+function validateChatId(value) {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) {
+    throw new Error("Missing FEISHU_RELEASE_CHAT_ID");
+  }
+  if (!chatIdPattern.test(trimmed)) {
+    throw new Error("Invalid FEISHU_RELEASE_CHAT_ID: expected oc_<alphanumeric>");
+  }
+  return trimmed;
+}
+
+function extractCardPayload(cardOrEnvelope) {
+  if (
+    cardOrEnvelope &&
+    typeof cardOrEnvelope === "object" &&
+    cardOrEnvelope.msg_type === "interactive" &&
+    cardOrEnvelope.card &&
+    typeof cardOrEnvelope.card === "object"
+  ) {
+    return cardOrEnvelope.card;
+  }
+  if (cardOrEnvelope && typeof cardOrEnvelope === "object") {
+    return cardOrEnvelope;
+  }
+  throw new Error("Invalid Feishu card payload");
+}
+
+function normalizeMessageUuid(dedupeKey) {
+  const trimmed = String(dedupeKey ?? "").trim();
+  if (!trimmed) return null;
+  if (trimmed.length <= 50 && !invalidSecretCharPattern.test(trimmed)) {
+    return trimmed;
+  }
+  return `feishu-${createHash("sha256").update(trimmed).digest("hex").slice(0, 40)}`;
+}
+
+async function fetchJsonWithRetry(
+  url,
+  init,
+  {
+    label,
+    send = fetch,
+    maxAttempts = defaultMaxAttempts,
+    baseDelayMs = defaultBaseRetryDelayMs,
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  } = {},
+) {
+  const attempts = Math.max(1, Number(maxAttempts) || defaultMaxAttempts);
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response;
+    try {
+      response = await send(url, {
+        ...init,
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      });
+    } catch {
+      lastError = new Error(`${label} request failed`);
+      if (attempt < attempts) {
+        await sleep(baseDelayMs * 2 ** (attempt - 1));
+        continue;
+      }
+      throw lastError;
+    }
+
+    if (response.status === 429 || (response.status >= 500 && response.status <= 599)) {
+      lastError = new Error(`${label} returned HTTP ${response.status}`);
+      if (attempt < attempts) {
+        const retryAfterRaw = response.headers?.get?.("retry-after");
+        const retryAfterSec =
+          retryAfterRaw && /^\d+$/.test(retryAfterRaw.trim())
+            ? Number(retryAfterRaw.trim())
+            : null;
+        const backoffMs = baseDelayMs * 2 ** (attempt - 1);
+        const delayMs =
+          retryAfterSec !== null && baseDelayMs > 0
+            ? Math.min(Math.max(retryAfterSec * 1000, backoffMs), maxRetryDelayMs)
+            : backoffMs;
+        await sleep(delayMs);
+        continue;
+      }
+      throw lastError;
+    }
+
+    if (!response.ok) {
+      throw new Error(`${label} returned HTTP ${response.status}`);
+    }
+
+    const result = await response.json().catch(() => null);
+    if (!result || typeof result !== "object") {
+      throw new Error(`${label} returned invalid JSON`);
+    }
+    return result;
+  }
+  throw lastError ?? new Error(`${label} request failed`);
+}
+
+export async function getTenantAccessToken(appId, appSecret, options = {}) {
+  const validAppId = validateCredential(appId, "FEISHU_APP_ID");
+  const validAppSecret = validateCredential(appSecret, "FEISHU_APP_SECRET");
+  const result = await fetchJsonWithRetry(
+    tenantAccessTokenUrl,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ app_id: validAppId, app_secret: validAppSecret }),
+    },
+    { ...options, label: "Feishu tenant_access_token" },
+  );
+  if (result.code !== 0) {
+    throw new Error(
+      `Feishu rejected tenant_access_token request (code ${Number.isInteger(result.code) ? result.code : "unknown"})`,
+    );
+  }
+  const token =
+    typeof result.tenant_access_token === "string" ? result.tenant_access_token.trim() : "";
+  if (!token || invalidSecretCharPattern.test(token)) {
+    throw new Error("Feishu tenant_access_token response missing valid token");
+  }
+  return token;
+}
+
+export async function sendAppCard({ appId, appSecret, chatId, card, dedupeKey }, options = {}) {
+  const validAppId = validateCredential(appId, "FEISHU_APP_ID");
+  const validAppSecret = validateCredential(appSecret, "FEISHU_APP_SECRET");
+  const validChatId = validateChatId(chatId);
+  const cardPayload = extractCardPayload(card);
+  const token = await getTenantAccessToken(validAppId, validAppSecret, options);
+  const body = {
+    receive_id: validChatId,
+    msg_type: "interactive",
+    content: JSON.stringify(cardPayload),
+  };
+  const uuid = normalizeMessageUuid(dedupeKey);
+  if (uuid) {
+    body.uuid = uuid;
+  }
+
+  const result = await fetchJsonWithRetry(
+    appMessageUrl,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    },
+    { ...options, label: "Feishu app message" },
+  );
+  if (result.code !== 0) {
+    throw new Error(
+      `Feishu rejected the card (code ${Number.isInteger(result.code) ? result.code : "unknown"})`,
+    );
+  }
+  return result;
+}
+
 export async function sendCard(webhook, card, secret, send = fetch) {
   if (!/^https:\/\/open\.feishu\.cn\/open-apis\/bot\/v2\/hook\/[\w-]+$/.test(webhook)) {
     throw new Error("Invalid FEISHU_RELEASE_WEBHOOK");
@@ -569,15 +749,88 @@ export async function sendCard(webhook, card, secret, send = fetch) {
     throw new Error(`Feishu rejected the card (code ${Number.isInteger(code) ? code : "unknown"})`);
 }
 
+export function resolveNotificationTarget(env = process.env) {
+  const appId = String(env.FEISHU_APP_ID ?? "").trim();
+  const appSecret = String(env.FEISHU_APP_SECRET ?? "").trim();
+  const chatId = String(env.FEISHU_RELEASE_CHAT_ID ?? "").trim();
+
+  if (appId || appSecret || chatId) {
+    const missing = [];
+    if (!appId) missing.push("FEISHU_APP_ID");
+    if (!appSecret) missing.push("FEISHU_APP_SECRET");
+    if (!chatId) missing.push("FEISHU_RELEASE_CHAT_ID");
+    if (missing.length) {
+      throw new Error(
+        `Feishu app bot configuration is incomplete; missing: ${missing.join(", ")} (refusing to fall back to FEISHU_RELEASE_WEBHOOK)`,
+      );
+    }
+    const explicitDedupeKey = String(env.FEISHU_RELEASE_DEDUPE_KEY ?? "").trim();
+    const notificationKey = String(env.NOTIFICATION_KEY ?? "").trim();
+    const dedupeKey = explicitDedupeKey || (notificationKey ? `feishu-release-${notificationKey}` : null);
+    return {
+      mode: "app",
+      appId: validateCredential(appId, "FEISHU_APP_ID"),
+      appSecret: validateCredential(appSecret, "FEISHU_APP_SECRET"),
+      chatId: validateChatId(chatId),
+      dedupeKey,
+    };
+  }
+
+  const webhook = String(env.FEISHU_RELEASE_WEBHOOK ?? "").trim();
+  if (webhook) {
+    return {
+      mode: "webhook",
+      webhook,
+      signingSecret: env.FEISHU_RELEASE_SIGNING_SECRET,
+    };
+  }
+
+  return { mode: "none" };
+}
+
+export async function deliverCard(card, env = process.env, options = {}) {
+  const target = resolveNotificationTarget(env);
+  if (target.mode === "none") {
+    return { sent: false, mode: "none" };
+  }
+  if (target.mode === "app") {
+    await sendAppCard(
+      {
+        appId: target.appId,
+        appSecret: target.appSecret,
+        chatId: target.chatId,
+        card,
+        dedupeKey: target.dedupeKey,
+      },
+      options,
+    );
+    return { sent: true, mode: "app" };
+  }
+  await sendCard(target.webhook, card, target.signingSecret, options.send);
+  return { sent: true, mode: "webhook" };
+}
+
 async function main() {
-  const { FEISHU_RELEASE_WEBHOOK, FEISHU_RELEASE_SIGNING_SECRET, GITHUB_EVENT_PATH } = process.env;
-  if (!FEISHU_RELEASE_WEBHOOK) {
-    console.log("::notice::FEISHU_RELEASE_WEBHOOK is not configured");
+  const target = resolveNotificationTarget(process.env);
+  if (target.mode === "none") {
+    console.log("::notice::Feishu release notification is not configured");
     return;
   }
-  const event = JSON.parse(await readFile(GITHUB_EVENT_PATH, "utf8"));
-  await sendCard(FEISHU_RELEASE_WEBHOOK, buildCard(event), FEISHU_RELEASE_SIGNING_SECRET);
-  console.log("Feishu release card sent");
+  const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8"));
+  const card = buildCard(event);
+  if (target.mode === "app") {
+    await sendAppCard({
+      appId: target.appId,
+      appSecret: target.appSecret,
+      chatId: target.chatId,
+      card,
+      dedupeKey: target.dedupeKey,
+    });
+    console.log("Feishu release card sent via app bot");
+  } else {
+    await sendCard(target.webhook, card, target.signingSecret);
+    console.log("Feishu release card sent via webhook");
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

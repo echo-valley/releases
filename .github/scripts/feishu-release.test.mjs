@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { buildCard, sendCard } from "./feishu-release.mjs";
+import {
+  buildCard,
+  deliverCard,
+  getTenantAccessToken,
+  resolveNotificationTarget,
+  sendAppCard,
+  sendCard,
+} from "./feishu-release.mjs";
 
 const remorcaPublished = {
   action: "published",
@@ -645,4 +652,364 @@ test("signs when configured and detects application-level webhook failures", asy
     }),
     /Feishu rejected the card \(code 19022\)/,
   );
+});
+
+test("app bot fetches tenant_access_token and sends Schema 2.0 interactive card as JSON string", async () => {
+  const calls = [];
+  const built = buildCard(remorcaPublished);
+  const result = await deliverCard(
+    built,
+    {
+      FEISHU_APP_ID: "  cli_test123  ",
+      FEISHU_APP_SECRET: "  sec_super_secret_value\n",
+      FEISHU_RELEASE_CHAT_ID: " oc_225aa5732b2db40054f7f47aa00e83ec ",
+      FEISHU_RELEASE_WEBHOOK: "https://open.feishu.cn/open-apis/bot/v2/hook/old-group-hook",
+      NOTIFICATION_KEY: "987654321",
+    },
+    {
+      baseDelayMs: 0,
+      send: async (url, init) => {
+        calls.push({ url, init });
+        if (calls.length === 1) {
+          assert.equal(
+            url,
+            "https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal",
+          );
+          assert.equal(init.method, "POST");
+          assert.deepEqual(JSON.parse(init.body), {
+            app_id: "cli_test123",
+            app_secret: "sec_super_secret_value",
+          });
+          return new Response(
+            JSON.stringify({ code: 0, tenant_access_token: "t-token-abc123", expire: 7200 }),
+          );
+        }
+        assert.equal(
+          url,
+          "https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id",
+        );
+        assert.equal(init.method, "POST");
+        assert.equal(init.headers.Authorization, "Bearer t-token-abc123");
+        const body = JSON.parse(init.body);
+        assert.equal(body.receive_id, "oc_225aa5732b2db40054f7f47aa00e83ec");
+        assert.equal(body.msg_type, "interactive");
+        assert.equal(body.uuid, "feishu-release-987654321");
+        assert.equal(typeof body.content, "string");
+        const parsedContent = JSON.parse(body.content);
+        assert.equal(parsedContent.schema, "2.0");
+        assert.equal(parsedContent.msg_type, undefined);
+        assert.deepEqual(parsedContent, built.card);
+        return new Response(JSON.stringify({ code: 0, data: { message_id: "om_123" } }));
+      },
+    },
+  );
+
+  assert.deepEqual(result, { sent: true, mode: "app" });
+  assert.equal(calls.length, 2);
+});
+
+test("sendAppCard omits uuid when dedupeKey is absent and hashes overly long dedupeKey to <= 50 chars", async () => {
+  const built = buildCard(remorcaPublished);
+  const bodies = [];
+  const mockSend = async (url, init) => {
+    if (url.includes("tenant_access_token")) {
+      return new Response(JSON.stringify({ code: 0, tenant_access_token: "t-tok" }));
+    }
+    bodies.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ code: 0 }));
+  };
+
+  await sendAppCard(
+    {
+      appId: "cli_123",
+      appSecret: "sec_456",
+      chatId: "oc_225aa5732b2db40054f7f47aa00e83ec",
+      card: built.card,
+    },
+    { send: mockSend, baseDelayMs: 0 },
+  );
+  assert.equal("uuid" in bodies[0], false);
+  assert.deepEqual(JSON.parse(bodies[0].content), built.card);
+
+  await sendAppCard(
+    {
+      appId: "cli_123",
+      appSecret: "sec_456",
+      chatId: "oc_225aa5732b2db40054f7f47aa00e83ec",
+      card: built,
+      dedupeKey: "feishu-release-" + "x".repeat(80),
+    },
+    { send: mockSend, baseDelayMs: 0 },
+  );
+  assert.match(bodies[1].uuid, /^feishu-[a-f0-9]{40}$/);
+  assert.ok(bodies[1].uuid.length <= 50);
+});
+
+test("rejects non-zero Feishu API code on token or message endpoints without retrying or leaking secrets", async () => {
+  const secret = "super-sensitive-app-secret";
+  const token = "super-sensitive-tenant-token";
+
+  let tokenCalls = 0;
+  await assert.rejects(
+    getTenantAccessToken("cli_123", secret, {
+      baseDelayMs: 0,
+      send: async () => {
+        tokenCalls += 1;
+        return new Response(JSON.stringify({ code: 10014, msg: `bad ${secret}` }));
+      },
+    }),
+    (error) => {
+      assert.match(error.message, /Feishu rejected tenant_access_token request \(code 10014\)/);
+      assert.equal(error.message.includes(secret), false);
+      return true;
+    },
+  );
+  assert.equal(tokenCalls, 1);
+
+  await assert.rejects(
+    getTenantAccessToken("cli_123", secret, {
+      baseDelayMs: 0,
+      send: async () => new Response(JSON.stringify({ code: 0, tenant_access_token: "" })),
+    }),
+    /missing valid token/,
+  );
+
+  let messageCalls = 0;
+  await assert.rejects(
+    sendAppCard(
+      {
+        appId: "cli_123",
+        appSecret: secret,
+        chatId: "oc_225aa5732b2db40054f7f47aa00e83ec",
+        card: buildCard(remorcaPublished),
+      },
+      {
+        baseDelayMs: 0,
+        send: async (url) => {
+          if (url.includes("tenant_access_token")) {
+            return new Response(JSON.stringify({ code: 0, tenant_access_token: token }));
+          }
+          messageCalls += 1;
+          return new Response(JSON.stringify({ code: 230002, msg: `denied ${token}` }));
+        },
+      },
+    ),
+    (error) => {
+      assert.match(error.message, /Feishu rejected the card \(code 230002\)/);
+      assert.equal(error.message.includes(secret), false);
+      assert.equal(error.message.includes(token), false);
+      return true;
+    },
+  );
+  assert.equal(messageCalls, 1);
+});
+
+test("retries transient network, HTTP 429, and HTTP 5xx failures with exponential backoff", async () => {
+  const delays = [];
+  let tokenAttempts = 0;
+  let messageAttempts = 0;
+
+  await sendAppCard(
+    {
+      appId: "cli_123",
+      appSecret: "sec_456",
+      chatId: "oc_225aa5732b2db40054f7f47aa00e83ec",
+      card: buildCard(remorcaPublished),
+    },
+    {
+      baseDelayMs: 100,
+      sleep: async (ms) => {
+        delays.push(ms);
+      },
+      send: async (url) => {
+        if (url.includes("tenant_access_token")) {
+          tokenAttempts += 1;
+          if (tokenAttempts === 1) throw new TypeError("network reset");
+          if (tokenAttempts === 2) return new Response("rate limited", { status: 429 });
+          return new Response(JSON.stringify({ code: 0, tenant_access_token: "t-ok" }));
+        }
+        messageAttempts += 1;
+        if (messageAttempts === 1) return new Response("bad gateway", { status: 502 });
+        if (messageAttempts === 2) return new Response("unavailable", { status: 503 });
+        return new Response(JSON.stringify({ code: 0 }));
+      },
+    },
+  );
+
+  assert.equal(tokenAttempts, 3);
+  assert.equal(messageAttempts, 3);
+  assert.deepEqual(delays, [100, 200, 100, 200]);
+
+  let failAttempts = 0;
+  const secret = "secret-never-logged";
+  await assert.rejects(
+    getTenantAccessToken("cli_123", secret, {
+      baseDelayMs: 10,
+      sleep: async () => {},
+      send: async () => {
+        failAttempts += 1;
+        return new Response(`upstream error ${secret}`, { status: 503 });
+      },
+    }),
+    (error) => {
+      assert.match(error.message, /HTTP 503/);
+      assert.equal(error.message.includes(secret), false);
+      return true;
+    },
+  );
+  assert.equal(failAttempts, 3);
+
+  let nonRetryableAttempts = 0;
+  await assert.rejects(
+    getTenantAccessToken("cli_123", "sec_456", {
+      baseDelayMs: 10,
+      sleep: async () => {
+        throw new Error("should not sleep on HTTP 400");
+      },
+      send: async () => {
+        nonRetryableAttempts += 1;
+        return new Response("bad request", { status: 400 });
+      },
+    }),
+    /HTTP 400/,
+  );
+  assert.equal(nonRetryableAttempts, 1);
+});
+
+test("validates chat_id format and rejects whitespace or control characters in app credentials", async () => {
+  let called = false;
+  const neverSend = async () => {
+    called = true;
+    throw new Error("should not perform network call");
+  };
+
+  for (const invalidChatId of [
+    "ou_225aa5732b2db40054f7f47aa00e83ec",
+    "oc_",
+    "oc_225aa5732-bad",
+    "oc_225aa 5732",
+    "oc_225aa\n5732",
+  ]) {
+    await assert.rejects(
+      sendAppCard(
+        {
+          appId: "cli_123",
+          appSecret: "sec_456",
+          chatId: invalidChatId,
+          card: buildCard(remorcaPublished),
+        },
+        { send: neverSend },
+      ),
+      /Invalid FEISHU_RELEASE_CHAT_ID/,
+    );
+  }
+
+  for (const badSecret of ["sec ret", "sec\tret", "sec\nret", "sec\u0000ret"]) {
+    await assert.rejects(
+      getTenantAccessToken("cli_123", badSecret, { send: neverSend }),
+      (error) => {
+        assert.match(error.message, /Invalid FEISHU_APP_SECRET/);
+        assert.equal(error.message.includes(badSecret), false);
+        return true;
+      },
+    );
+  }
+
+  await assert.rejects(
+    getTenantAccessToken("cli 123", "sec_456", { send: neverSend }),
+    /Invalid FEISHU_APP_ID/,
+  );
+  assert.equal(called, false);
+});
+
+test("fails closed when app bot variables are partially configured and never falls back to legacy webhook", async () => {
+  const legacyWebhook = "https://open.feishu.cn/open-apis/bot/v2/hook/legacy-group-hook";
+  let called = false;
+  const neverSend = async () => {
+    called = true;
+    throw new Error("must not call legacy webhook");
+  };
+
+  const partialCases = [
+    {
+      env: {
+        FEISHU_RELEASE_CHAT_ID: "oc_225aa5732b2db40054f7f47aa00e83ec",
+        FEISHU_RELEASE_WEBHOOK: legacyWebhook,
+      },
+      expected: /FEISHU_APP_ID, FEISHU_APP_SECRET/,
+    },
+    {
+      env: {
+        FEISHU_RELEASE_CHAT_ID: "oc_225aa5732b2db40054f7f47aa00e83ec",
+        FEISHU_APP_ID: "cli_123",
+        FEISHU_APP_SECRET: "   ",
+        FEISHU_RELEASE_WEBHOOK: legacyWebhook,
+      },
+      expected: /FEISHU_APP_SECRET/,
+    },
+    {
+      env: {
+        FEISHU_APP_ID: "cli_123",
+        FEISHU_APP_SECRET: "sec_456",
+        FEISHU_RELEASE_WEBHOOK: legacyWebhook,
+      },
+      expected: /FEISHU_RELEASE_CHAT_ID/,
+    },
+  ];
+
+  for (const { env, expected } of partialCases) {
+    assert.throws(() => resolveNotificationTarget(env), expected);
+    await assert.rejects(
+      deliverCard(buildCard(remorcaPublished), env, { send: neverSend }),
+      expected,
+    );
+  }
+
+  await assert.rejects(
+    deliverCard(
+      buildCard(remorcaPublished),
+      {
+        FEISHU_RELEASE_CHAT_ID: "invalid_chat_id",
+        FEISHU_APP_ID: "cli_123",
+        FEISHU_APP_SECRET: "sec_456",
+        FEISHU_RELEASE_WEBHOOK: legacyWebhook,
+      },
+      { send: neverSend },
+    ),
+    /Invalid FEISHU_RELEASE_CHAT_ID/,
+  );
+  assert.equal(called, false);
+});
+
+test("falls back to legacy webhook only when all app bot variables are unset or blank", async () => {
+  const webhook = "https://open.feishu.cn/open-apis/bot/v2/hook/legacy-hook";
+  const built = buildCard(remorcaPublished);
+  let calledUrl = null;
+
+  const sent = await deliverCard(
+    built,
+    {
+      FEISHU_APP_ID: "   ",
+      FEISHU_APP_SECRET: "",
+      FEISHU_RELEASE_CHAT_ID: "",
+      FEISHU_RELEASE_WEBHOOK: webhook,
+      FEISHU_RELEASE_SIGNING_SECRET: "legacy-sign",
+    },
+    {
+      send: async (url, init) => {
+        calledUrl = url;
+        const body = JSON.parse(init.body);
+        assert.equal(body.msg_type, "interactive");
+        assert.deepEqual(body.card, built.card);
+        assert.match(body.timestamp, /^\d+$/);
+        assert.ok(body.sign);
+        return new Response(JSON.stringify({ code: 0 }));
+      },
+    },
+  );
+  assert.deepEqual(sent, { sent: true, mode: "webhook" });
+  assert.equal(calledUrl, webhook);
+
+  const none = await deliverCard(built, {}, { send: async () => { throw new Error("unexpected"); } });
+  assert.deepEqual(none, { sent: false, mode: "none" });
 });
