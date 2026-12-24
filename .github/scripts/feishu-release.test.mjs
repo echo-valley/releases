@@ -61,29 +61,31 @@ const ndeskPublished = {
 };
 
 function assertCompactMarkdownLayout(card) {
+  assert.equal(card.body.vertical_spacing, "0px");
   for (const element of card.body.elements) {
     if (element.tag !== "markdown") continue;
     assert.doesNotMatch(element.content, /\n[ \t]*\n/);
-    if (element.margin) assert.equal(element.margin, "4px 0px 0px 18px");
+    if (element.margin) assert.equal(element.margin, "-4px 0px 0px 18px");
   }
 }
 
 test("Remorca bullet downloads parse with (.xxx) labels, ignore aux links, and exit on next heading", () => {
   const { card } = buildCard(remorcaPublished);
   assert.equal(card.schema, "2.0");
+  assert.equal(card.body.vertical_spacing, "0px");
   assert.equal(card.header.title.content, "🎉Remorca v1.0.62 · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.deepEqual(card.body.elements, [
     { tag: "markdown", content: "📝 **Changelog:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: "- add sidebar taxonomy grouping, auto model badges, and role/trait tags",
     },
     { tag: "markdown", content: "📦 **Download:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: [
         "- [macOS (.dmg)](https://example.com/remorca-macos-arm64-v1.0.62.dmg)",
         "- [macOS (.zip)](https://example.com/remorca-macos-arm64-v1.0.62.zip?download=1#top)",
@@ -96,13 +98,14 @@ test("Remorca bullet downloads parse with (.xxx) labels, ignore aux links, and e
 test("NDesk table downloads parse with (.xxx) labels and indented list sections", () => {
   const { card } = buildCard(ndeskPublished);
   assert.equal(card.schema, "2.0");
+  assert.equal(card.body.vertical_spacing, "0px");
   assert.equal(card.header.title.content, "🎉NDesk v0.1.19 · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.deepEqual(card.body.elements, [
     { tag: "markdown", content: "📝 **Changelog:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: [
         "- 修复远控首帧丢失导致的阶段性黑屏并补齐首帧等待态",
         "- 优化更新提示",
@@ -112,7 +115,7 @@ test("NDesk table downloads parse with (.xxx) labels and indented list sections"
     { tag: "markdown", content: "📦 **Download:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: [
         "- [macOS (.dmg)](https://example.com/ndesk-macos-arm64-v0.1.19.dmg)",
         "- [macOS (.zip)](https://example.com/ndesk-macos-arm64-v0.1.19.zip)",
@@ -190,7 +193,8 @@ test("falls back to release.assets when release body has no download links", () 
     },
   });
   assert.equal(card.schema, "2.0");
-  assert.equal(card.body.elements[3].margin, "4px 0px 0px 18px");
+  assert.equal(card.body.vertical_spacing, "0px");
+  assert.equal(card.body.elements[3].margin, "-4px 0px 0px 18px");
   assert.equal(
     card.body.elements[3].content,
     [
@@ -208,12 +212,13 @@ test("NDesk repository_dispatch releases use indented list layout", () => {
     client_payload: { repository: "echo-valley/ndesk", version: "ndesk-v1.2.3" },
   });
   assert.equal(card.schema, "2.0");
+  assert.equal(card.body.vertical_spacing, "0px");
   assert.equal(card.header.template, "turquoise");
   assert.deepEqual(card.body.elements, [
     { tag: "markdown", content: "📦 **Download:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: "- [NDesk](https://degenerates.site/tools)",
     },
   ]);
@@ -552,19 +557,20 @@ test("a failure before version allocation uses indented list layout, sanitizes m
   };
   const { card } = buildCard(event);
   assert.equal(card.schema, "2.0");
+  assert.equal(card.body.vertical_spacing, "0px");
   assert.equal(card.header.title.content, "❌Remorca · 发布失败");
   assert.equal(card.header.template, "red");
   assert.deepEqual(card.body.elements, [
     { tag: "markdown", content: "🧩 **Stage:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: "- 准备发布 校验产物",
     },
     { tag: "markdown", content: "🔍 **Details:**" },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: "- [查看构建日志](https://github.com/echo-valley/remorca/actions/runs/123)",
     },
   ]);

@@ -481,7 +481,7 @@ function listSection(heading, items) {
     { tag: "markdown", content: heading },
     {
       tag: "markdown",
-      margin: "4px 0px 0px 18px",
+      margin: "-4px 0px 0px 18px",
       content: items.map((item) => `- ${item}`).join("\n"),
     },
   ];
@@ -540,7 +540,7 @@ export function buildCard(event) {
     card: {
       schema: "2.0",
       header: { template, title: { tag: "plain_text", content: title } },
-      body: { elements },
+      body: { vertical_spacing: "0px", elements },
     },
   };
 }
