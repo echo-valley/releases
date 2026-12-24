@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.69 (2026-12-24)
+
+**新功能**
+
+- add self-hosted team bot registry server and orca team CLI (Stage 1)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.69)
+
 ## v1.0.68 (2026-12-24)
 
 **新功能**
