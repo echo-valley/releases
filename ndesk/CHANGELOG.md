@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.26 (2026-12-24)
+
+**新功能**
+
+- fix fullscreen icon toggle, refresh spin animation, and multiline sidebar device cards
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.26)
+
 ## v0.1.25 (2026-12-24)
 
 **修复**
