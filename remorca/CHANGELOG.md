@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.72 (2026-12-24)
+
+**新功能**
+
+- background SSE/catalog auto-sync, read-only team knowledge, and managed guard (Stage 2)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.72)
+
 ## v1.0.71 (2026-12-24)
 
 **修复**
