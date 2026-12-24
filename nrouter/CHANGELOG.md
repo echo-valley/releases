@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.19-merlin (2026-12-24)
+
+**修复**
+
+- keep enterprise .cn traffic on AnyConnect in all-vpn and harden connect timeouts
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.19-merlin)
+
 ## v0.1.18-merlin (2026-12-21)
 
 **修复**
