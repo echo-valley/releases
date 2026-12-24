@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.25 (2026-12-24)
+
+**修复**
+
+- prevent spurious 0 kbps realtime bitrate in NDesk HUD
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.25)
+
 ## v0.1.24 (2026-12-24)
 
 **新功能**
