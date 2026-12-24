@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.73 (2026-12-24)
+
+**修复**
+
+- harden group announcement editor scroll containment and caret-aware mention menu
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.73)
+
 ## v1.0.72 (2026-12-24)
 
 **新功能**
