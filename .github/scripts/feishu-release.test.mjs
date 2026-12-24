@@ -40,6 +40,9 @@ const remorcaPublished = {
   },
 };
 
+const repoRoot = new URL("../../", import.meta.url);
+const readRepoFile = (relativePath) => readFile(new URL(relativePath, repoRoot), "utf8");
+
 const ndeskPublished = {
   action: "published",
   release: {
@@ -272,17 +275,43 @@ test("NDesk repository_dispatch releases use indented list layout", () => {
   ]);
 });
 
-test("NRouter repository_dispatch releases use the app notification path", () => {
-  const { card } = buildCard({
+test("NRouter repository_dispatch releases use the app notification path", async () => {
+  const card = buildCard({
     action: "nrouter-released",
     client_payload: {
       repository: "echo-valley/merlin-anyconnect-router",
       version: "nrouter-v0.1.19-merlin",
     },
-  });
+  }).card;
+  const requests = [];
+  const result = await deliverCard(
+    card,
+    {
+      FEISHU_APP_ID: "cli_nrouter_test",
+      FEISHU_APP_SECRET: "nrouter-test-secret",
+      FEISHU_RELEASE_CHAT_ID: "oc_225aa5732b2db40054f7f47aa00e83ec",
+      FEISHU_RELEASE_DEDUPE_KEY: "feishu-release-nrouter-test",
+    },
+    {
+      baseDelayMs: 0,
+      send: async (url, init) => {
+        requests.push({ url, init });
+        if (url.includes("tenant_access_token")) {
+          return new Response(JSON.stringify({ code: 0, tenant_access_token: "nrouter-tenant-token" }));
+        }
+        return new Response(JSON.stringify({ code: 0, data: { message_id: "om_nrouter" } }));
+      },
+    },
+  );
+  assert.deepEqual(result, { sent: true, mode: "app" });
+  assert.equal(requests.length, 2);
   assert.equal(card.header.title.content, "🎉NRouter v0.1.19-merlin · 已发布");
   assert.equal(card.header.template, "turquoise");
   assert.equal(card.body.elements[1].content, "- [NRouter](https://degenerates.site/network-tools)");
+  const message = JSON.parse(requests[1].init.body);
+  assert.equal(message.receive_id, "oc_225aa5732b2db40054f7f47aa00e83ec");
+  assert.equal(message.uuid, "feishu-release-nrouter-test");
+  assert.deepEqual(JSON.parse(message.content), card);
 });
 
 test("supports subheadings under downloads and skips fenced code blocks", () => {
@@ -1124,11 +1153,14 @@ test("falls back to legacy webhook only when all app bot variables are unset or 
 });
 
 test("keeps the release chat ID consistent across notification configuration", async () => {
-  const expectedChatId = "oc_225aa5732b2db40054f7f47aa00e83ec";
-  const files = [".github/workflows/feishu-release.yml", "README.md"];
-  const contents = await Promise.all(files.map((file) => readFile(file, "utf8")));
-  for (const content of contents) {
-    assert.match(content, new RegExp(expectedChatId));
-    for (const id of content.match(/oc_[A-Za-z0-9]+/g) ?? []) assert.equal(id, expectedChatId);
-  }
+  const workflow = await readRepoFile(".github/workflows/feishu-release.yml");
+  const readme = await readRepoFile("README.md");
+  assert.match(workflow, /FEISHU_APP_ID: \$\{\{ secrets\.FEISHU_APP_ID \|\| vars\.FEISHU_APP_ID \}\}/);
+  assert.match(
+    workflow,
+    /FEISHU_RELEASE_CHAT_ID: \$\{\{ secrets\.FEISHU_RELEASE_CHAT_ID \|\| vars\.FEISHU_RELEASE_CHAT_ID \}\}/,
+  );
+  assert.match(workflow, /FEISHU_RELEASE_DEDUPE_KEY: \$\{\{ steps\.dedupe\.outputs\.artifact-name \}\}/);
+  assert.doesNotMatch(workflow, /FEISHU_RELEASE_CHAT_ID:\s*oc_[A-Za-z0-9]+/);
+  assert.match(readme, /FEISHU_RELEASE_CHAT_ID/);
 });
