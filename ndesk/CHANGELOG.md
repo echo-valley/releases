@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.30 (2026-12-24)
+
+**修复**
+
+- eliminate refresh button spin startup latency
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.30)
+
 ## v0.1.29 (2026-12-24)
 
 **修复**
