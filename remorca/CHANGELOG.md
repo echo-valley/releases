@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.65 (2026-12-24)
+
+**新功能**
+
+- inherit parent bot skills and MCP servers in child worker worktrees
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.65)
+
 ## v1.0.64 (2026-12-23)
 
 **修复**
