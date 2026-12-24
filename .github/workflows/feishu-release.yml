@@ -7,7 +7,7 @@ on:
     types: [release-failed, ndesk-released, nrouter-released]
 
 concurrency:
-  group: feishu-release-${{ github.event.release.tag_name || github.event.client_payload.version || github.event.client_payload.run_id || github.run_id }}
+  group: feishu-release
   cancel-in-progress: false
 
 permissions:
@@ -50,17 +50,27 @@ jobs:
 
           normalized_product=""
           normalized_version=""
+          expected_product=""
           normalize_release_version() {
             local value="$(lowercase "$PAYLOAD_VERSION")"
             local repository="$(lowercase "$PAYLOAD_REPO")"
+            local version_product=""
             case "$value" in
-              remorca-v*) normalized_product="remorca"; value="${value#remorca-}" ;;
-              ndesk-v*) normalized_product="ndesk"; value="${value#ndesk-}" ;;
-              nrouter-v*) normalized_product="nrouter"; value="${value#nrouter-}" ;;
-              twinrift-v*) normalized_product="twinrift"; value="${value#twinrift-}" ;;
-              peachbrook-v*) normalized_product="peachbrook"; value="${value#peachbrook-}" ;;
+              remorca-*) version_product="remorca"; value="${value#remorca-}" ;;
+              ndesk-*) version_product="ndesk"; value="${value#ndesk-}" ;;
+              nrouter-*) version_product="nrouter"; value="${value#nrouter-}" ;;
+              twinrift-*) version_product="twinrift"; value="${value#twinrift-}" ;;
+              peachbrook-*) version_product="peachbrook"; value="${value#peachbrook-}" ;;
             esac
-            if [[ -z "$normalized_product" ]]; then
+            if [[ -n "$version_product" && -n "$expected_product" && "$version_product" != "$expected_product" ]]; then
+              echo "Release version product $version_product does not match expected $expected_product" >&2
+              exit 1
+            fi
+            if [[ -n "$version_product" ]]; then
+              normalized_product="$version_product"
+            elif [[ -n "$expected_product" ]]; then
+              normalized_product="$expected_product"
+            else
               case "$repository" in
                 echo-valley/remorca) normalized_product="remorca" ;;
                 echo-valley/ndesk) normalized_product="ndesk" ;;
@@ -93,7 +103,8 @@ jobs:
               require_value PAYLOAD_VERSION "$PAYLOAD_VERSION"
               payload_repo_lower="$(lowercase "$PAYLOAD_REPO")"
               case "$EVENT_ACTION:$payload_repo_lower" in
-                ndesk-released:echo-valley/ndesk|nrouter-released:echo-valley/merlin-anyconnect-router) ;;
+                ndesk-released:echo-valley/ndesk) expected_product="ndesk" ;;
+                nrouter-released:echo-valley/merlin-anyconnect-router) expected_product="nrouter" ;;
                 *) echo "Invalid release dispatch source: $PAYLOAD_REPO" >&2; exit 1 ;;
               esac
               normalize_release_version

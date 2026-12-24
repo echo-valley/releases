@@ -657,6 +657,8 @@ test("NRouter release failures retain the -merlin version and source run details
 
 test("release and repository_dispatch retries share stable dedupe identities", async () => {
   const workflow = await readFile(new URL("../workflows/feishu-release.yml", import.meta.url), "utf8");
+  assert.match(workflow, /group: feishu-release\n  cancel-in-progress: false/);
+  assert.doesNotMatch(workflow, /group: feishu-release-\$\{/);
   for (const field of [
     "EVENT_NAME",
     "EVENT_ACTION",
@@ -669,6 +671,10 @@ test("release and repository_dispatch retries share stable dedupe identities", a
   }
   assert.match(workflow, /notification_key="released-\$\{normalized_product\}-\$\{normalized_version\}"/);
   assert.match(workflow, /notification_key="failed-\$\{payload_repo_lower\}-\$\{PAYLOAD_RUN_ID\}"/);
+  assert.match(workflow, /remorca-\*\) version_product="remorca"/);
+  assert.match(workflow, /ndesk-released:echo-valley\/ndesk\) expected_product="ndesk"/);
+  assert.match(workflow, /nrouter-released:echo-valley\/merlin-anyconnect-router\) expected_product="nrouter"/);
+  assert.match(workflow, /does not match expected/);
   assert.match(workflow, /artifact_names="\$\(gh api --paginate/);
   assert.doesNotMatch(workflow, /\| grep -Fxq/);
   assert.doesNotMatch(workflow, /\$\{[^}]+,,\}/);
