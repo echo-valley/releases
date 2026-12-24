@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.71 (2026-12-24)
+
+**修复**
+
+- constrain group announcement dialog long-text scrolling
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.71)
+
 ## v1.0.70 (2026-12-24)
 
 **修复**
