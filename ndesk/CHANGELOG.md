@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.23 (2026-12-24)
+
+**新功能**
+
+- preserve TCC permissions across NDesk updates via persistent local code signing
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.23)
+
 ## v0.1.22 (2026-12-24)
 
 **新功能**
