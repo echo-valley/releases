@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.27 (2026-12-24)
+
+**修复**
+
+- live-sync host control toggles and OS permission grants
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.27)
+
 ## v0.1.26 (2026-12-24)
 
 **新功能**
