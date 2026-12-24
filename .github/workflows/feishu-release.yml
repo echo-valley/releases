@@ -42,8 +42,12 @@ jobs:
       - name: Send release card
         if: steps.dedupe.outputs.skip != 'true'
         env:
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID || vars.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_RELEASE_CHAT_ID: ${{ secrets.FEISHU_RELEASE_CHAT_ID || vars.FEISHU_RELEASE_CHAT_ID }}
           FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK || vars.FEISHU_RELEASE_WEBHOOK }}
           FEISHU_RELEASE_SIGNING_SECRET: ${{ secrets.FEISHU_RELEASE_SIGNING_SECRET }}
+          NOTIFICATION_KEY: ${{ github.event.release.id || github.event.client_payload.run_id }}
         run: node .github/scripts/feishu-release.mjs
       - name: Mark notification sent
         if: steps.dedupe.outputs.skip != 'true'
