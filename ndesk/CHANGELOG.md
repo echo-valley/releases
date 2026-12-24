@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.29 (2026-12-24)
+
+**修复**
+
+- fix unclosable player window on session error & localize error copy
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.29)
+
 ## v0.1.28 (2026-12-24)
 
 **新功能**
