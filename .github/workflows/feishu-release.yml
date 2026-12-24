@@ -149,6 +149,7 @@ jobs:
           FEISHU_RELEASE_CHAT_ID: ${{ secrets.FEISHU_RELEASE_CHAT_ID || vars.FEISHU_RELEASE_CHAT_ID }}
           FEISHU_RELEASE_WEBHOOK: ${{ secrets.FEISHU_RELEASE_WEBHOOK || vars.FEISHU_RELEASE_WEBHOOK }}
           FEISHU_RELEASE_SIGNING_SECRET: ${{ secrets.FEISHU_RELEASE_SIGNING_SECRET }}
+          FEISHU_RELEASE_DEDUPE_KEY: ${{ steps.dedupe.outputs.artifact-name }}
           NOTIFICATION_KEY: ${{ github.event.release.id || github.event.client_payload.run_id }}
         run: node .github/scripts/feishu-release.mjs
       - name: Mark notification sent
