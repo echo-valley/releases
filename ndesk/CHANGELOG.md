@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.35 (2026-12-25)
+
+**修复**
+
+- handle recoverable WS reset without closing handshake and harden reconnect UX
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.35)
+
 ## v0.1.34 (2026-12-25)
 
 **修复**
