@@ -2,6 +2,18 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.74 (2026-12-25)
+
+**新功能**
+
+- desktop team bot directory, group subscriptions, deep-link bind, and release rollback UI (Stage 3)
+
+**修复**
+
+- keep bot group offer cards expanded at top level after turn completion
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.74)
+
 ## v1.0.73 (2026-12-24)
 
 **修复**
