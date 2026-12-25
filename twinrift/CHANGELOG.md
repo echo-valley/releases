@@ -2,6 +2,33 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.3.0 (2026-12-25)
+
+- **Archive Release**: [`twinrift-v1.3.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.0)
+- chore(release): bump version to 1.3.0 and enable PR build workflow (`ee2c1ae`)
+- fix(roomd,ui): fix supervisor secret race, IP bucket cleanup, Seat 1 rejoin, cooldown check and RoomCode focus style (`6741d5c`)
+- Integrate cloud roomd worker TLS separation, cloud join ticket contract, and fullstack multi-room test (`52d0e8a`)
+- Add HUD/CloudCluster room-code UI, dynamic cloud dedicated lifecycle, and embedded root CA (`5717c74`)
+- feat: add cloud room codes and roomd supervisor (`0536748`)
+- Fix dedicated render clock clamping and offline peer_id reset after Leave (`a48a5a6`)
+- fix: close dedicated smoothing review gaps (`82c411f`)
+- test: measure compact snapshots across all rooms (`e3e7ccc`)
+- test: cover dedicated smoothing under jitter and loss (`df4cd41`)
+- perf: smooth dedicated snapshots and room rendering (`73e9cdf`)
+- fix: admit static invites across persistent restarts (`391dea7`)
+- feat: persist secure dedicated invites across restarts (`cede8f5`)
+- test: close greybox GV-5 and R16 caveats (`75880c9`)
+- test: complete remaining greybox validations (`48838fc`)
+- test: update room run for greybox batch (`b5094b2`)
+- feat: add first greybox level batch (`515595c`)
+- Fix integration invitation paths and Chinese charset gate (`33f52b1`)
+- Integrate Godot DTLS with HTTPS room relay (`73bf256`)
+- Fix dedicated room startup and leave across baselines (`3195037`)
+- Add local HTTPS rooms and isolated UDP relay (`44b357f`)
+- Add stock DTLS dedicated game entry and packet budget evidence (`35c224e`)
+- Add loopback dedicated two-player room (`6d22cfd`)
+- fix(release): stop publishing duplicate twinrift-latest release and switch updater to raw latest.json (#57) (`693ccb8`)
+
 ## v1.2.0 (2026-12-14)
 
 - **Archive Release**: [`twinrift-v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0)

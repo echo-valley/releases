@@ -1,21 +1,21 @@
 # Twinrift
 
-双人合作的侧视 2D 传送门解谜游戏（基于 Godot `4.7.2.stable`，含 4 章 16 关完整战役、四大原创合作机关、Mini Motorways v2.2 零贴图纯矢量日夜双主题、分步交互式教学系统、三端应用内自动更新、中英双语与 ENet 双人联机）。本目录提供公开免登录直链下载与 SHA-256 校验信息。
+双人合作的侧视 2D 传送门解谜游戏（基于 Godot `4.7.2.stable`，含 4 章 16 关完整战役、四大原创合作机关、Mini Motorways v2.2 零贴图纯矢量日夜双主题、分步交互式教学系统、三端应用内自动更新、中英双语、6 位云端房间码零配置跨网联机与 ENet 局域网双人联机）。本目录提供公开免登录直链下载与 SHA-256 校验信息。
 
-- **当前版本**：`v1.2.0`（发布时间：`2026-12-14T05:08:52Z`）
-- **版本存档**：[`twinrift-v1.2.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0)
+- **当前版本**：`v1.3.0`（发布时间：`2026-12-25T07:58:10Z`）
+- **版本存档**：[`twinrift-v1.3.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.0)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`v1.2.0`）
+## 免登录直链下载（`v1.3.0`）
 
 | 文件 | 适用平台 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `60.92 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-macos-universal.zip) | `65c0e1ddc8578f08b0e773cd17db799684b776f6137c483138e46f414671d1a2` |
-| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.43 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-windows-x86_64.zip) | `48ae7888f28eb52040de47abe2ef0ec74e0a2c9ad83b60cefa77030872ba9b3c` |
-| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.22 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/Twinrift-linux-x86_64.tar.gz) | `9a9a0e9ff6d27f326fb247e12b1eb58aa80be8880e088377376ca108e8441e1f` |
-| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.2.0/SHA256SUMS) | `ee2edf62ecc90206217b52091edde870176d05baa8de9891ca9f0bb52e30a4ba` |
+| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `60.99 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-macos-universal.zip) | `7d6fb14c2b92fae645ae6b1b747baf3a6633971457286c92639385e67c60370c` |
+| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.51 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-windows-x86_64.zip) | `c723401527a805d4302c94bd2c28a866ac93d2a9afa756be2a34d4492d5bb3ae` |
+| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.30 MB` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-linux-x86_64.tar.gz) | `f3793d89637475df9be6988de75fcd09dfdc08ca4cd4ef62bfa14f517185740a` |
+| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/SHA256SUMS) | `1974b8acca7520067f3862dbebd9928d0aab11213f2bf9551d1e89832763ae54` |
 
-> 需要固定历史版本可访问 [twinrift-v1.2.0](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.2.0) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
+> 需要固定历史版本可访问 [twinrift-v1.3.0](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.0) 或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
 
 ## 快速启动
 
@@ -39,8 +39,16 @@ xattr -cr Twinrift.app && open Twinrift.app
 tar -xzf Twinrift-linux-x86_64.tar.gz && chmod +x Twinrift.x86_64 && ./Twinrift.x86_64
 ```
 
-## ENet 双人联机指南
+## 双人联机指南（云端房间码 / ENet 局域网）
 
-- **默认端口**：`UDP 7777`（防火墙/转发可放行 `UDP/TCP 7777`，主机权威同步，支持局域网直连或 Tailscale / ZeroTier 虚拟局域网联机）。
+### 云端房间码零配置跨网联机（推荐）
+
+- **零配置即开即玩**：解压后直接双击打开游戏，无需手动配置端口映射或虚拟局域网。
+- **房主建房**：点击左上角 **「线上建房 / Host Online」** 自动生成 6 位云端房间码，点击 **「取码 / Copy」** 复制分享给同伴。
+- **同伴加入**：输入 6 位房间码并点击 **「用码加入 / Join Code」**，即可通过 **DTLS 加密通道 + 60Hz 平滑插值**跨网稳定联机。
+
+### 局域网 / 虚拟局域网直连（ENet `UDP 7777`）
+
+- **默认端口**：保留传统 `UDP 7777` 主机权威直连（支持局域网或 Tailscale / ZeroTier 虚拟局域网）。
 - **房主开房**：启动游戏后点击 **Host** 创建房间，确保本机防火墙放行 `UDP 7777`。
-- **客机加入**：输入房主 IP 地址点击 **Join** 连接；两人联机后各执青门（`●`）/ 紫门（`◆`）协同通关，按 `Esc` 显隐联机面板，按 `T` 切换日/夜主题，按 `H` 召回当前关卡提示。
+- **客机加入**：输入房主 IP 地址点击 **Join** 连接；两人联机后各执青门（`●`）/ 紫门（`◆`）协同通关，按 `Esc` 显隐联机面板，按 `T` 切换日/夜主题。
