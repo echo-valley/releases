@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.75 (2026-12-25)
+
+**修复**
+
+- stay in current chat when confirming group update offers
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.75)
+
 ## v1.0.74 (2026-12-25)
 
 **新功能**
