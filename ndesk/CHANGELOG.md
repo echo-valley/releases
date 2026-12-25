@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.36 (2026-12-25)
+
+**修复**
+
+- isolate and synchronize remote cursor across macOS, Windows, and UI
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.36)
+
 ## v0.1.35 (2026-12-25)
 
 **修复**
