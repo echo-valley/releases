@@ -1,38 +1,38 @@
 {
   "project": "twinrift",
-  "version": "v1.3.0",
-  "release_tag": "twinrift-v1.3.0",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.0",
-  "updated_at": "2026-12-25T07:58:10Z",
-  "notes": "- chore(release): bump version to 1.3.0 and enable PR build workflow\n- fix(roomd,ui): fix supervisor secret race, IP bucket cleanup, Seat 1 rejoin, cooldown check and RoomCode focus style\n- Integrate cloud roomd worker TLS separation, cloud join ticket contract, and fullstack multi-room test\n- Add HUD/CloudCluster room-code UI, dynamic cloud dedicated lifecycle, and embedded root CA",
+  "version": "v1.3.1",
+  "release_tag": "twinrift-v1.3.1",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.1",
+  "updated_at": "2026-12-25T09:36:11Z",
+  "notes": "- fix(updater,release): disable HTTPRequest threads to prevent timeout deadlock and cut over OSS latest.json last\n- feat(release,updater): migrate Twinrift release artifacts and auto-updater to Aliyun Shanghai OSS (v1.3.1)",
   "assets": [
     {
       "name": "Twinrift-macos-universal.zip",
-      "size_bytes": 63952724,
+      "size_bytes": 63953366,
       "size": "60.99 MB",
-      "sha256": "7d6fb14c2b92fae645ae6b1b747baf3a6633971457286c92639385e67c60370c",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-macos-universal.zip"
+      "sha256": "4b52f5573fb3d23d333b9f99a6969ba7a619771feb5ade0702661327b58724d7",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.3.1/09437ab9108500025654909c0fc55d46678f7c18/Twinrift-macos-universal.zip"
     },
     {
       "name": "Twinrift-windows-x86_64.zip",
-      "size_bytes": 41428460,
+      "size_bytes": 41430624,
       "size": "39.51 MB",
-      "sha256": "c723401527a805d4302c94bd2c28a866ac93d2a9afa756be2a34d4492d5bb3ae",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-windows-x86_64.zip"
+      "sha256": "70082f5a3d8e2de8a92b6adfa48ee263c96e16cd99a5c466e2ac2c06749a69c2",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.3.1/09437ab9108500025654909c0fc55d46678f7c18/Twinrift-windows-x86_64.zip"
     },
     {
       "name": "Twinrift-linux-x86_64.tar.gz",
-      "size_bytes": 31771031,
+      "size_bytes": 31771266,
       "size": "30.30 MB",
-      "sha256": "f3793d89637475df9be6988de75fcd09dfdc08ca4cd4ef62bfa14f517185740a",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/Twinrift-linux-x86_64.tar.gz"
+      "sha256": "2cf2124466898cff4bced304e5a612cfe2cc58a33f7e5ba7a2dd380e7ff8d2be",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.3.1/09437ab9108500025654909c0fc55d46678f7c18/Twinrift-linux-x86_64.tar.gz"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 284,
       "size": "284 B",
-      "sha256": "1974b8acca7520067f3862dbebd9928d0aab11213f2bf9551d1e89832763ae54",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/twinrift-v1.3.0/SHA256SUMS"
+      "sha256": "59415c9f5c8b59f933aa6bc598ec96eb9038e7077877314efa45e303f573782c",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.3.1/09437ab9108500025654909c0fc55d46678f7c18/SHA256SUMS"
     }
   ]
 }

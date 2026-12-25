@@ -2,6 +2,12 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.3.1 (2026-12-25)
+
+- **Archive Release**: [`twinrift-v1.3.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.1)
+- fix(updater,release): disable HTTPRequest threads to prevent timeout deadlock and cut over OSS latest.json last (`027dd70`)
+- feat(release,updater): migrate Twinrift release artifacts and auto-updater to Aliyun Shanghai OSS (v1.3.1) (`80a9537`)
+
 ## v1.3.0 (2026-12-25)
 
 - **Archive Release**: [`twinrift-v1.3.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.0)
