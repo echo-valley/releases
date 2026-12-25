@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.77 (2026-12-25)
+
+**新功能**
+
+- minimalist UI/UX redesign for cloud team bots & taxonomy badges
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.77)
+
 ## v1.0.76 (2026-12-25)
 
 **新功能**
