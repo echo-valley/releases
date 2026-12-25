@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.34 (2026-12-25)
+
+**修复**
+
+- resolve Mac-to-Windows 0 FPS video stall and input lockout
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.34)
+
 ## v0.1.33 (2026-12-25)
 
 **新功能**
