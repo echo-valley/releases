@@ -2,6 +2,11 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.4.1 (2026-12-25)
+
+- **Archive Release**: [`twinrift-v1.4.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.1)
+- fix(rooms): calibrate R04/R07/R11/R16 water levels and enforce pit invariants (v1.4.1) (`b0e14a0`)
+
 ## v1.4.0 (2026-12-25)
 
 - **Archive Release**: [`twinrift-v1.4.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.0)
