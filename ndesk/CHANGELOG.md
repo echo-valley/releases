@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.33 (2026-12-25)
+
+**新功能**
+
+- pre-connect auto-update state machine, 256pt SessionStageCard & HUD cleanup
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.33)
+
 ## v0.1.32 (2026-12-25)
 
 **修复**
