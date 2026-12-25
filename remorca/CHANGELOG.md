@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.76 (2026-12-25)
+
+**新功能**
+
+- desktop create team, invite links, member management & local bot first publish (Stage 4)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.76)
+
 ## v1.0.75 (2026-12-25)
 
 **修复**
