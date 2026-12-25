@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.32 (2026-12-25)
+
+**修复**
+
+- UU-Remote focus-takeover input model & Windows<->macOS interconnection
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.32)
+
 ## v0.1.31 (2026-12-24)
 
 **修复**
