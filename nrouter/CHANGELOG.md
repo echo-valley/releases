@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.21-merlin (2026-12-25)
+
+**修复**
+
+- keep China-cloud enterprise traffic on AnyConnect in all-vpn
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.21-merlin)
+
 ## v0.1.20-merlin (2026-12-24)
 
 - 常规维护更新。
