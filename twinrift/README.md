@@ -1,21 +1,21 @@
 # Twinrift
 
-双人合作的侧视 2D 传送门解谜游戏（基于 Godot `4.7.2.stable`，含 4 章 16 关完整战役、四大原创合作机关、Mini Motorways v2.2 零贴图纯矢量日夜双主题、分步交互式教学系统、三端应用内自动更新、中英双语、6 位云端房间码零配置跨网联机与 ENet 局域网双人联机）。本目录提供公开免登录直链下载与 SHA-256 校验信息。
+双人合作的侧视 2D 传送门解谜游戏（基于 Godot `4.7.2.stable`，含 5 章 20 关完整战役、四大原创合作机关、Mini Motorways v2.2 零贴图纯矢量日夜双主题、分步交互式教学系统、三端应用内自动更新、中英双语、6 位云端房间码零配置跨网联机与 ENet 局域网双人联机）。本目录提供公开免登录直链下载与 SHA-256 校验信息。
 
-- **当前版本**：`v1.4.1`（发布时间：`2026-12-25T20:24:37Z`）
-- **版本存档**：[`twinrift-v1.4.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.1)
+- **当前版本**：`v1.5.0`（发布时间：`2026-12-25T23:12:16Z`）
+- **版本存档**：[`twinrift-v1.5.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.0)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`v1.4.1`）
+## 免登录直链下载（`v1.5.0`）
 
 | 文件 | 适用平台 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `61.06 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.4.1/ad6826c362e2e137fd31fc1727a871217041b65a/Twinrift-macos-universal.zip) | `4511a979a49a01244c396fe6037a48981e5beccb444329b25e26d239c27464f4` |
-| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.58 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.4.1/ad6826c362e2e137fd31fc1727a871217041b65a/Twinrift-windows-x86_64.zip) | `de8b06b8a112b3863c8d93e9d9149d5607ecc7c6bbf40016315a56d8dc49bb47` |
-| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.37 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.4.1/ad6826c362e2e137fd31fc1727a871217041b65a/Twinrift-linux-x86_64.tar.gz) | `5327cc7daa53d200776a2efcc5d10a5ed0d7a0784fe9a335deb5cc10965121cb` |
-| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.4.1/ad6826c362e2e137fd31fc1727a871217041b65a/SHA256SUMS) | `40288ac6be0d25c9b3f4e649d8d3f46a8b668bc04614ed37b6995dbc01f939a8` |
+| `Twinrift-macos-universal.zip` | macOS Universal (Apple Silicon + Intel) | `61.08 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.0/e0c092174843018224e86ba08406a8f72dc5de00/Twinrift-macos-universal.zip) | `8b1ff70c6c5021f3434b2f6867939ae507c7274b19d2937cdc594cc856b2e4e8` |
+| `Twinrift-windows-x86_64.zip` | Windows x86_64（单文件内嵌 `.pck`） | `39.60 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.0/e0c092174843018224e86ba08406a8f72dc5de00/Twinrift-windows-x86_64.zip) | `da26b3a4280f7745d47c9192bc468ac580d1ac3191708e2939f1b17ec9d01aaa` |
+| `Twinrift-linux-x86_64.tar.gz` | Linux x86_64（单文件内嵌 `.pck`） | `30.39 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.0/e0c092174843018224e86ba08406a8f72dc5de00/Twinrift-linux-x86_64.tar.gz) | `89d2966da8fef09b03a180853b4f866c79d41beee98e5b42672505cd7328380e` |
+| `SHA256SUMS` | SHA-256 校验清单 | `284 B` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.0/e0c092174843018224e86ba08406a8f72dc5de00/SHA256SUMS) | `71d32f27a8539a3ba43fd0fea680f1e8f585274b9a71d9361ac093b389da4c06` |
 
-> 上方直链由阿里云上海 OSS 不可变直链加速分发；GitHub Release 页面 [`twinrift-v1.4.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.1) 亦同步保留镜像附件备份，需要固定历史版本可访问该页面或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
+> 上方直链由阿里云上海 OSS 不可变直链加速分发；GitHub Release 页面 [`twinrift-v1.5.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.0) 亦同步保留镜像附件备份，需要固定历史版本可访问该页面或查看 [全部 Releases](https://github.com/echo-valley/releases/releases)。
 
 ## 快速启动
 

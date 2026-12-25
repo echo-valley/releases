@@ -2,6 +2,14 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.5.0 (2026-12-25)
+
+- **Archive Release**: [`twinrift-v1.5.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.0)
+- fix(v1.5.0): polish RC2 R20 gate/decal, stream riser, and neutral player dust (`2052b9e`)
+- feat(v1.5.0): wire remote posture_bits sync, align campaign-v150-r20, and bump version to 1.5.0 (`15fc063`)
+- feat(campaign): add Chapter 5 rooms R17-R20, wall decals, and 20-room regressions (`ec51905`)
+- feat(player): add crouch jump motion and posture sync (`aef158b`)
+
 ## v1.4.1 (2026-12-25)
 
 - **Archive Release**: [`twinrift-v1.4.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.1)
