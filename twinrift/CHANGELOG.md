@@ -2,6 +2,15 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.4.0 (2026-12-25)
+
+- **Archive Release**: [`twinrift-v1.4.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.4.0)
+- feat(hud): minimalist RC3 top bar — retire permanent tutorial strip & legacy 7777 panel (`9839649`)
+- fix(guidance): RC2 convergence for idle [R] overlap, socket ants, ping cleanup, and P3 polish (`ca9703e`)
+- feat(guidance,ping): integrate Track A/B visual alignment, co-op Ping polish, and bump v1.4.0 (`7f04efe`)
+- Add co-op portal ping and aim feedback (`5b675d3`)
+- feat(guidance): add v2.4 world-space vector prompts, 6-room decals, and gadget causal previews (Track A) (`b4c6422`)
+
 ## v1.3.1 (2026-12-25)
 
 - **Archive Release**: [`twinrift-v1.3.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.3.1)
