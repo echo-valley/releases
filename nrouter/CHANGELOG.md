@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.29-merlin (2026-12-26)
+
+**修复**
+
+- preserve Shadowsocks obfs plugins and fix VPN subscription TLS timeout
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.29-merlin)
+
 ## v0.1.28-merlin (2026-12-26)
 
 **修复**
