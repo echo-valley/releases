@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.24-merlin (2026-12-26)
+
+**修复**
+
+- prevent CSTP CIDR hijack of my-vpn, add cached multi-upstream public-dns proxy, and stage route-test errors
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.24-merlin)
+
 ## v0.1.23-merlin (2026-12-26)
 
 **修复**
