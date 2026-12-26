@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.79 (2026-12-26)
+
+**修复**
+
+- auto-rewrite tilde & homedir bot recipe paths with shared canonical token boundaries
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.79)
+
 ## v1.0.78 (2026-12-25)
 
 **修复**
