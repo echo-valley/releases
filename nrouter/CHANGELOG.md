@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.22-merlin (2026-12-26)
+
+**修复**
+
+- use direct marked DNS with my-vpn fallback for subscriptions and harden peer DNS
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.22-merlin)
+
 ## v0.1.21-merlin (2026-12-25)
 
 **修复**
