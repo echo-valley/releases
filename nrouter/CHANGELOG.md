@@ -2,6 +2,12 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.25-merlin (2026-12-26)
+
+- 常规维护更新。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.25-merlin)
+
 ## v0.1.24-merlin (2026-12-26)
 
 **修复**
