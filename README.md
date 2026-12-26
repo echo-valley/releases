@@ -8,7 +8,7 @@
 
 | 项目 | 文档目录 | 最新版本 | 机读元数据 | 变更日志 |
 | --- | --- | --- | --- | --- |
-| **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.22-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.22-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
+| **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.23-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.23-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **NDesk** | [`ndesk/`](ndesk/README.md) | [`v0.1.36`](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.36) | [`ndesk/latest.json`](ndesk/latest.json) | [`ndesk/CHANGELOG.md`](ndesk/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.5.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.1) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |

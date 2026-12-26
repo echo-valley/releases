@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.23-merlin (2026-12-26)
+
+**修复**
+
+- eliminate port bind and handshake deadline timer races in CI tests
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.23-merlin)
+
 ## v0.1.22-merlin (2026-12-26)
 
 **修复**
