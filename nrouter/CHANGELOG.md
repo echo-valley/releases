@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.28-merlin (2026-12-26)
+
+**修复**
+
+- address PR  review findings (bg-dial recovery, DNS stale/fallback, TxID, iptables dedup)
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.28-merlin)
+
 ## v0.1.27-merlin (2026-12-26)
 
 **修复**
