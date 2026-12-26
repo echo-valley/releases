@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.38 (2026-12-26)
+
+**修复**
+
+- enable full Windows in-app self-update across per-user, system-wide, and portable installs
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.38)
+
 ## v0.1.37 (2026-12-26)
 
 **修复**
