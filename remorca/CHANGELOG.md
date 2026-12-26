@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.82 (2026-12-26)
+
+**修复**
+
+- lazy-load packaging deps in hot-bundle.mjs for sparse-checkout manifest promotion
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.82)
+
 ## v1.0.81 (2026-12-26)
 
 **修复**
