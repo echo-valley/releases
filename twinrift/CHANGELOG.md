@@ -2,6 +2,11 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.5.1 (2026-12-26)
+
+- **Archive Release**: [`twinrift-v1.5.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.1)
+- fix(updater): unwrap macOS AppTranslocation path for v1.5.1 auto-update (`c40e644`)
+
 ## v1.5.0 (2026-12-25)
 
 - **Archive Release**: [`twinrift-v1.5.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.0)
