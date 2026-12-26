@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.37 (2026-12-26)
+
+**修复**
+
+- fix bidirectional Win<->Mac input, scroll wheel, and host injection
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.37)
+
 ## v0.1.36 (2026-12-25)
 
 **修复**
