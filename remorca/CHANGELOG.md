@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.81 (2026-12-26)
+
+**修复**
+
+- resolve packaged external ESM modules from hot bundles
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.81)
+
 ## v1.0.80 (2026-12-26)
 
 **其他更新**
