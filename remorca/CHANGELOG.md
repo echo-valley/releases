@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.80 (2026-12-26)
+
+**其他更新**
+
+- Hide Windows consoles from hot bundle CLI fallbacks
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.80)
+
 ## v1.0.79 (2026-12-26)
 
 **修复**
