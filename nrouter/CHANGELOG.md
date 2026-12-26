@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.26-merlin (2026-12-26)
+
+**其他更新**
+
+- Fix ASUS router admin access while NRouter VPN is active
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.26-merlin)
+
 ## v0.1.25-merlin (2026-12-26)
 
 - 常规维护更新。
