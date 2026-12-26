@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.39 (2026-12-26)
+
+**修复**
+
+- gate unattended remote updates for UAC installs, fix amber pill bg, and harden portable edge cases
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.39)
+
 ## v0.1.38 (2026-12-26)
 
 **修复**
