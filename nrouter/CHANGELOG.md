@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.27-merlin (2026-12-26)
+
+**修复**
+
+- resolve router admin unreachable and AnyConnect/my-vpn timeout chains
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.27-merlin)
+
 ## v0.1.26-merlin (2026-12-26)
 
 **其他更新**

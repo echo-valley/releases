@@ -1,37 +1,37 @@
 {
   "project": "nrouter",
-  "version": "v0.1.26-merlin",
-  "release_tag": "nrouter-v0.1.26-merlin",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.26-merlin",
-  "updated_at": "2026-12-26T10:20:33Z",
+  "version": "v0.1.27-merlin",
+  "release_tag": "nrouter-v0.1.27-merlin",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.27-merlin",
+  "updated_at": "2026-12-26T12:48:59Z",
   "assets": [
     {
-      "name": "nrouter_koolcenter_arm64_v0.1.26-merlin.tar.gz",
-      "size_bytes": 3539073,
-      "size": "3.38 MB",
-      "sha256": "f7b36c8f207832ef9b44aa3743f9eda2f69dab422f96800ae4d3c9f98edc756d",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.26-merlin/nrouter_koolcenter_arm64_v0.1.26-merlin.tar.gz"
+      "name": "nrouter_koolcenter_arm64_v0.1.27-merlin.tar.gz",
+      "size_bytes": 3552191,
+      "size": "3.39 MB",
+      "sha256": "dde2a67a7ad021c9ecf57b8d93572aac6e001ba162cb2b5a67e505e0e57babf4",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.27-merlin/nrouter_koolcenter_arm64_v0.1.27-merlin.tar.gz"
     },
     {
-      "name": "nrouter-merlin-arm64-v0.1.26-merlin.tar.gz",
-      "size_bytes": 3525545,
-      "size": "3.36 MB",
-      "sha256": "7c16ffb48d99f071a4252e376474a0422c41af116d4d199c1919aad5b280830a",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.26-merlin/nrouter-merlin-arm64-v0.1.26-merlin.tar.gz"
+      "name": "nrouter-merlin-arm64-v0.1.27-merlin.tar.gz",
+      "size_bytes": 3538447,
+      "size": "3.37 MB",
+      "sha256": "71e5cd9a892c68da350480713ddd6d56f61fc5ded5defff0b6dbd1d72451a317",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.27-merlin/nrouter-merlin-arm64-v0.1.27-merlin.tar.gz"
     },
     {
-      "name": "nrouter-linux-arm64-v0.1.26-merlin",
-      "size_bytes": 3505616,
-      "size": "3.34 MB",
-      "sha256": "3de43f30139cef37c83611d1970624e48e458ce4ef4362c41d7f9168931d6bf0",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.26-merlin/nrouter-linux-arm64-v0.1.26-merlin"
+      "name": "nrouter-linux-arm64-v0.1.27-merlin",
+      "size_bytes": 3517720,
+      "size": "3.35 MB",
+      "sha256": "fd0aa90bca4c4762e1145c417258bd0ee0cca9419c3860f59f28525cb069c707",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.27-merlin/nrouter-linux-arm64-v0.1.27-merlin"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 323,
       "size": "323 B",
-      "sha256": "f5f38bd60fe0cb86ee159dd4b2ea114fb69a2e2a510cd26afbb784814081f296",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.26-merlin/SHA256SUMS"
+      "sha256": "ea5cf0971bb7880a19256c5699a59dfce201caa22d65858b727eb56b013acc07",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/nrouter-v0.1.27-merlin/SHA256SUMS"
     }
   ]
 }
