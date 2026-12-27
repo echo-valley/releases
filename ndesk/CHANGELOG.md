@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.40 (2026-12-27)
+
+**修复**
+
+- minimize launcher window on close across Windows and macOS
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.40)
+
 ## v0.1.39 (2026-12-26)
 
 **修复**
