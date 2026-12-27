@@ -2,6 +2,14 @@
 
 <!-- remorca-changelog-top -->
 
+## v1.0.83 (2026-12-27)
+
+**修复**
+
+- route stable-channel remotes through self-update
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.83)
+
 ## v1.0.82 (2026-12-26)
 
 **修复**
