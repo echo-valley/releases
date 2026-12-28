@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.30-merlin (2026-12-28)
+
+**修复**
+
+- backport gVisor TCP send window overflow fix
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.30-merlin)
+
 ## v0.1.29-merlin (2026-12-26)
 
 **修复**
