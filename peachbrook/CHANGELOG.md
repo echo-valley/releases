@@ -2,6 +2,13 @@
 
 <!-- peachbrook-changelog-top -->
 
+## v1.0.0 (2026-12-29)
+
+- **Archive Release**: [`peachbrook-v1.0.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v1.0.0)
+- fix(m19): resolve R2 hotfix items (3 P1 + 6 P2 + 4 P3) and expand regressions (`1c73c1a`)
+- feat(m19): ship v1.0.0 UI 2.0 Song-Dynasty scroll HUD, angling/kitchen/night-fair & 20-suite gates (`d0772e9`)
+- fix(release): stop publishing duplicate peachbrook-latest release and switch updater to raw latest.json (#2) (`329a257`)
+
 ## v0.9.2 (2026-12-15)
 
 - **Archive Release**: [`peachbrook-v0.9.2`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v0.9.2)
