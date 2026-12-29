@@ -2,6 +2,16 @@
 
 <!-- twinrift-changelog-top -->
 
+## v1.6.0 (2026-12-29)
+
+- **Archive Release**: [`twinrift-v1.6.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.6.0)
+- fix(finale): clear _finale_modal_timer on modal open/close and lock slow-frame regression (`4658ec3`)
+- fix(ci): pass --headless --audio-driver Dummy to Godot --version check (`9270892`)
+- fix(v1.6.0-rc2): remove non-tutorial wall decals, isolate online progress, harden CI/room-code & refine UI/UX (`bc24320`)
+- chore(release): integrate v1.6.0 Track A + Track B, align campaign-v160-r24 and CI gates (`5cb184d`)
+- feat(ui-ux): v1.6.0 Track B room selector, progress store, clear modal & micro-interactions (`67d6fe2`)
+- feat(campaign): add Chapter 6 R21-R24, decals, crouch/ping prompts, i18n, and palette contrast (Track A) (`31afc80`)
+
 ## v1.5.1 (2026-12-26)
 
 - **Archive Release**: [`twinrift-v1.5.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.1)

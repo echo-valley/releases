@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | **NRouter** | [`nrouter/`](nrouter/README.md) | [`v0.1.30-merlin`](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.30-merlin) | [`nrouter/latest.json`](nrouter/latest.json) | [`nrouter/CHANGELOG.md`](nrouter/CHANGELOG.md) |
 | **NDesk** | [`ndesk/`](ndesk/README.md) | [`v0.1.40`](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.40) | [`ndesk/latest.json`](ndesk/latest.json) | [`ndesk/CHANGELOG.md`](ndesk/CHANGELOG.md) |
-| **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.5.1`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.1) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
+| **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.6.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.6.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v1.0.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v1.0.0) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
 | **Remorca** | [`remorca/`](remorca/README.md) | [`v1.0.83`](https://github.com/echo-valley/releases/releases/tag/remorca-v1.0.83) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 

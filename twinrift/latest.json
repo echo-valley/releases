@@ -1,38 +1,38 @@
 {
   "project": "twinrift",
-  "version": "v1.5.1",
-  "release_tag": "twinrift-v1.5.1",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.5.1",
-  "updated_at": "2026-12-26T03:29:45Z",
-  "notes": "- fix(updater): unwrap macOS AppTranslocation path for v1.5.1 auto-update",
+  "version": "v1.6.0",
+  "release_tag": "twinrift-v1.6.0",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/twinrift-v1.6.0",
+  "updated_at": "2026-12-29T08:12:42Z",
+  "notes": "- fix(finale): clear _finale_modal_timer on modal open/close and lock slow-frame regression\n- fix(ci): pass --headless --audio-driver Dummy to Godot --version check\n- fix(v1.6.0-rc2): remove non-tutorial wall decals, isolate online progress, harden CI/room-code & refine UI/UX\n- chore(release): integrate v1.6.0 Track A + Track B, align campaign-v160-r24 and CI gates",
   "assets": [
     {
       "name": "Twinrift-macos-universal.zip",
-      "size_bytes": 64051053,
-      "size": "61.08 MB",
-      "sha256": "d5b52f0382b9963278d84838ac93c88cf2e1974ba8ec90d3f4ea3d2d389e6021",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.1/15db81bc42c8cf9869878f49b964dfbd8fbcf6b3/Twinrift-macos-universal.zip"
+      "size_bytes": 64129152,
+      "size": "61.16 MB",
+      "sha256": "09dc1dad3487138f03178de95b23abdebd60cb310d6f0c004228f414a02dbb6b",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.6.0/666f4bd829baf3c6141227157afdda054e30e52c/Twinrift-macos-universal.zip"
     },
     {
       "name": "Twinrift-windows-x86_64.zip",
-      "size_bytes": 41525258,
-      "size": "39.60 MB",
-      "sha256": "9a4179707d60ad27430e2edd5565c722c2caec0ef939040cf29b4afe575fbdf0",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.1/15db81bc42c8cf9869878f49b964dfbd8fbcf6b3/Twinrift-windows-x86_64.zip"
+      "size_bytes": 41605305,
+      "size": "39.68 MB",
+      "sha256": "42b6e9d42e08bb453dc96d175ce5103e4b5a7aacd48aebfa03e6cf58566d5527",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.6.0/666f4bd829baf3c6141227157afdda054e30e52c/Twinrift-windows-x86_64.zip"
     },
     {
       "name": "Twinrift-linux-x86_64.tar.gz",
-      "size_bytes": 31868289,
-      "size": "30.39 MB",
-      "sha256": "846a0f7f8efdaf25b29e36cd90d8af48520d3eeb7f334e989ebb62e8448d1d0a",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.1/15db81bc42c8cf9869878f49b964dfbd8fbcf6b3/Twinrift-linux-x86_64.tar.gz"
+      "size_bytes": 31944530,
+      "size": "30.46 MB",
+      "sha256": "ad0fd1ea55dda92674e47f6b6539926460f54c8a00b5093881570fb0e6427110",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.6.0/666f4bd829baf3c6141227157afdda054e30e52c/Twinrift-linux-x86_64.tar.gz"
     },
     {
       "name": "SHA256SUMS",
       "size_bytes": 284,
       "size": "284 B",
-      "sha256": "f4e60cdea662685119ada751d24ee026ea881c91e0357f03a32c602f92b984b1",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.5.1/15db81bc42c8cf9869878f49b964dfbd8fbcf6b3/SHA256SUMS"
+      "sha256": "c945082d452505341901e18136f0d3104c5ea1ca295f80cdc6e9999c1cefaa3e",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/twinrift/releases/twinrift-v1.6.0/666f4bd829baf3c6141227157afdda054e30e52c/SHA256SUMS"
     }
   ]
 }
