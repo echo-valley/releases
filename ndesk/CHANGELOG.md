@@ -2,6 +2,14 @@
 
 <!-- ndesk-changelog-top -->
 
+## v0.1.41 (2026-12-30)
+
+**其他更新**
+
+- Migrate Actions jobs to self-hosted runners
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.41)
+
 ## v0.1.40 (2026-12-27)
 
 **修复**
