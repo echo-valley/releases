@@ -34,15 +34,15 @@ function findRelease(read) {
 }
 
 export async function publishRelease(options, run = gh) {
-  const { repo, tag, target, title, notesFile, token, latest = "false", prerelease = false } = options;
+  const { repo, tag, target, title, notesFile, token, latest = "false", prerelease = false, linksOnly = false } = options;
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !/^[A-Za-z0-9][\w.+-]*$/.test(tag) ||
       !/^[a-f0-9]{40}$/i.test(target) || !["true", "false"].includes(latest) ||
-      !title || !notesFile || !token?.trim() || !options.assets?.length) {
+      !title || !notesFile || !token?.trim() || (!linksOnly && !options.assets?.length)) {
     throw new Error("A repository, tag, commit SHA, title, notes file, token and assets are required");
   }
   if (!(await stat(notesFile)).isFile()) throw new Error("Release notes must be a file");
   const assets = [];
-  for (const path of options.assets) assets.push(await localAsset(path));
+  for (const path of options.assets ?? []) assets.push(await localAsset(path));
   if (new Set(assets.map(({ name }) => name)).size !== assets.length) throw new Error("Duplicate release asset names");
 
   const release = (action, ...args) => run(["release", action, tag, "--repo", repo, ...args], token);
@@ -83,7 +83,7 @@ export async function publishRelease(options, run = gh) {
     }
   }
   release("edit", "--draft=false", `--latest=${latest}`, ...edit);
-  return verified.url;
+  return `https://github.com/${repo}/releases/tag/${encodeURIComponent(tag)}`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -92,12 +92,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     options: {
       repo: { type: "string" }, tag: { type: "string" }, target: { type: "string" },
       title: { type: "string" }, "notes-file": { type: "string" },
-      latest: { type: "string" }, prerelease: { type: "boolean" },
+      latest: { type: "string" }, prerelease: { type: "boolean" }, "links-only": { type: "boolean" },
     },
   });
   try {
     console.log(await publishRelease({
       ...values,
+      linksOnly: values["links-only"],
       notesFile: values["notes-file"],
       token: process.env.GH_TOKEN,
       assets: positionals,
