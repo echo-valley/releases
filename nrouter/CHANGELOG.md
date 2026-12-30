@@ -2,6 +2,14 @@
 
 <!-- nrouter-changelog-top -->
 
+## v0.1.31-merlin (2026-12-30)
+
+**其他更新**
+
+- Fix dual-protocol DNS test binding on Windows
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/nrouter-v0.1.31-merlin)
+
 ## v0.1.30-merlin (2026-12-28)
 
 **修复**
