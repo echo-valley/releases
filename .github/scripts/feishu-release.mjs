@@ -9,6 +9,8 @@ const projectNames = new Map([
   ["echo-valley/merlin-anyconnect-router", "NRouter"],
   ["echo-valley/twinrift", "Twinrift"],
   ["echo-valley/peachbrook", "Peachbrook"],
+  ["echo-valley/caretakers-multiplayer-rs", "Caretakers Multiplayer"],
+  ["echo-valley/flight-chess-wechat-mini-program", "Flight Chess"],
 ]);
 
 const releasedDispatches = new Map([
@@ -529,6 +531,19 @@ export function buildCard(event) {
     title = `🎉${dispatch.name} v${version} · 已发布`;
     template = "turquoise";
     elements = listSection("📦 **Download:**", [formatMarkdownLink(dispatch.name, dispatch.url)]);
+  } else if (event.action === "release-succeeded" && event.client_payload) {
+    const { repository, run_id: runId, version } = event.client_payload;
+    const source = repository?.toLowerCase();
+    const project = projectNames.get(source);
+    if (!project || !/^\d+$/.test(runId) || !/^[A-Za-z0-9][A-Za-z0-9_.+-]{0,95}$/.test(version)) {
+      throw new Error("Invalid release success source or version");
+    }
+    title = `🎉${shorten(`${project} ${version}`, 72)} · 已发布`;
+    template = "turquoise";
+    const url = source === "echo-valley/flight-chess-wechat-mini-program"
+      ? `https://github.com/${source}/actions/runs/${runId}`
+      : `https://github.com/${source}/releases/tag/${encodeURIComponent(version)}`;
+    elements = listSection("📦 **Download:**", [formatMarkdownLink(project, url)]);
   } else if (event.action === "release-failed" && event.client_payload) {
     const { repository, run_id: runId, version, stage } = event.client_payload;
     const project = projectNames.get(repository?.toLowerCase());

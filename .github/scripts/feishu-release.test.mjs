@@ -706,7 +706,7 @@ test("NRouter release failures retain the -merlin version and source run details
 
 test("release and repository_dispatch retries share stable dedupe identities", async () => {
   const workflow = await readFile(new URL("../workflows/feishu-release.yml", import.meta.url), "utf8");
-  assert.match(workflow, /group: feishu-release\n  cancel-in-progress: false/);
+  assert.match(workflow, /group: feishu-release\r?\n  cancel-in-progress: false/);
   assert.doesNotMatch(workflow, /group: feishu-release-\$\{/);
   for (const field of [
     "EVENT_NAME",
@@ -727,7 +727,18 @@ test("release and repository_dispatch retries share stable dedupe identities", a
   assert.match(workflow, /artifact_names="\$\(gh api --paginate/);
   assert.doesNotMatch(workflow, /\| grep -Fxq/);
   assert.doesNotMatch(workflow, /\$\{[^}]+,,\}/);
-  assert.match(workflow, /types: \[release-failed, ndesk-released, nrouter-released\]/);
+  assert.match(workflow, /types: \[release-failed, release-succeeded, ndesk-released, nrouter-released\]/);
+});
+
+test("private binary releases use the same card without publishing their assets", () => {
+  const event = {
+    action: "release-succeeded",
+    client_payload: { repository: "echo-valley/caretakers-multiplayer-rs", run_id: "12", version: "v1.0.0" },
+  };
+  const card = buildCard(event).card;
+  assert.equal(card.header.template, "turquoise");
+  assert.match(JSON.stringify(card), /github\.com\/echo-valley\/caretakers-multiplayer-rs\/releases\/tag\/v1\.0\.0/);
+  assert.throws(() => buildCard({ ...event, client_payload: { ...event.client_payload, repository: "other/source" } }));
 });
 
 test("keeps every notification template to one spacing gap without repeated blank lines", () => {

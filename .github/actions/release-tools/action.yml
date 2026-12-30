@@ -1,0 +1,11 @@
+name: Echo Valley release tools
+description: Load the shared GitHub Release publisher on the build runner
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        package-manager-cache: false
+    - shell: bash
+      run: printf 'ECHO_VALLEY_RELEASE_TOOL=%s\n' "$GITHUB_ACTION_PATH/publish.mjs" >> "$GITHUB_ENV"
