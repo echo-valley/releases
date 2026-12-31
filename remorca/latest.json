@@ -1,50 +1,50 @@
 {
   "project": "remorca",
-  "version": "v2.0.4",
-  "commit": "9f49abfdd5ccf6ec5df714578ea5096c4cc1f199",
-  "release_tag": "remorca-v2.0.4",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.4",
-  "updated_at": "2026-12-31T16:04:48Z",
+  "version": "v2.0.5",
+  "commit": "d77483399542978c946899bfac93386c47d6737d",
+  "release_tag": "remorca-v2.0.5",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.5",
+  "updated_at": "2026-12-31T16:45:59Z",
   "assets": [
     {
-      "name": "Remorca-2.0.4.dmg",
+      "name": "Remorca-2.0.5.dmg",
       "platform": "macos-arm64-dmg",
-      "size_bytes": 111563624,
+      "size_bytes": 111566150,
       "size": "106 MB",
-      "sha256": "a0641370be3980c0734f2c51b4e668ea5b280029e2e906c42bb5fa1fc3f2b7d9",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4.dmg"
+      "sha256": "00bdde511a43d87b73dc565c0dea0e2f53a914a22374cc500909a0680900c778",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.5/Remorca-2.0.5.dmg"
     },
     {
-      "name": "Remorca-2.0.4.tar.gz",
+      "name": "Remorca-2.0.5.tar.gz",
       "platform": "macos-arm64-tar-gz",
-      "size_bytes": 101466471,
+      "size_bytes": 101467737,
       "size": "96 MB",
-      "sha256": "581c483bf15b2cd42784f55725091f5d8a151987a5a912b3ee1a38c0a19da804",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4.tar.gz"
+      "sha256": "83c76d148d7c68ed00646e6e311f404fb88496bdee15452c302810a7e7cbca49",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.5/Remorca-2.0.5.tar.gz"
     },
     {
-      "name": "Remorca-2.0.4-windows-x64-setup.exe",
+      "name": "Remorca-2.0.5-windows-x64-setup.exe",
       "platform": "windows-x64-nsis",
-      "size_bytes": 105501534,
+      "size_bytes": 105502403,
       "size": "100 MB",
-      "sha256": "fb0d042b49e6fe6ec8728a78c55b22cf64c50e297e43b7e527a26674cd9a2e9a",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4-windows-x64-setup.exe"
+      "sha256": "6888a63a4d9cdb6d72c49dd99afdf40d3a860b607923da5f7f73918423cc021d",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.5/Remorca-2.0.5-windows-x64-setup.exe"
     },
     {
-      "name": "Remorca-2.0.4-windows-x64.zip",
+      "name": "Remorca-2.0.5-windows-x64.zip",
       "platform": "windows-x64-zip",
-      "size_bytes": 107816187,
+      "size_bytes": 107818819,
       "size": "102 MB",
-      "sha256": "137f8059a006b908d91521d2d88e11d8559a20d719547ff2c52ab8ceebfc5f88",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4-windows-x64.zip"
+      "sha256": "561a919fa31ac6a82eea3944dd98c155f8e050fbf35f44ccc0d7d031652dc958",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.5/Remorca-2.0.5-windows-x64.zip"
     },
     {
       "name": "SHA256SUMS",
       "platform": "checksums",
       "size_bytes": 369,
       "size": "369 B",
-      "sha256": "ccc82718b733feadc755ade318d035638259b086fd165e0d248fc63d1cd1933b",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v2.0.4/SHA256SUMS"
+      "sha256": "085c7d3fa089ffd09d0d27c4cd8973be6324b5e80d48d99135db2b4da0dd6ca6",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v2.0.5/SHA256SUMS"
     }
   ]
 }
