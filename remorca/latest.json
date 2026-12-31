@@ -1,26 +1,26 @@
 {
   "project": "remorca",
-  "version": "v2.0.0",
-  "commit": "7796a01a8dd3e2c6e47e73e7802a6eadcbaebc5f",
-  "release_tag": "remorca-v2.0.0",
-  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.0",
-  "updated_at": "2026-12-31T07:01:57Z",
+  "version": "v2.0.1",
+  "commit": "0bbe7f134a509c5dc254d1d98e7c346d63a16027",
+  "release_tag": "remorca-v2.0.1",
+  "release_url": "https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.1",
+  "updated_at": "2026-12-31T07:19:24Z",
   "assets": [
     {
-      "name": "Remorca-2.0.0.dmg",
+      "name": "Remorca-2.0.1.dmg",
       "platform": "macos-arm64-dmg",
-      "size_bytes": 111565084,
+      "size_bytes": 111563478,
       "size": "106 MB",
-      "sha256": "c21084edff9912489f8237b0445b619e5677e658c7ef27a2a41071c54f2aa3e3",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.0/Remorca-2.0.0.dmg"
+      "sha256": "0e0d0a86909a3ee7d776324b8330c02524709bedef2171721f472844f8634ae8",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.1/Remorca-2.0.1.dmg"
     },
     {
-      "name": "Remorca-2.0.0.tar.gz",
+      "name": "Remorca-2.0.1.tar.gz",
       "platform": "macos-arm64-tar-gz",
-      "size_bytes": 101460876,
+      "size_bytes": 101462820,
       "size": "96 MB",
-      "sha256": "616a00dccd49e942dced5e721d8f91e3d691e9cc892e9007c1b6ba2e7a5bef0c",
-      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.0/Remorca-2.0.0.tar.gz"
+      "sha256": "0107f0ba1f1173e4b76882bbc63a412c22a08e03dd3531c48e1e186178f51fff",
+      "download_url": "https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.1/Remorca-2.0.1.tar.gz"
     },
     {
       "name": "remorca-windows-x64-v1.0.83.exe",
@@ -36,8 +36,8 @@
       "platform": "checksums",
       "size_bytes": 171,
       "size": "171 B",
-      "sha256": "fe00990b515295b93bd010fcf2253197fa97c3339a955f0b38208066e62fafac",
-      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v2.0.0/SHA256SUMS"
+      "sha256": "b24a7886305daa7b9e9d5dd9d14a78e16160fa3429b7789b298632aac3542ed3",
+      "download_url": "https://github.com/echo-valley/releases/releases/download/remorca-v2.0.1/SHA256SUMS"
     }
   ]
 }

@@ -2,18 +2,18 @@
 
 Remorca 多智能体桌面工作台与远程桌面客户端。本目录提供公开免登录下载、安装指引与 SHA-256 校验信息。
 
-- **当前版本**：`v2.0.0`（发布时间：`2026-12-31T07:01:57Z`）
-- **版本存档**：[`remorca-v2.0.0`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.0)
+- **当前版本**：`v2.0.1`（发布时间：`2026-12-31T07:19:24Z`）
+- **版本存档**：[`remorca-v2.0.1`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.1)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`v2.0.0`）
+## 免登录直链下载（`v2.0.1`）
 
 | 平台 | 文件 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| macOS Apple Silicon (DMG) | `Remorca-2.0.0.dmg` | `106 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.0/Remorca-2.0.0.dmg) | `c21084edff9912489f8237b0445b619e5677e658c7ef27a2a41071c54f2aa3e3` |
-| macOS Apple Silicon (TAR.GZ) | `Remorca-2.0.0.tar.gz` | `96 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.0/Remorca-2.0.0.tar.gz) | `616a00dccd49e942dced5e721d8f91e3d691e9cc892e9007c1b6ba2e7a5bef0c` |
+| macOS Apple Silicon (DMG) | `Remorca-2.0.1.dmg` | `106 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.1/Remorca-2.0.1.dmg) | `0e0d0a86909a3ee7d776324b8330c02524709bedef2171721f472844f8634ae8` |
+| macOS Apple Silicon (TAR.GZ) | `Remorca-2.0.1.tar.gz` | `96 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.1/Remorca-2.0.1.tar.gz) | `0107f0ba1f1173e4b76882bbc63a412c22a08e03dd3531c48e1e186178f51fff` |
 | Windows x64 (NSIS · 暂提供 v1.0.83 旧版安装包，原生版适配中) | `remorca-windows-x64-v1.0.83.exe` | `195 MB` | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca/releases/v1.0.83/d0d4c09c3d1b3fbc0a8c7372ade2b55a7118a4c3/remorca-windows-x64-v1.0.83.exe) | `84262188195be8be4729ee6feab36f11c6c7a4fd3eb67e0b9ef5e5be6de4617c` |
-| SHA-256 校验清单 | `SHA256SUMS` | `171 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v2.0.0/SHA256SUMS) | `fe00990b515295b93bd010fcf2253197fa97c3339a955f0b38208066e62fafac` |
+| SHA-256 校验清单 | `SHA256SUMS` | `171 B` | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v2.0.1/SHA256SUMS) | `b24a7886305daa7b9e9d5dd9d14a78e16160fa3429b7789b298632aac3542ed3` |
 
 [全部版本存档](https://github.com/echo-valley/releases/releases)
 
