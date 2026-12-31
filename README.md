@@ -12,7 +12,7 @@
 | **NDesk** | [`ndesk/`](ndesk/README.md) | [`v0.1.41`](https://github.com/echo-valley/releases/releases/tag/ndesk-v0.1.41) | [`ndesk/latest.json`](ndesk/latest.json) | [`ndesk/CHANGELOG.md`](ndesk/CHANGELOG.md) |
 | **Twinrift** | [`twinrift/`](twinrift/README.md) | [`v1.6.0`](https://github.com/echo-valley/releases/releases/tag/twinrift-v1.6.0) | [`twinrift/latest.json`](twinrift/latest.json) | [`twinrift/CHANGELOG.md`](twinrift/CHANGELOG.md) |
 | **Peachbrook** | [`peachbrook/`](peachbrook/README.md) | [`v1.0.0`](https://github.com/echo-valley/releases/releases/tag/peachbrook-v1.0.0) | [`peachbrook/latest.json`](peachbrook/latest.json) | [`peachbrook/CHANGELOG.md`](peachbrook/CHANGELOG.md) |
-| **Remorca** | [`remorca/`](remorca/README.md) | [`v2.0.3`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.3) | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
+| **Remorca** | [`remorca/`](remorca/README.md) | [`v2.0.4`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.4) <!-- remorca-windows --> · [Windows NSIS](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4-windows-x64-setup.exe "105501534 B · SHA-256 fb0d042b49e6fe6ec8728a78c55b22cf64c50e297e43b7e527a26674cd9a2e9a") · [Windows ZIP](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.4/Remorca-2.0.4-windows-x64.zip "107816187 B · SHA-256 137f8059a006b908d91521d2d88e11d8559a20d719547ff2c52ab8ceebfc5f88") | [`remorca/latest.json`](remorca/latest.json) | [`remorca/CHANGELOG.md`](remorca/CHANGELOG.md) |
 
 ## 下载链接与元数据规范
 
