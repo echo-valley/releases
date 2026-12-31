@@ -2,6 +2,13 @@
 
 <!-- remorca-changelog-top -->
 
+## v2.0.3 (2026-12-31)
+
+- 改进 macOS 原生客户端与安装包。
+- 改进客户端自更新。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.3)
+
 ## v2.0.2 (2026-12-31)
 
 - 更新 Remorca 原生客户端。
