@@ -2,6 +2,12 @@
 
 <!-- remorca-changelog-top -->
 
+## v2.0.2 (2026-12-31)
+
+- 更新 Remorca 原生客户端。
+
+[版本下载](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.2)
+
 ## v2.0.1 (2026-12-31)
 
 - 更新 Remorca 原生客户端。
