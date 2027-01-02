@@ -2,19 +2,19 @@
 
 Remorca 多智能体桌面工作台与远程桌面客户端。本目录提供公开免登录下载、安装指引与 SHA-256 校验信息。
 
-- **当前版本**：`v2.0.8`（发布时间：`2027-01-02T09:39:33Z`）
-- **版本存档**：[`remorca-v2.0.8`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.8)
+- **当前版本**：`v2.0.9`（发布时间：`2027-01-02T14:01:31Z`）
+- **版本存档**：[`remorca-v2.0.9`](https://github.com/echo-valley/releases/releases/tag/remorca-v2.0.9)
 - **变更日志**：[CHANGELOG.md](CHANGELOG.md) · **机读元数据**：[latest.json](latest.json) · **校验文件**：[SHA256SUMS](SHA256SUMS)
 
-## 免登录直链下载（`v2.0.8`）
+## 免登录直链下载（`v2.0.9`）
 
 | 平台 | 文件 | 体积 | 直链下载 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| macOS Apple Silicon (DMG) | `Remorca-2.0.8.dmg` | 112674118 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.8/Remorca-2.0.8.dmg) | `dcb85768be8df8931084a3d72c71e391f915135bfb5d5ce246d448f9e4210fc1` |
-| macOS Apple Silicon (TAR.GZ) | `Remorca-2.0.8.tar.gz` | 102370585 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.8/Remorca-2.0.8.tar.gz) | `6e8ece3437e7e388e0a3d71f8e0b9a5d475fc7e9a373bdc90fab40dc02675c87` |
-| Windows x64 (NSIS) | `Remorca-2.0.8-windows-x64-setup.exe` | 106409449 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.8/Remorca-2.0.8-windows-x64-setup.exe) | `9961c9c349c38c209d75cacfe44bf8ff669486adde6628d4de8d69d4dea60ace` |
-| Windows x64 (ZIP) | `Remorca-2.0.8-windows-x64.zip` | 108765798 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.8/Remorca-2.0.8-windows-x64.zip) | `dfad9f057896ff69278acee67c18499f4047b8ceda8a59fedafe976f4ce701b1` |
-| SHA-256 校验清单 | `SHA256SUMS` | 369 B | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v2.0.8/SHA256SUMS) | `5b63d71418439d5332b0b9a5c344fa1850cfa20f7cf378ebe80c8d460af7e7eb` |
+| macOS Apple Silicon (DMG) | `Remorca-2.0.9.dmg` | 111659112 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.9/Remorca-2.0.9.dmg) | `6c4898cc08828d4bb682ae826f0bbfe9f20c932aa744983d72a88c60f10ca97c` |
+| macOS Apple Silicon (TAR.GZ) | `Remorca-2.0.9.tar.gz` | 101521345 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.9/Remorca-2.0.9.tar.gz) | `7fee25e0355c73f489cf8c47a560e0ef2c6b29340de751cd0bdd65cab16e3010` |
+| Windows x64 (NSIS) | `Remorca-2.0.9-windows-x64-setup.exe` | 105559103 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.9/Remorca-2.0.9-windows-x64-setup.exe) | `3cafa34e72f7a18f9e1380023dbfa852d9bf2b446e023ce8ff50f03a190ca1e6` |
+| Windows x64 (ZIP) | `Remorca-2.0.9-windows-x64.zip` | 107876059 B | [直接下载](https://tap-android-dev-static.oss-cn-shanghai.aliyuncs.com/remorca-nsh/nsh-v2.0.9/Remorca-2.0.9-windows-x64.zip) | `7b207f3830732830b286bd3d3516961c6c710123fc61ce9f18297b9480b23544` |
+| SHA-256 校验清单 | `SHA256SUMS` | 369 B | [直接下载](https://github.com/echo-valley/releases/releases/download/remorca-v2.0.9/SHA256SUMS) | `b05a16258839d2e882e6f6ebd17b068f07ffb5d9e13814888fa357e4234712bf` |
 
 [全部版本存档](https://github.com/echo-valley/releases/releases)
 
